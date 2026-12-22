@@ -187,7 +187,10 @@ async function api(action, data = {}) {
   let r;
   if (window.KH_DEMO) r = await window.KH_DEMO(body);
   else if (inScript()) r = await new Promise((ok, no) => google.script.run.withSuccessHandler(x => { try { ok(JSON.parse(x)); } catch { no({ code:'net' }); } }).withFailureHandler(e => no({ code:'net', info:[String(e && e.message || e)] })).apiCall(body));
-  else try { r = await (await fetch(API_URL, { method:'POST', body, redirect:'follow' })).json(); } catch { throw { code:'net' }; }
+  else for (let i = 0; ; i++) { // safe to repeat: the server saves each booking or payment once
+    try { r = await (await fetch(API_URL, { method:'POST', body, redirect:'follow' })).json(); break; }
+    catch (e) { if (i === 2 || action === 'password') throw { code:'net', info:['(' + (e && e.message || e) + ')'] }; await new Promise(k => setTimeout(k, 1200 * (i + 1))); }
+  }
   if (r.ok) return r.data;
   throw { code:r.error, info:r.info };
 }
