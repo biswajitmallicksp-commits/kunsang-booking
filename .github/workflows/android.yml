@@ -1,0 +1,46 @@
+name: Android app
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: bash android/build.sh 2>&1 | tee /tmp/build.log
+      - name: Try it on a virtual phone
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          set -x
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          B=$ANDROID_HOME/cmdline-tools/latest/bin; I="system-images;android-34;google_apis;x86_64"
+          yes | $B/sdkmanager emulator platform-tools "$I" >/dev/null
+          echo no | $B/avdmanager create avd -n t -k "$I" -d pixel_6
+          mkdir -p shots; cd shots
+          keytool -genkeypair -keystore /tmp/t.jks -storepass testtest -alias t -keyalg RSA -dname CN=t
+          java -jar ../android/out/apksigner.jar sign --ks /tmp/t.jks --ks-pass pass:testtest --out /tmp/t.apk ../android/out/unsigned.apk
+          $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -memory 3072 >/tmp/emu.log 2>&1 &
+          A=$ANDROID_HOME/platform-tools/adb
+          timeout 400 $A wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done'
+          sleep 15; $A install /tmp/t.apk; $A logcat -c
+          $A shell am start -W -n in.naturelover.kunsang/.MainActivity; sleep 25
+          $A exec-out screencap -p > 1-start.png
+          $A shell input keyevent BACK; sleep 12; $A exec-out screencap -p > 2-back.png
+          $A shell input keyevent BACK; sleep 3; $A exec-out screencap -p > 3-exit.png
+          $A logcat -d | grep -iE 'kunsang|chromium|FATAL|AndroidRuntime' | tail -60 > log.txt
+      - name: Save results
+        if: always()
+        run: |
+          mkdir /tmp/o; cp android/out/unsigned.apk android/out/apksigner.jar /tmp/build.log /tmp/o/ || true
+          cp -r shots /tmp/o/ || true
+          cd /tmp/o; git init -q -b build-output; git add -A
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Build of ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" build-output

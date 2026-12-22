@@ -1,0 +1,2 @@
+<resources><color name="sky">#A9CFE0</color><color name="pine">#12463F</color>
+<style name="App" parent="@android:style/Theme.Material.Light.NoActionBar"><item name="android:statusBarColor">@color/pine</item><item name="android:navigationBarColor">@color/pine</item><item name="android:colorAccent">@color/pine</item><item name="android:windowBackground">@color/pine</item></style></resources>

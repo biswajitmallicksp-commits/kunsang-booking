@@ -355,8 +355,10 @@ function csv(kind) {
   const c = v => { v = String(v ?? ''); if (/^[=+\-@\t]/.test(v) && isNaN(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
   const [h, r] = kind === 'b' ? [['Booking ID', 'Booked On', 'Source', 'Guest', 'Phone', 'Address', 'Reference', 'Rooms', 'Check-in', 'Check-out', 'Nights', 'Adults', 'Kids', 'Rate', 'Discount', 'Total', 'Paid', 'Balance', 'Status', 'Notes', 'Created By'], S.bookings.map(b => [b.id, b.on, b.source, b.guest, b.phone, b.address, b.ref, b.rooms.join(', '), b.in, b.out, b.nights, b.adults, b.kids, b.rate, b.discount, b.total, b.paid, b.balance, b.status, b.notes, b.by])]
     : [['Payment ID', 'Booking ID', 'Guest', 'Date', 'Amount', 'Mode', 'Received By', 'Note'], S.payments.map(p => [p.id, p.booking, p.guest, p.date, p.amount, p.mode, p.by, p.note])];
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + [h, ...r].map(x => x.map(c).join(',')).join('\r\n')], { type:'text/csv' }));
-  a.download = `kunsang-${kind === 'b' ? 'bookings' : 'payments'}-${S.info.today}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  const text = '\ufeff' + [h, ...r].map(x => x.map(c).join(',')).join('\r\n'), name = `kunsang-${kind === 'b' ? 'bookings' : 'payments'}-${S.info.today}.csv`;
+  if (window.KunsangApp) return KunsangApp.saveCsv(name, text); // Android app
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type:'text/csv' }));
+  a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
 /* ---------- events ---------- */
