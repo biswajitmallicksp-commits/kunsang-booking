@@ -109,6 +109,9 @@ td.n,th.n{text-align:right}
 .cal button{width:100%;height:48px;border:0;background:none;color:var(--line)}.cal button:hover{background:#E4F0E9;color:var(--pine)}
 .cal .on{background:var(--green);color:#fff;font-size:.82rem;overflow:hidden;max-width:46px;padding:0 2px}.cal .on:hover{background:var(--pine);color:#fff}
 .cal .Pending{background:var(--yellow);color:var(--ink)}.cal .Checked-in{background:var(--blue)}.cal .Checked-out{background:#8AA09B}
+.reg th,.reg td{padding:0;text-align:center;border:1px solid var(--line);height:46px}.reg th small,.reg td small{display:block;font-weight:400;font-size:.8rem;line-height:1.1}
+.reg thead th{padding:6px 2px;background:var(--pine);color:#fff}.reg tbody th{white-space:nowrap;min-width:52px}.reg tbody th small{color:var(--soft)}
+.reg button{width:100%;min-height:46px;border:0;background:none;color:#8AA39E;padding:2px;overflow:hidden}.reg button:hover{background:#E4F0E9}.reg .n{background:#D5EBDD;color:var(--ink)}.reg .n b,.reg td>b{font-size:1.15rem}.reg .un{background:#FCE3A6}.reg .now th{background:var(--yellow)}.reg .past{background:#F1F4F3}.reg .past .n{opacity:.6}
 dialog{border:0;padding:0;width:min(560px,100%);max-height:94dvh;margin:auto;background:#fff;color:var(--ink);border-top:5px solid var(--pine)}
 dialog::backdrop{background:#0d332ebb}.dlg{padding:18px;display:grid;gap:16px}
 .dh{display:flex;justify-content:space-between;align-items:start;gap:10px}.x{border:0;background:#E3ECEA;width:44px;height:44px;border-radius:6px;font-size:1.3rem;flex:none}
@@ -144,6 +147,8 @@ const W = {
  doneH:['বুকিং নেওয়া হয়েছে','Booking received'], doneP:['ঘর আপনার জন্য ধরে রাখা হয়েছে। অগ্রিম জমা হলে বুকিং পাকা হবে। এই নম্বরটি রেখে দিন:','Your room is on hold. It is confirmed once the advance is paid. Keep this number:'],
  waSend:['WhatsApp-এ আমাদের জানান','Tell us on WhatsApp'], another:['আরেকটি বুকিং','Book again'], waAsk:['WhatsApp-এ জিজ্ঞাসা করুন','Ask on WhatsApp'],
  place:['রামধুরা, কালিম্পং','Ramdhura, Kalimpong'], rev:['Google রিভিউ','Google reviews'], loc:['ম্যাপে লোকেশন','See on map'],
+ reg:['খাতা','Register'], regD:['তারিখ','Date'], regP:['লোক','Pax'], regHint:['সংখ্যা মানে কতজন। সংখ্যায় ছুঁলে বিবরণ, + ছুঁলে নতুন বুকিং। হলুদ মানে নাম লেখা বাকি, ? মানে ঘর ঠিক হয়নি।','The number is how many people. Tap a number for details, + to book. Yellow means the name is missing, ? means the room is not decided.'],
+ noName:['নাম বাকি','Name pending'], addName:['নাম লিখুন','Add name'], needName:['নাম লেখা বাকি','Names to add'], noRate:['ভাড়া বসানো হয়নি','Rent not set'], noRateP:['ভাড়া বসালে টাকা জমা নেওয়া যাবে। অ্যাডমিন “বদলান” থেকে ভাড়া বসাবেন।','Payments can be taken once the rent is set. An admin sets it from Edit.'], noRoom:['ঘর ঠিক হয়নি, তাই চারটি ঘরই ধরে রাখা আছে। “বদলান” থেকে শুধু দরকারি ঘরগুলি রাখুন।','Rooms are not decided, so all four are held. Use Edit to keep only the rooms needed.'],
  offT:['অফার','Offer'], offP:['জনপ্রতি প্রতি রাত। প্রথম দিকের অনলাইন বুকিংয়ে, আর {n}টি বাকি।','per person per night. For early online bookings, {n} left.'], offD:['অফারে ছাড়','Offer discount'],
  norefund:['বুকিং করে না এলে অগ্রিম ফেরত দেওয়া হয় না।','The advance is not refunded if you do not come.'], kidFree:['১২ বছরের কম বাচ্চাদের ভাড়া লাগে না।','Children under 12 stay free.'], minR:['জনপ্রতি সর্বনিম্ন {n} টাকা পর্যন্ত নামানো যাবে।','The lowest allowed rate is Rs {n} per person.'],
  find:['বুকিং দেখুন','Find booking'], bid:['বুকিং নম্বর','Booking number'], findP:['বুকিং নম্বর আর ফোন নম্বর দিলে কত জমা, কত বাকি দেখা যাবে।','Enter your booking number and phone to see what is paid and what is due.'],
@@ -276,12 +281,31 @@ function mine() {
 }
 
 /* ---------- staff ---------- */
+const NO_NAME = 'Name pending', unnamed = b => b.guest === NO_NAME, gname = b => unnamed(b) ? t('noName') : b.guest, noRooms = b => b.notes.includes('ROOMS NOT FIXED') && b.rooms.length === S.info.rooms.length;
+/* Same order and names as the paper register: R1=103, R2=101, R3=102, R4=Suite A */
+const REG = ['Room 103', 'Room 101', 'Room 102', 'Suite A'];
+const regRooms = I => [...REG.map(k => I.rooms.find(r => r.name.startsWith(k))).filter(Boolean), ...I.rooms.filter(r => !REG.some(k => r.name.startsWith(k)))];
+const rno = (I, n) => 'R' + (regRooms(I).findIndex(r => r.name === n) + 1);
+function split(b) { // people per room: one by one up to each room's beds, then any extra
+  const o = {}, cap = n => (S.info.rooms.find(r => r.name === n) || { cap:99 }).cap; b.rooms.forEach(n => o[n] = 0);
+  for (let left = b.adults + b.kids, extra = false; left > 0 && b.rooms.length;) { let put = 0; for (const n of b.rooms) if (left && (extra || o[n] < cap(n))) { o[n]++; left--; put++; } if (!put) extra = true; }
+  return o;
+}
+let regM = '';
+function regV() {
+  const I = S.info, m = regM || I.today.slice(0, 7), R = regRooms(I), days = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).getUTCDate(), B = S.bookings.filter(b => live(b) && !(b.status === 'Checked-out' && b.out > I.today));
+  return `<div class="btns"><button class="btn alt" data-reg="-1">${t('prev')}</button><button class="btn alt" data-reg="0">${t('today')}</button><button class="btn alt" data-reg="1">${t('nextw')}</button></div><h1>${fmt(m + '-01', { month:'long', year:'numeric' })}</h1>
+  <div class="scroll"><table class="reg num"><thead><tr><th>${t('regD')}</th><th>${t('regP')}</th>${R.map((r, i) => `<th>R${i + 1}<small>${esc(r.name.replace(/\s*\(.*/, '').replace('Room ', ''))}</small></th>`).join('')}</tr></thead><tbody>${Array.from({ length:days }, (_, i) => {
+    const d = add(m + '-01', i), T = B.filter(b => b.in <= d && d < b.out), pax = T.reduce((a, b) => a + b.adults + b.kids, 0);
+    return `<tr class="${d === I.today ? 'now' : d < I.today ? 'past' : ''}"><th>${num(i + 1)} <small>${fmt(d, { weekday:'short' })}</small></th><td>${pax ? `<b>${num(pax)}</b>` : ''}</td>${R.map(r => { const b = T.find(b => b.rooms.includes(r.name));
+      return b ? `<td><button class="n ${unnamed(b) ? 'un' : ''}" data-b="${b.id}" aria-label="${esc(gname(b))}"><b>${noRooms(b) ? '?' : num(split(b)[r.name])}</b><small>${unnamed(b) ? '' : esc(b.guest.split(' ')[0])}</small></button></td>` : `<td>${d < I.today ? '' : `<button data-new="${esc(r.name)}|${d}" aria-label="${esc(r.name)} ${full(d)} ${t('neu')}">+</button>`}</td>`; }).join('')}</tr>`; }).join('')}</tbody></table></div><p class="hint">${t('regHint')}</p>`;
+}
 function staff() {
   if (!linked()) return home();
   if (!token) return app.innerHTML = `<div class="wrap done stack"><h1>${t('login')}</h1><form class="panel stack" id="inForm" novalidate>${field('u', t('user'), 'autocomplete="username" autocapitalize="none" spellcheck="false"')}${field('p', t('pw'), 'type="password" autocomplete="current-password"')}${err()}<button class="btn">${t('login')}</button></form></div>`;
   if (!S) { app.innerHTML = `<div class="wrap done stack"><p>${t('wait')}</p>${err()}</div>`; return load(); }
-  const adm = S.role === 'admin', tabs = ['today', 'cal', 'bks', 'neu', ...(adm ? ['money'] : []), 'me'];
-  app.innerHTML = `<nav class="tabs"><div class="wrap">${tabs.map(k => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${t(k)}</button>`).join('')}</div></nav><div class="wrap staff">${{ today:todayV, cal:calV, bks:bksV, neu:neuV, money:moneyV, me:meV }[tab]()}</div>`;
+  const adm = S.role === 'admin', tabs = ['today', 'reg', 'cal', 'bks', 'neu', ...(adm ? ['money'] : []), 'me'];
+  app.innerHTML = `<nav class="tabs"><div class="wrap">${tabs.map(k => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${t(k)}</button>`).join('')}</div></nav><div class="wrap staff">${{ today:todayV, reg:regV, cal:calV, bks:bksV, neu:neuV, money:moneyV, me:meV }[tab]()}</div>`;
   if (tab === 'neu') staffLive();
   if (tab === 'bks') filterB();
 }
@@ -291,19 +315,19 @@ async function load(quiet) {
 }
 function logout() { token = null; S = null; store.set('kh_token', null); if (dlg.open) dlg.close(); view = 'staff'; render(); }
 const live = b => !['Cancelled', 'Expired'].includes(b.status);
-const bk = b => `<button class="bk num" data-b="${b.id}"><span><b>${esc(b.guest)}</b><br><small>${fmt(b.in)} – ${fmt(b.out)}, ${esc(b.rooms.join(', '))}</small></span><span class="r"><span class="st ${b.status}">${ST[b.status][L()]}</span><br><small>${b.balance > 0 ? t('bal') + ' ' + rs(b.balance) : t('paid') + ' ' + rs(b.paid)}</small></span></button>`;
+const bk = b => `<button class="bk num" data-b="${b.id}"><span><b>${esc(gname(b))}</b><br><small>${fmt(b.in)} – ${fmt(b.out)}, ${esc(b.rooms.join(', '))}</small></span><span class="r"><span class="st ${b.status}">${ST[b.status][L()]}</span><br><small>${!b.total ? t('noRate') : b.balance > 0 ? t('bal') + ' ' + rs(b.balance) : t('paid') + ' ' + rs(b.paid)}</small></span></button>`;
 const sect = (h, a, e = 'none') => `<section class="stack" style="gap:8px"><h2>${h}</h2><div class="list">${a.length ? a.map(bk).join('') : `<p class="empty">${t(e)}</p>`}</div></section>`;
 function todayV() {
   const d = S.info.today, B = S.bookings.filter(live), up = (a, b) => a.in < b.in ? -1 : 1, sum = a => a.reduce((x, p) => x + p.amount, 0);
   const free = S.info.rooms.filter(r => !S.info.busy[r.name].includes(d)).length, web = B.filter(b => b.status === 'Pending').sort(up);
   return `<div class="money num"><div>${t('mFree')}<b>${num(free)} ${t('rooms')}</b></div>${S.role === 'admin' ? `<div>${t('tGot')}<b>${rs(sum(S.payments.filter(p => p.date === d)))}</b></div><div>${t('mGot')}<b>${rs(sum(S.payments.filter(p => p.date.slice(0, 7) === d.slice(0, 7))))}</b></div><div class="due">${t('mDue')}<b>${rs(B.reduce((a, b) => a + Math.max(0, b.balance), 0))}</b></div>` : ''}</div>
-  ${web.length ? sect(t('web'), web) : ''}${sect(t('arr'), B.filter(b => b.in === d && b.status !== 'Checked-out'))}${sect(t('dep'), B.filter(b => b.out === d))}${sect(t('stay'), B.filter(b => b.status === 'Checked-in' && b.out !== d))}${sect(t('next'), B.filter(b => b.in > d && b.in <= add(d, 7)).sort(up))}<button class="btn alt" data-act="refresh">${t('refresh')}</button>`;
+  ${web.length ? sect(t('web'), web) : ''}${B.some(b => unnamed(b) && b.out > d) ? sect(t('needName'), B.filter(b => unnamed(b) && b.out > d).sort(up)) : ''}${sect(t('arr'), B.filter(b => b.in === d && b.status !== 'Checked-out'))}${sect(t('dep'), B.filter(b => b.out === d))}${sect(t('stay'), B.filter(b => b.status === 'Checked-in' && b.out !== d))}${sect(t('next'), B.filter(b => b.in > d && b.in <= add(d, 7)).sort(up))}<button class="btn alt" data-act="refresh">${t('refresh')}</button>`;
 }
 function calV() {
   const I = S.info, a = calAt || I.today, ds = Array.from({ length:14 }, (_, i) => add(a, i)), B = S.bookings.filter(b => live(b) && !(b.status === 'Checked-out' && b.out > I.today));
   return `<div class="btns"><button class="btn alt" data-cal="-14">${t('prev')}</button><button class="btn alt" data-cal="0">${t('today')}</button><button class="btn alt" data-cal="14">${t('nextw')}</button></div><p class="hint">${t('tapCal')}</p>
-  <div class="scroll"><table class="cal num"><thead><tr><th>${fmt(a, { month:'long', year:'numeric' })}</th>${ds.map(d => `<th class="${d === I.today ? 'now' : ''}">${fmt(d, { weekday:'short' })}<br><b>${num(D(d).getUTCDate())}</b></th>`).join('')}</tr></thead><tbody>${I.rooms.map(r => `<tr><th>${esc(r.name)}</th>${ds.map(d => { const b = B.find(b => b.rooms.includes(r.name) && b.in <= d && d < b.out);
-    if (b) return `<td><button class="on ${b.status}" data-b="${b.id}" title="${esc(b.guest)}">${esc(b.guest.split(' ')[0])}</button></td>`;
+  <div class="scroll"><table class="cal num"><thead><tr><th>${fmt(a, { month:'long', year:'numeric' })}</th>${ds.map(d => `<th class="${d === I.today ? 'now' : ''}">${fmt(d, { weekday:'short' })}<br><b>${num(D(d).getUTCDate())}</b></th>`).join('')}</tr></thead><tbody>${I.rooms.map(r => `<tr><th>${rno(I, r.name)}, ${esc(r.name)}</th>${ds.map(d => { const b = B.find(b => b.rooms.includes(r.name) && b.in <= d && d < b.out);
+    if (b) return `<td><button class="on ${b.status}" data-b="${b.id}" title="${esc(gname(b))}">${esc(unnamed(b) ? '?' : b.guest.split(' ')[0])}</button></td>`;
     return `<td>${I.busy[r.name].includes(d) ? '•' : `<button data-new="${esc(r.name)}|${d}" aria-label="${esc(r.name)} ${full(d)} ${t('neu')}">+</button>`}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 const bksV = () => `<div class="row">${`<label class="f"><span>${t('search')}</span><input id="q" type="search" value="${esc(q)}"></label>`}<label class="f"><span>${t('bks')}</span><select id="qs"><option value="">${t('all')}</option>${Object.keys(ST).map(s => `<option value="${s}" ${qs === s ? 'selected' : ''}>${ST[s][L()]}</option>`).join('')}</select></label></div><div class="list" id="bl"></div>`;
@@ -349,9 +373,9 @@ function openB(id, ok) {
   if (b.status === 'Confirmed') acts.push(['Checked-in', 'ci', '']);
   if (b.status === 'Checked-in') acts.push(['Checked-out', 'co', '']);
   if (adm && ['Pending', 'Confirmed'].includes(b.status)) acts.push(['Cancelled', 'cx', 'bad']);
-  dlg.innerHTML = `<div class="dlg"><div class="dh"><div><h2>${esc(b.guest)}</h2><p class="num">${b.id}, <span class="st ${b.status}">${ST[b.status][L()]}</span></p></div><button class="x" data-act="close" aria-label="${t('close')}">✕</button></div>${card(b)}
+  dlg.innerHTML = `<div class="dlg"><div class="dh"><div><h2>${esc(gname(b))}</h2><p class="num">${b.id}, <span class="st ${b.status}">${ST[b.status][L()]}</span></p></div><button class="x" data-act="close" aria-label="${t('close')}">✕</button></div>${unnamed(b) ? `<form id="nameForm" class="stack" data-id="${id}" novalidate>${field('g', t('name'), 'maxlength="80"')}${field('ph', t('phone') + t('opt'), 'type="tel" inputmode="tel" maxlength="18"', b.phone)}<button class="btn">${t('addName')}</button></form>` : ''}${noRooms(b) ? `<p class="msg note">${t('noRoom')}</p>` : ''}${b.total ? '' : `<p class="msg note">${t('noRateP')}</p>`}${card({ ...b, guest:gname(b) })}
   <p class="hint">${[b.phone, b.address, b.ref && t('ref') + ': ' + b.ref, b.notes, t('created') + ': ' + b.by + ', ' + b.on].filter(Boolean).map(esc).join('<br>')}</p>
-  <div class="btns"><a class="btn alt" href="tel:${esc(b.phone)}">${t('call')}</a><a class="btn wa" target="_blank" rel="noopener" href="${waLink(waNum(b.phone), paid)}">${t('waGuest')}</a>${adm ? `<button class="btn alt" data-edit="${id}">${t('edit')}</button>` : ''}</div>
+  <div class="btns">${b.phone ? `<a class="btn alt" href="tel:${esc(b.phone)}">${t('call')}</a><a class="btn wa" target="_blank" rel="noopener" href="${waLink(waNum(b.phone), paid)}">${t('waGuest')}</a>` : ''}${adm ? `<button class="btn alt" data-edit="${id}">${t('edit')}</button>` : ''}</div>
   ${b.status !== 'Cancelled' && b.balance > 0 || adm && b.paid > 0 ? `<form id="payForm" class="stack" data-id="${id}" data-req="${uid()}" novalidate><h3>${t('pay')}</h3><div class="row">${field('a', t('amt') + ' ₹', adm ? 'type="text" inputmode="text"' : 'type="number" inputmode="numeric" min="1"', b.balance > 0 ? b.balance : '')}${modeSel('m', 'Cash')}</div>${field('nt', t('note2') + t('opt'), 'maxlength="150"')}${adm ? `<p class="hint">${t('minus')}</p>` : ''}<button class="btn">${t('pay')}</button></form>` : ''}
   <div id="derr" role="alert">${ok ? `<p class="msg ok">${t('saved')}</p>` : ''}</div>${P.length ? `<h3>${t('hist')}</h3><div class="scroll">${payT(P)}</div>` : ''}
   <div class="btns">${acts.map(([s, k, c]) => `<button class="btn ${c}" data-st="${s}" data-id="${id}">${t(k)}</button>`).join('')}</div></div>`;
@@ -403,8 +427,9 @@ document.addEventListener('click', async ev => {
   }
   else if (d.step) { const [k, n] = d.step.split(','), F = cur(); F[k] = Math.min(40, Math.max(k === 'adults' ? 1 : 0, F[k] + +n)); e.parentNode.querySelector('output').textContent = num(F[k]); liveNow(); }
   else if (d.room) { const F = cur(), n = d.room; F.rooms = F.rooms.includes(n) ? F.rooms.filter(x => x !== n) : [...F.rooms, n]; liveNow(); [...document.querySelectorAll('.room')].find(x => x.dataset.room === n)?.focus({ preventScroll:true }); }
-  else if (d.tab) { if (d.tab === 'neu') sf = blank(); tab = d.tab; staff(); scrollTo(0, 0); }
+  else if (d.tab) { if (d.tab === 'neu') sf = blank(); tab = d.tab; staff(); scrollTo(0, 0); if (tab === 'reg') $('.reg .now')?.scrollIntoView({ block:'center' }); }
   else if (d.cal) { calAt = d.cal === '0' ? null : add(calAt || S.info.today, +d.cal); staff(); }
+  else if (d.reg) { const x = D((regM || S.info.today.slice(0, 7)) + '-01'); x.setUTCMonth(x.getUTCMonth() + +d.reg); regM = d.reg === '0' ? '' : x.toISOString().slice(0, 7); staff(); if (d.reg === '0') $('.reg .now')?.scrollIntoView({ block:'center' }); }
   else if (d.new) { const [r, x] = d.new.split('|'); sf = { ...blank(), in:x, out:add(x, 1), rooms:[r] }; tab = 'neu'; staff(); scrollTo(0, 0); }
   else if (d.b) openB(d.b);
   else if (d.edit) { const o = S.bookings.find(b => b.id === d.edit); sf = { ...blank(), ...Object.fromEntries(['id', 'in', 'out', 'adults', 'kids', 'guest', 'phone', 'address', 'ref', 'notes', 'rate'].map(k => [k, o[k]])), rooms:[...o.rooms], discount:o.discount || '', o }; dlg.close(); tab = 'neu'; staff(); scrollTo(0, 0); }
@@ -439,6 +464,7 @@ document.addEventListener('submit', ev => {
     const { o, ...x } = sf; const r = await api('save', { token, ...x }); await load(true); sf = blank(); tab = 'bks'; q = qs = ''; staff(); openB(r.id, true);
   });
   if (F.id === 'payForm') busy(b, async () => { const n = v('a').replace(/[০-৯]/g, c => c.charCodeAt(0) - 2534).replace(/[₹, ]/g, ''); if (!/^-?\d+$/.test(n)) throw { code:'amount' }; await api('pay', { token, id:F.dataset.id, reqId:F.dataset.req, amount:+n, mode:v('m'), note:v('nt') }); await load(true); staff(); openB(F.dataset.id, true); }, 'derr');
+  if (F.id === 'nameForm') busy(b, async () => { await api('guest', { token, id:F.dataset.id, guest:v('g'), phone:v('ph') }); await load(true); staff(); openB(F.dataset.id, true); }, 'derr');
   if (F.id === 'pForm') busy(b, async () => { const r = await api('password', { token, user:v('w') || S.user, current:F.querySelector('[data-k=c]').value, password:F.querySelector('[data-k=n]').value }); token = r.token; store.set('kh_token', token); F.reset(); say(t('saved'), 1); });
 });
 /* Fresh data every minute, but never while someone is typing or reading a booking. */
