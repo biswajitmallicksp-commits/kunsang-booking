@@ -141,13 +141,13 @@ const store = { get(k){ try { return localStorage.getItem(k) } catch { return nu
 let lang = store.get('kh_lang') || 'bn';
 const W = {
  mine:['আমার বুকিং','My booking'], staff:['স্টাফ','Staff'], h1:['পাহাড়ে কবে আসছেন?','When are you coming to the hills?'],
- sub:['নাম আর তারিখ দিন, সঙ্গে সঙ্গে জানতে পারবেন ঘর খালি আছে কি না।','Give your name and dates to see at once if rooms are free.'], step1:['নাম ও তারিখ দিন','Your name and dates'], chk:['ঘর খালি আছে কি না দেখুন','Check if rooms are free'], isFree:['{n}টি ঘর খালি আছে','Rooms free: {n}'], notFree:['এই তারিখে কোনো ঘর খালি নেই','No rooms are free on these dates'], other:['অন্য তারিখ দিয়ে দেখুন, অথবা আমাদের জানান।','Try other dates, or contact us.'], nBook:['বুকিং','Booking'], nPay:['পেমেন্ট','Payment'],
+ sub:['নাম, নম্বর আর তারিখ দিন, সঙ্গে সঙ্গে জানতে পারবেন ঘর খালি আছে কি না।','Give your name, number and dates to see at once if rooms are free.'], contact:['কন্টাক্ট নম্বর (WhatsApp থাকলে ভালো)','Contact number (WhatsApp if possible)'], phName:['আপনার পুরো নাম','Your full name'], phPhone:['১০ সংখ্যার মোবাইল নম্বর','10 digit mobile number'], step1:['নাম, নম্বর ও তারিখ দিন','Your name, number and dates'], chk:['ঘর খালি আছে কি না দেখুন','Check if rooms are free'], isFree:['{n}টি ঘর খালি আছে','Rooms free: {n}'], notFree:['এই তারিখে কোনো ঘর খালি নেই','No rooms are free on these dates'], other:['অন্য তারিখ দিয়ে দেখুন, অথবা আমাদের জানান।','Try other dates, or contact us.'], nBook:['বুকিং','Booking'], nPay:['পেমেন্ট','Payment'],
  payH:['পেমেন্ট','Payment'], payP:['পেমেন্টের জন্য যোগাযোগ করুন','For payment, please contact'], payC:['ফোন করুন','Call now'], payN:['ফোন করার সময় আপনার বুকিং নম্বরটি বলুন।','Have your booking number ready when you call.'],
  find1:['নাম, ফোন, বুকিং নম্বর, ঘর বা তারিখ খুঁজুন','Search name, phone, booking number, room or date'], foundN:['{n}টি পাওয়া গেছে','{n} found'], noFind:['কিছু পাওয়া যায়নি। নামের একটা অংশ, ফোনের শেষ কয়েকটা সংখ্যা, বা তারিখ যেমন 26/12 দিয়ে দেখুন।','Nothing found. Try part of the name, the last digits of the phone, or a date such as 26/12.'], fresh:['নতুন অনলাইন বুকিং','New online booking'],
  shareH:['অতিথিদের জন্য বুকিং লিংক','Booking link for guests'], shareP:['Facebook আর WhatsApp-এ শুধু এই লিংকটি দিন।','Share only this link on Facebook and WhatsApp.'], shareW:['WhatsApp-এ পাঠান','Send on WhatsApp'], copy:['লিংক কপি করুন','Copy link'], copied:['কপি হয়েছে','Copied'],
  in:['আসার দিন','Check-in'], out:['ফেরার দিন','Check-out'], adults:['বড়','Adults'], kids:['বাচ্চা (১২-র কম)','Kids (under 12)'],
  dates:['তারিখ ও লোকসংখ্যা','Dates and guests'], pick:['ঘর বেছে নিন','Choose rooms'], cap:['{n} জন বড়','{n} adults'], avail:['খালি আছে','Available'], booked:['বুকড','Booked'],
- yours:['আপনার তথ্য','Your details'], name:['নাম','Name'], phone:['ফোন নম্বর','Phone number'], addr:['ঠিকানা','Address'], ref:['কার মাধ্যমে জানলেন','Who referred you'], opt:[' (ঐচ্ছিক)',' (optional)'], notes:['বিশেষ অনুরোধ','Special request'], note2:['নোট','Notes'],
+ yours:['আরও তথ্য','More details'], name:['নাম','Name'], phone:['ফোন নম্বর','Phone number'], addr:['ঠিকানা','Address'], ref:['কার মাধ্যমে জানলেন','Who referred you'], opt:[' (ঐচ্ছিক)',' (optional)'], notes:['বিশেষ অনুরোধ','Special request'], note2:['নোট','Notes'],
  nights:['{n} রাত','{n} nights'], rent:['ভাড়া','Rent'], perhead:['জনপ্রতি প্রতি রাত','per person per night'], disc:['ছাড়','Discount'], total:['মোট','Total'], paid:['জমা','Paid'], bal:['বাকি','Balance'],
  book:['বুকিংয়ের অনুরোধ পাঠান','Send booking request'], wait:['অপেক্ষা করুন…','Please wait…'], hold:['এখন কোনো টাকা দিতে হবে না। বুকিংয়ের পর আমরা ফোন করব। অগ্রিম না এলে {n} ঘণ্টা পরে ঘর ছেড়ে দেওয়া হয়।','Nothing to pay now. We will call you after you book. Without an advance, the room is released after {n} hours.'],
  needCap:['বেছে নেওয়া ঘরে {c} জন বড় থাকতে পারেন। আরও একটি ঘর বাছুন।','The chosen rooms fit {c} adults. Choose one more room.'], pickDates:['আগে আসার ও ফেরার দিন বাছুন, তারপর কোন ঘর খালি দেখা যাবে।','Choose your dates first to see which rooms are free.'],
@@ -266,13 +266,13 @@ function home() {
   if (!linked()) return app.innerHTML = `<div class="hero"><div class="wrap"><h1>${t('h1')}</h1><p>${t('notLinked')}</p><p style="padding:14px 0 50px"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(WA(), 'Kunsang Homestay')}">${t('waAsk')}</a></p></div>${hills}</div>`;
   if (done) return doneView();
   app.innerHTML = `<div class="hero"><div class="wrap"><h1>${t('h1')}</h1>${placeHtml()}${info ? offerHtml(info) : ''}<p>${t(info ? 'sub' : 'loading')}</p></div>${info ? '' : err()}${rope}${hills}</div>
-  ${info ? `<form class="one stack" id="gForm" novalidate><section class="panel stack"><h2>${t('step1')}</h2>${field('guest', t('name'), 'autocomplete="name" maxlength="80"', f.guest)}${datesHtml(f, info.today)}${info.kidPercent ? '' : `<p class="hint">${t('kidFree')}</p>`}${err()}<button type="button" class="btn wide" data-act="check">${t('chk')}</button></section><div id="step2" class="stack"></div></form>` : ''}`;
+  ${info ? `<form class="one stack" id="gForm" novalidate><section class="panel stack"><h2>${t('step1')}</h2>${field('guest', t('name'), `autocomplete="name" maxlength="80" placeholder="${t('phName')}"`, f.guest)}${field('phone', t('contact'), `type="tel" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="${t('phPhone')}"`, f.phone)}${datesHtml(f, info.today)}${info.kidPercent ? '' : `<p class="hint">${t('kidFree')}</p>`}${err()}<button type="button" class="btn wide" data-act="check">${t('chk')}</button></section><div id="step2" class="stack"></div></form>` : ''}`;
   if (info) step2();
 }
 /* The server answers only for the dates asked, so a guest never receives the booking calendar. */
 async function check() {
   G = null; step2();
-  if (f.guest.trim().length < 2) throw { code:'name' }; if (nightsOf(f.in, f.out) < 1) throw { code:'dates' };
+  if (f.guest.trim().length < 2) throw { code:'name' }; if (!/^\d{10,15}$/.test(ascii(f.phone).replace(/\D/g, ''))) throw { code:'phone' }; if (nightsOf(f.in, f.out) < 1) throw { code:'dates' };
   const { free } = await api('check', { guest:f.guest, in:f.in, out:f.out }), nights = Array.from({ length:nightsOf(f.in, f.out) }, (_, i) => add(f.in, i));
   G = { in:f.in, out:f.out, free, I:{ ...info, busy:Object.fromEntries(info.rooms.map(r => [r.name, free.includes(r.name) ? [] : nights])) } };
   step2();
@@ -283,7 +283,7 @@ function step2() {
   const ask = `<div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(WA(), `Kunsang Homestay\n${f.guest}\n${f.in} to ${f.out}`)}">${t('waAsk')}</a></div>`;
   if (!G.free.length) return box.innerHTML = `<section class="panel stack"><p class="free">${t('notFree')}</p><p>${fmt(G.in)} – ${fmt(G.out)}। ${t('other')}</p>${ask}</section>`;
   box.innerHTML = `<section class="panel stack"><p class="free">${t('isFree', { n:G.free.length })}, ${fmt(G.in)} – ${fmt(G.out)}</p><h2>${t('pick')}</h2><div id="rooms"></div></section>
-  <section class="panel stack"><h2>${t('yours')}</h2>${field('phone', t('phone'), 'type="tel" inputmode="tel" autocomplete="tel" maxlength="18"', f.phone)}${field('address', t('addr') + t('opt'), 'maxlength="150"', f.address)}${field('ref', t('ref') + t('opt'), 'maxlength="80"', f.ref)}
+  <section class="panel stack"><h2>${t('yours')}</h2>${field('address', t('addr') + t('opt'), 'maxlength="150"', f.address)}${field('ref', t('ref') + t('opt'), 'maxlength="80"', f.ref)}
   <label class="f"><span>${t('notes') + t('opt')}</span><textarea data-k="notes" maxlength="400">${esc(f.notes)}</textarea></label><input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div id="sum"></div><p class="msg note">${t('norefund')}</p>${err('berr')}<button class="btn wide">${t('book')}</button><p class="hint">${t('hold', { n:info.holdHours })}</p>${ask}</section>`;
   guestLive();
