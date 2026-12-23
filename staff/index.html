@@ -112,6 +112,10 @@ td.n,th.n{text-align:right}
 .cal thead th{padding:5px 0;font-weight:500;line-height:1.2}.cal .now{background:#FFF1CC}
 .cal button{width:100%;height:48px;border:0;background:none;color:var(--line)}.cal button:hover{background:#E4F0E9;color:var(--pine)}
 .cal .on{background:var(--green);color:#fff;font-size:.82rem;overflow:hidden;max-width:46px;padding:0 2px}.cal .on:hover{background:var(--pine);color:#fff}
+.cal .on b{display:block;font-size:1.15rem;line-height:1.15}.cal .on small{display:block;font-size:.76rem;line-height:1.1;overflow:hidden}
+.mday small{display:block;color:var(--soft);line-height:1.45}
+.mis tbody th{text-align:left;padding:4px 8px}.mis .g,.mis .w{font-weight:700;font-size:1.3rem;border-radius:0}.mis .g,.mis .g:hover{background:var(--green);color:#fff}.mis .w,.mis .w:hover{background:var(--yellow);color:var(--ink)}.mis .past .g{opacity:.55}
+.mis .sum1{font-weight:700;font-size:1.3rem;background:#E4F0E9;min-width:62px}.mis tfoot th,.mis tfoot td{border-top:3px solid var(--pine);font-weight:600}.btn.alt:disabled{opacity:.4}
 .cal .Pending{background:var(--yellow);color:var(--ink)}.cal .Checked-in{background:var(--blue)}.cal .Checked-out{background:#8AA09B}
 .reg th,.reg td{padding:0;text-align:center;border:1px solid var(--line);height:46px}.reg th small,.reg td small{display:block;font-weight:400;font-size:.8rem;line-height:1.1}
 .reg thead th{padding:6px 2px;background:var(--pine);color:#fff}.reg tbody th{white-space:nowrap;min-width:52px}.reg tbody th small{color:var(--soft)}
@@ -155,6 +159,8 @@ const W = {
  doneH:['বুকিংয়ের অনুরোধ পেয়েছি','Booking request received'], doneP:['ঘর আপনার জন্য ধরে রাখা হয়েছে। আমাদের কর্মী দেখে বুকিং পাকা করবেন। এই নম্বরটি রেখে দিন:','Your room is on hold. Our staff will check and confirm the booking. Keep this number:'],
  waSend:['WhatsApp-এ আমাদের জানান','Tell us on WhatsApp'], another:['আরেকটি বুকিং','Book again'], waAsk:['WhatsApp-এ জিজ্ঞাসা করুন','Ask on WhatsApp'],
  place:['রামধুরা, কালিম্পং','Ramdhura, Kalimpong'], rev:['Google রিভিউ','Google reviews'], loc:['ম্যাপে লোকেশন','See on map'],
+ mis:['MIS','MIS'], misT:['মোট লোক','Total people'], misHint:['সবুজ মানে বুক হয়েছে, সংখ্যা মানে সেই রাতে কতজন। হলুদ মানে অনুরোধ এসেছে, এখনও পাকা হয়নি, তাই মোটে ধরা নেই। ? মানে ঘর ঠিক হয়নি।','Green is booked, and the number is how many people that night. Yellow is a request not yet confirmed, so it is left out of the total. ? means the room is not decided.'], misSplit:['একই বুকিংয়ে একাধিক ঘর থাকলে ঘর অনুযায়ী ভাগটা আনুমানিক, দিনের মোট ঠিক থাকে।','When one booking has several rooms, the split between rooms is an estimate. The daily total is exact.'],
+ tdy:['আজ','Today'], tmr:['আগামীকাল','Tomorrow'], ppl:['{n} জন','{n} people'], stayN:['থাকবেন','staying'], arrN:['আসছেন','arriving'], depN:['ফিরছেন','leaving'], waitN:['পাকা হয়নি','not confirmed'], mSum:['মাসের মোট','Month total'], stayTon:['আজ রাতে থাকবেন','Staying tonight'],
  reg:['খাতা','Register'], regD:['তারিখ','Date'], regP:['লোক','Pax'], regHint:['সংখ্যা মানে কতজন। সংখ্যায় ছুঁলে বিবরণ, + ছুঁলে নতুন বুকিং। হলুদ মানে নাম লেখা বাকি, ? মানে ঘর ঠিক হয়নি।','The number is how many people. Tap a number for details, + to book. Yellow means the name is missing, ? means the room is not decided.'],
  noName:['নাম বাকি','Name pending'], addName:['নাম লিখুন','Add name'], needName:['নাম লেখা বাকি','Names to add'], noRate:['ভাড়া বসানো হয়নি','Rent not set'], noRateP:['ভাড়া বসালে টাকা জমা নেওয়া যাবে। অ্যাডমিন “বদলান” থেকে ভাড়া বসাবেন।','Payments can be taken once the rent is set. An admin sets it from Edit.'], noRoom:['ঘর ঠিক হয়নি, তাই চারটি ঘরই ধরে রাখা আছে। “বদলান” থেকে শুধু দরকারি ঘরগুলি রাখুন।','Rooms are not decided, so all four are held. Use Edit to keep only the rooms needed.'],
  offT:['অফার','Offer'], offP:['জনপ্রতি প্রতি রাত। প্রথম দিকের অনলাইন বুকিংয়ে, আর {n}টি বাকি।','per person per night. For early online bookings, {n} left.'], offD:['অফারে ছাড়','Offer discount'],
@@ -218,7 +224,7 @@ const errText = e => { if (!e || !e.code) console.error(e); const x = (E[e && e.
 const linked = () => window.KH_DEMO || inScript() || /^https:/.test(API_URL);
 
 const LINK = window.KH_LINK || ''; // 'book' = guests only, 'staff' = staff login
-let view = 'home', G = null, fresh = [], openId = '', info = null, S = null, tab = 'today', token = store.get('kh_token'), done = null;
+let view = 'home', G = null, fresh = [], sig0 = '', openId = '', info = null, S = null, tab = 'today', token = store.get('kh_token'), done = null;
 const blank = () => ({ in:'', out:'', adults:2, kids:0, rooms:[], guest:'', phone:'', address:'', ref:'', notes:'', rate:'', discount:'', advance:'', mode:'Cash', id:'', reqId:uid() });
 const staffMode = () => LINK !== 'book' && (LINK === 'staff' || !!window.KH_DEMO || !!token || location.hash.startsWith('#staff'));
 let f = blank(), sf = blank(), calAt = null, q = '', qs = '', mon = '';
@@ -350,12 +356,35 @@ function regV() {
     return `<tr class="${d === I.today ? 'now' : d < I.today ? 'past' : ''}"><th>${num(i + 1)} <small>${fmt(d, { weekday:'short' })}</small></th><td>${pax ? `<b>${num(pax)}</b>` : ''}</td>${R.map(r => { const b = T.find(b => b.rooms.includes(r.name));
       return b ? `<td><button class="n ${unnamed(b) ? 'un' : ''}" data-b="${b.id}" aria-label="${esc(gname(b))}"><b>${noRooms(b) ? '?' : num(split(b)[r.name])}</b><small>${unnamed(b) ? '' : esc(b.guest.split(' ')[0])}</small></button></td>` : `<td>${d < I.today ? '' : `<button data-new="${esc(r.name)}|${d}" aria-label="${esc(r.name)} ${full(d)} ${t('neu')}">+</button>`}</td>`; }).join('')}</tr>`; }).join('')}</tbody></table></div><p class="hint">${t('regHint')}</p>`;
 }
+/* MIS: how many people sleep in each room on each night, for the kitchen and daily running. */
+const heads = a => a.reduce((n, b) => n + b.adults + b.kids, 0);
+const firm = b => live(b) && b.status !== 'Pending' && !(b.status === 'Checked-out' && b.out > S.info.today);
+function dayCount(d) {
+  const F = S.bookings.filter(firm), on = F.filter(b => b.in <= d && d < b.out);
+  return { on, n:heads(on), a:on.reduce((x, b) => x + b.adults, 0), k:on.reduce((x, b) => x + b.kids, 0), arr:heads(F.filter(b => b.in === d)), dep:heads(F.filter(b => b.out === d)), wait:heads(S.bookings.filter(b => b.status === 'Pending' && b.in <= d && d < b.out)) };
+}
+function misDay(h, d) {
+  const c = dayCount(d);
+  return `<div><span>${h}, ${fmt(d)}</span><b>${t('ppl', { n:c.n })} ${t('stayN')}</b><small>${t('adults')} ${num(c.a)}, ${t('kids')} ${num(c.k)}<br>${t('arrN')} ${num(c.arr)}, ${t('depN')} ${num(c.dep)}${c.wait ? `<br>${t('waitN')} ${num(c.wait)}` : ''}</small></div>`;
+}
+function misV() {
+  const I = S.info, adm = S.role === 'admin', m0 = regM || I.today.slice(0, 7), m = !adm && m0 < I.today.slice(0, 7) ? I.today.slice(0, 7) : m0, R = regRooms(I), days = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).getUTCDate(), tot = R.map(() => 0); let all = 0;
+  const rows = Array.from({ length:days }, (_, i) => {
+    const d = add(m + '-01', i), hid = !adm && d < I.today, c = dayCount(d), W = S.bookings.filter(b => b.status === 'Pending' && b.in <= d && d < b.out); all += c.n;
+    return `<tr class="${d === I.today ? 'now' : d < I.today ? 'past' : ''}"><th>${num(i + 1)} ${fmt(d, { month:'short' })}<small>${fmt(d, { weekday:'long' })}</small></th>${R.map((r, j) => {
+      if (hid) return '<td></td>'; const b = c.on.find(b => b.rooms.includes(r.name)), w = !b && W.find(b => b.rooms.includes(r.name)), x = b || w; if (!x) return '<td></td>';
+      const n = noRooms(x) ? '?' : split(x)[r.name]; if (b && n !== '?') tot[j] += n;
+      return `<td><button class="${b ? 'g' : 'w'}" data-b="${x.id}" aria-label="${esc(gname(x))}, ${n === '?' ? '?' : t('ppl', { n })}">${n === '?' ? '?' : num(n)}</button></td>`; }).join('')}<td class="sum1">${hid ? '–' : c.n ? num(c.n) : ''}</td></tr>`;
+  }).join('');
+  return `<div class="money num mday">${misDay(t('tdy'), I.today)}${misDay(t('tmr'), add(I.today, 1))}</div><div class="btns"><button class="btn alt" data-reg="-1" ${!adm && m <= I.today.slice(0, 7) ? 'disabled' : ''}>${t('prev')}</button><button class="btn alt" data-reg="0">${t('today')}</button><button class="btn alt" data-reg="1">${t('nextw')}</button></div><h1>${fmt(m + '-01', { month:'long', year:'numeric' })}</h1>
+  <div class="scroll"><table class="reg mis num"><thead><tr><th>${t('regD')}</th>${R.map(r => `<th>${esc(r.name.replace(/\s*\(.*/, '').replace('Room ', ''))}<small>${rno(I, r.name)}</small></th>`).join('')}<th>${t('misT')}</th></tr></thead><tbody>${rows}</tbody>${adm ? `<tfoot><tr><th>${t('mSum')}</th>${tot.map(n => `<td>${n ? num(n) : ''}</td>`).join('')}<td class="sum1">${num(all)}</td></tr></tfoot>` : ''}</table></div><p class="hint">${t('misHint')} ${t('misSplit')}</p>`;
+}
 function staff() {
   if (!linked()) return home();
   if (!token) return app.innerHTML = `<div class="wrap done stack"><h1>${t('login')}</h1><form class="panel stack" id="inForm" novalidate>${field('u', t('user'), 'autocomplete="username" autocapitalize="none" spellcheck="false"')}${field('p', t('pw'), 'type="password" autocomplete="current-password"')}${err()}<button class="btn">${t('login')}</button></form></div>`;
   if (!S) { app.innerHTML = `<div class="wrap done stack"><p>${t('wait')}</p>${err()}</div>`; return load(); }
-  const adm = S.role === 'admin', tabs = ['today', 'reg', 'cal', 'bks', 'neu', ...(adm ? ['money'] : []), 'me'];
-  app.innerHTML = `<nav class="tabs"><div class="wrap">${tabs.map(k => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${t(k)}${k === 'today' && waiting().length ? ` (${num(waiting().length)})` : ''}</button>`).join('')}</div></nav><div class="wrap staff">${fresh.length && tab !== 'today' ? `<section class="stack" style="gap:8px"><h2>${t('fresh')}</h2><div class="list">${S.bookings.filter(b => fresh.includes(b.id)).map(b => b.status === 'Pending' ? reqRow(b) : bk(b)).join('')}</div></section>` : ''}${FIND.includes(tab) ? `<label class="f find"><span>${t('find1')}</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" value="${esc(q)}"></label>` : ''}<div id="sv" style="display:contents">${{ today:todayV, reg:regV, cal:calV, bks:bksV, neu:neuV, money:moneyV, me:meV }[tab]()}</div></div>`;
+  const adm = S.role === 'admin', tabs = ['today', 'mis', 'reg', 'cal', 'bks', 'neu', ...(adm ? ['money'] : []), 'me'];
+  app.innerHTML = `<nav class="tabs"><div class="wrap">${tabs.map(k => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${t(k)}${k === 'today' && waiting().length ? ` (${num(waiting().length)})` : ''}</button>`).join('')}</div></nav><div class="wrap staff">${fresh.length && tab !== 'today' ? `<section class="stack" style="gap:8px"><h2>${t('fresh')}</h2><div class="list">${S.bookings.filter(b => fresh.includes(b.id)).map(b => b.status === 'Pending' ? reqRow(b) : bk(b)).join('')}</div></section>` : ''}${FIND.includes(tab) ? `<label class="f find"><span>${t('find1')}</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" value="${esc(q)}"></label>` : ''}<div id="sv" style="display:contents">${{ today:todayV, mis:misV, reg:regV, cal:calV, bks:bksV, neu:neuV, money:moneyV, me:meV }[tab]()}</div></div>`;
   if (tab === 'neu') staffLive();
   if (tab === 'bks') filterB();
   if (q && FIND.includes(tab)) search();
@@ -363,7 +392,9 @@ function staff() {
 async function load(quiet) {
   try {
     const old = S && new Set(S.bookings.map(b => b.id)); S = await api('list', { token }); info = S.info;
+    if (window.KunsangApp && KunsangApp.setWatch) KunsangApp.setWatch(S.role === 'staff');
     if (window.KunsangApp && KunsangApp.setSession) KunsangApp.setSession(token, API_URL);
+    const sig = JSON.stringify(S.bookings.map(b => [b.id, b.status, b.in, b.out, b.adults, b.kids, b.rooms])); if (sig0 && sig !== sig0 && window.KunsangApp && KunsangApp.setWatch) KunsangApp.checkNow(); sig0 = sig;
     if (old) { const n = S.bookings.filter(b => b.source === 'Online' && !old.has(b.id)).map(b => b.id); if (n.length) { fresh = [...n, ...fresh]; if (window.KunsangApp && KunsangApp.checkNow) KunsangApp.checkNow(); } }
     if (!quiet) staff();
     if (openId && S.bookings.some(b => b.id === openId)) { const id = openId; openId = ''; if (quiet) staff(); openB(id); }
@@ -371,7 +402,9 @@ async function load(quiet) {
   }
   catch (e) { if (e.code === 'session') { logout(); say(errText(e)); } else if (!quiet) { say(errText(e)); const x = $('#err'); if (x && !S) x.insertAdjacentHTML('beforeend', `<p style="padding-top:12px"><button class="btn" data-go="staff">${t('retry')}</button></p>`); } return false; }
 }
-function logout() { if (window.KunsangApp && KunsangApp.clearSession) KunsangApp.clearSession(); fresh = []; q = ''; token = null; S = null; store.set('kh_token', null); if (dlg.open) dlg.close(); view = 'staff'; render(); }
+/* Tells the phone app that this change was made here, so it does not notify the person who made it. */
+const own = id => { if (window.KunsangApp && KunsangApp.own) KunsangApp.own(id); };
+function logout() { sig0 = ''; if (window.KunsangApp && KunsangApp.clearSession) KunsangApp.clearSession(); fresh = []; q = ''; token = null; S = null; store.set('kh_token', null); if (dlg.open) dlg.close(); view = 'staff'; render(); }
 const live = b => !['Cancelled', 'Expired'].includes(b.status);
 const bk = b => `<button class="bk num" data-b="${b.id}"><span><b>${esc(gname(b))}</b><br><small>${fmt(b.in)} – ${fmt(b.out)}, ${esc(b.rooms.join(', '))}</small></span><span class="r"><span class="st ${b.status}">${ST[b.status][L()]}</span><br><small>${!b.total ? t('noRate') : b.balance > 0 ? t('bal') + ' ' + rs(b.balance) : t('paid') + ' ' + rs(b.paid)}</small></span></button>`;
 const sect = (h, a, e = 'none') => `<section class="stack" style="gap:8px"><h2>${h}</h2><div class="list">${a.length ? a.map(bk).join('') : `<p class="empty">${t(e)}</p>`}</div></section>`;
@@ -385,14 +418,14 @@ function guestMsg(b) {
 function todayV() {
   const d = S.info.today, B = S.bookings.filter(live), up = (a, b) => a.in < b.in ? -1 : 1, sum = a => a.reduce((x, p) => x + p.amount, 0);
   const free = S.info.rooms.filter(r => !S.info.busy[r.name].includes(d)).length, web = waiting();
-  return `<div class="money num"><div>${t('mFree')}<b>${num(free)} ${t('rooms')}</b></div>${S.role === 'admin' ? `<div>${t('tGot')}<b>${rs(sum(S.payments.filter(p => p.date === d)))}</b></div><div>${t('mGot')}<b>${rs(sum(S.payments.filter(p => p.date.slice(0, 7) === d.slice(0, 7))))}</b></div><div class="due">${t('mDue')}<b>${rs(B.reduce((a, b) => a + Math.max(0, b.balance), 0))}</b></div>` : ''}</div>
+  return `<div class="money num"><div>${t('stayTon')}<b>${t('ppl', { n:dayCount(d).n })}</b></div><div>${t('mFree')}<b>${num(free)} ${t('rooms')}</b></div>${S.role === 'admin' ? `<div>${t('tGot')}<b>${rs(sum(S.payments.filter(p => p.date === d)))}</b></div><div>${t('mGot')}<b>${rs(sum(S.payments.filter(p => p.date.slice(0, 7) === d.slice(0, 7))))}</b></div><div class="due">${t('mDue')}<b>${rs(B.reduce((a, b) => a + Math.max(0, b.balance), 0))}</b></div>` : ''}</div>
   ${web.length ? `<section class="stack" style="gap:8px"><h2>${t('req')}</h2><div class="list">${web.map(reqRow).join('')}</div></section>` : ''}${B.some(b => unnamed(b) && b.out > d) ? sect(t('needName'), B.filter(b => unnamed(b) && b.out > d).sort(up)) : ''}${sect(t('arr'), B.filter(b => b.in === d && b.status !== 'Checked-out'))}${sect(t('dep'), B.filter(b => b.out === d))}${sect(t('stay'), B.filter(b => b.status === 'Checked-in' && b.out !== d))}${sect(t('next'), B.filter(b => b.in > d && b.in <= add(d, 7)).sort(up))}<button class="btn alt" data-act="refresh">${t('refresh')}</button>`;
 }
 function calV() {
   const I = S.info, a = calAt || I.today, ds = Array.from({ length:14 }, (_, i) => add(a, i)), B = S.bookings.filter(b => live(b) && !(b.status === 'Checked-out' && b.out > I.today));
   return `<div class="btns"><button class="btn alt" data-cal="-14">${t('prev')}</button><button class="btn alt" data-cal="0">${t('today')}</button><button class="btn alt" data-cal="14">${t('nextw')}</button></div><p class="hint">${t('tapCal')}</p>
   <div class="scroll"><table class="cal num"><thead><tr><th>${fmt(a, { month:'long', year:'numeric' })}</th>${ds.map(d => `<th class="${d === I.today ? 'now' : ''}">${fmt(d, { weekday:'short' })}<br><b>${num(D(d).getUTCDate())}</b></th>`).join('')}</tr></thead><tbody>${I.rooms.map(r => `<tr><th>${rno(I, r.name)}, ${esc(r.name)}</th>${ds.map(d => { const b = B.find(b => b.rooms.includes(r.name) && b.in <= d && d < b.out);
-    if (b) return `<td><button class="on ${b.status}" data-b="${b.id}" title="${esc(gname(b))}">${esc(unnamed(b) ? '?' : b.guest.split(' ')[0])}</button></td>`;
+    if (b) return `<td><button class="on ${b.status}" data-b="${b.id}" title="${esc(gname(b))}"><b>${noRooms(b) ? '?' : num(split(b)[r.name])}</b><small>${unnamed(b) ? '' : esc(b.guest.split(' ')[0])}</small></button></td>`;
     return `<td>${I.busy[r.name].includes(d) ? '•' : `<button data-new="${esc(r.name)}|${d}" aria-label="${esc(r.name)} ${full(d)} ${t('neu')}">+</button>`}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 /* ---------- search ---------- */
@@ -518,7 +551,7 @@ document.addEventListener('click', async ev => {
   else if (d.act === 'copy') { try { await navigator.clipboard.writeText(BOOK_LINK); e.textContent = t('copied'); } catch {} }
   else if (d.step) { const [k, n] = d.step.split(','), F = cur(); F[k] = Math.min(40, Math.max(k === 'adults' ? 1 : 0, F[k] + +n)); e.parentNode.querySelector('output').textContent = num(F[k]); liveNow(); }
   else if (d.room) { const F = cur(), n = d.room; F.rooms = F.rooms.includes(n) ? F.rooms.filter(x => x !== n) : [...F.rooms, n]; liveNow(); [...document.querySelectorAll('.room')].find(x => x.dataset.room === n)?.focus({ preventScroll:true }); }
-  else if (d.tab) { if (d.tab === 'neu') sf = blank(); tab = d.tab; staff(); scrollTo(0, 0); if (tab === 'reg') $('.reg .now')?.scrollIntoView({ block:'center' }); }
+  else if (d.tab) { if (d.tab === 'neu') sf = blank(); tab = d.tab; staff(); scrollTo(0, 0); if (['reg', 'mis'].includes(tab) && +S.info.today.slice(8) > 6) $('.reg .now')?.scrollIntoView({ block:'center' }); }
   else if (d.cal) { calAt = d.cal === '0' ? null : add(calAt || S.info.today, +d.cal); staff(); }
   else if (d.reg) { const x = D((regM || S.info.today.slice(0, 7)) + '-01'); x.setUTCMonth(x.getUTCMonth() + +d.reg); regM = d.reg === '0' ? '' : x.toISOString().slice(0, 7); staff(); if (d.reg === '0') $('.reg .now')?.scrollIntoView({ block:'center' }); }
   else if (d.new) { const [r, x] = d.new.split('|'); sf = { ...blank(), in:x, out:add(x, 1), rooms:[r] }; tab = 'neu'; staff(); scrollTo(0, 0); }
@@ -528,7 +561,7 @@ document.addEventListener('click', async ev => {
     if (d.st === 'Cancelled' && !d.sure) { d.sure = 1; e.textContent = t(d.from === 'Pending' ? 'noSure' : 'cxSure'); return; }
     if (e.disabled) return; e.disabled = true; const was = e.textContent; e.textContent = t('wait');
     const copy = S.bookings.find(b => b.id === d.id);
-    try { await api('status', { token, id:d.id, status:d.st, from:d.from }); await load(true); if (!S.bookings.some(b => b.id === d.id)) S.bookings.push({ ...copy, status:d.st }); staff(); openB(d.id, d.from === 'Pending' ? t(d.st === 'Confirmed' ? 'told' : 'toldNo') : true); }
+    try { own(d.id); await api('status', { token, id:d.id, status:d.st, from:d.from }); await load(true); if (!S.bookings.some(b => b.id === d.id)) S.bookings.push({ ...copy, status:d.st }); staff(); openB(d.id, d.from === 'Pending' ? t(d.st === 'Confirmed' ? 'told' : 'toldNo') : true); }
     catch (x) {
       if (x.code === 'session') { logout(); return say(errText(x)); }
       if (['changed', 'taken'].includes(x.code)) { await load(true); staff(); }
@@ -560,7 +593,7 @@ document.addEventListener('submit', ev => {
   if (F.id === 'inForm') busy(b, async () => { const r = await api('login', { user:v('u'), password:v('p') }); token = r.token; store.set('kh_token', token); S = null; tab = 'today'; staff(); });
   if (F.id === 'sForm') busy(b, async () => {
     if (nightsOf(sf.in, sf.out) < 1) throw { code:'dates' }; if (!sf.rooms.length) throw { code:'rooms' };
-    const { o, ...x } = sf; const r = await api('save', { token, ...x }); await load(true); sf = blank(); tab = 'bks'; q = qs = ''; staff(); openB(r.id, true);
+    const { o, ...x } = sf; if (x.id) own(x.id); const r = await api('save', { token, ...x }); own(r.id); await load(true); sf = blank(); tab = 'bks'; q = qs = ''; staff(); openB(r.id, true);
   });
   if (F.id === 'payForm') busy(b, async () => { const n = v('a').replace(/[০-৯]/g, c => c.charCodeAt(0) - 2534).replace(/[₹, ]/g, ''); if (!/^-?\d+$/.test(n)) throw { code:'amount' }; await api('pay', { token, id:F.dataset.id, reqId:F.dataset.req, amount:+n, mode:v('m'), note:v('nt') }); await load(true); staff(); openB(F.dataset.id, true); }, 'derr');
   if (F.id === 'nameForm') busy(b, async () => { await api('guest', { token, id:F.dataset.id, guest:v('g'), phone:v('ph') }); await load(true); staff(); openB(F.dataset.id, true); }, 'derr');
