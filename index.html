@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kunsang Homestay, ঘর বুকিং</title>
-<meta name="description" content="Kunsang Homestay by Nature Lover. কোন তারিখে কোন ঘর খালি দেখুন, সরাসরি বুকিং করুন।">
+<meta name="description" content="Kunsang Homestay by Nature Lover, রামধুরা, কালিম্পং। তারিখ দিয়ে ঘর খালি আছে কি না দেখুন, সরাসরি বুকিং করুন।">
 <meta property="og:title" content="Kunsang Homestay, ঘর বুকিং">
-<meta property="og:description" content="কোন তারিখে কোন ঘর খালি দেখুন, সরাসরি বুকিং করুন।">
+<meta property="og:description" content="রামধুরা, কালিম্পং। তারিখ দিয়ে ঘর খালি আছে কি না দেখুন, সরাসরি বুকিং করুন।">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://biswajitmallicksp-commits.github.io/kunsang-booking/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="theme-color" content="#12463F">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -44,18 +47,15 @@ button{cursor:pointer}
 .offer b{font:700 1.3rem 'Baloo Da 2',sans-serif;color:#fff;background:var(--red);padding:5px 12px;flex:none}
 .offer s{font-size:1.1rem}.offer strong{font:700 1.75rem/1 'Baloo Da 2',sans-serif}
 .sum .off{background:var(--yellow);font-weight:600;padding:5px 9px;margin:0 -9px}
-.rope{overflow-x:auto;margin:14px 0 0;padding:4px 18px 10px;scrollbar-width:thin;position:relative;z-index:1;-webkit-overflow-scrolling:touch}
-.rope ol{list-style:none;margin:0 auto;padding:0;display:flex;width:max-content;border-top:3px solid var(--pine2)}
-.rope li{padding:0 3px;position:relative}
-.mon{position:absolute;top:-1.9em;left:4px;font-weight:600;font-size:.92rem;white-space:nowrap;color:var(--pine2)}
-.rope ol{margin-top:1.8em}
-.flag{width:54px;height:86px;border:0;border-radius:0;padding:7px 0 14px;display:flex;flex-direction:column;align-items:center;line-height:1.15;color:#fff;clip-path:polygon(0 0,100% 0,100% 88%,83% 100%,67% 88%,50% 100%,33% 88%,17% 100%,0 88%);transform-origin:top;transition:transform .18s}
-.flag b{font:700 1.35rem/1.1 'Baloo Da 2',sans-serif}.flag span{font-size:.8rem}
-li:nth-child(5n+1) .flag{background:var(--blue)}li:nth-child(5n+2) .flag{background:#fff;color:var(--ink)}
-li:nth-child(5n+3) .flag{background:var(--red)}li:nth-child(5n+4) .flag{background:var(--green)}li:nth-child(5n) .flag{background:var(--yellow);color:var(--ink)}
-.rope .flag.full{background:#B8C6C8;color:#44575A}.flag.full b{text-decoration:line-through}
-.flag.sel{transform:scaleY(1.17)}
-.rope li.sel::before{content:"";position:absolute;left:0;right:0;top:-9px;height:9px;background:var(--pine2)}
+.rope{position:relative;height:74px;margin-top:16px;display:flex;justify-content:center;gap:6px;border-top:3px solid var(--pine2);overflow:hidden;z-index:1}
+.rope i{flex:none;width:46px;height:62px;clip-path:polygon(0 0,100% 0,100% 88%,83% 100%,67% 88%,50% 100%,33% 88%,17% 100%,0 88%)}
+.rope i:nth-child(5n+1){background:var(--blue)}.rope i:nth-child(5n+2){background:#fff}.rope i:nth-child(5n+3){background:var(--red)}.rope i:nth-child(5n+4){background:var(--green)}.rope i:nth-child(5n){background:var(--yellow)}
+.gnav{background:var(--pine2)}.gnav .wrap{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 10px;min-height:0;gap:0}
+.gnav a,.gnav button{background:none;border:0;border-bottom:4px solid transparent;color:#CFE1DD;padding:11px 10px 7px;white-space:nowrap;min-height:48px;text-decoration:none}
+.gnav [aria-current=page]{border-color:var(--yellow);color:#fff;font-weight:600}
+.phone{font:700 2rem/1.2 'Baloo Da 2',sans-serif;color:var(--pine2);text-decoration:none}
+.one{max-width:640px;margin:0 auto;padding:26px 0 60px}.one .free{font:700 1.25rem/1.3 'Baloo Da 2',sans-serif}
+.find input{padding-left:14px}.share{word-break:break-all;font-weight:600}
 /* booking */
 .book{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding:26px 0 60px}
 .panel{background:var(--snow);padding:20px 18px;border-top:4px solid var(--pine)}
@@ -124,10 +124,9 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;font-weight:50
 <body>
 <header class="top"><div class="wrap">
  <button class="brand" data-go="home">Kunsang Homestay<small>Nature Lover</small></button>
- <button class="t" data-go="mine" id="tMine"></button>
  <button class="t" data-go="staff" id="tStaff"></button>
  <button class="t" data-act="lang" id="tLang"></button>
-</div></header>
+</div><nav class="gnav" id="gnav"></nav></header>
 <main id="app"></main>
 <dialog id="dlg"></dialog>
 <script>
@@ -137,8 +136,11 @@ const store = { get(k){ try { return localStorage.getItem(k) } catch { return nu
 let lang = store.get('kh_lang') || 'bn';
 const W = {
  mine:['আমার বুকিং','My booking'], staff:['স্টাফ','Staff'], h1:['পাহাড়ে কবে আসছেন?','When are you coming to the hills?'],
- sub:['প্রতিটি পতাকা একটি দিন, সংখ্যাটি কতগুলি ঘর খালি। আসার দিন ছুঁয়ে, তারপর ফেরার দিন ছুঁন।','Each flag is a day and shows how many rooms are free. Tap the day you arrive, then the day you leave.'],
- free:['খালি','free'], full:['ভর্তি','full'], in:['আসার দিন','Check-in'], out:['ফেরার দিন','Check-out'], adults:['বড়','Adults'], kids:['বাচ্চা (১২-র কম)','Kids (under 12)'],
+ sub:['নাম আর তারিখ দিন, সঙ্গে সঙ্গে জানতে পারবেন ঘর খালি আছে কি না।','Give your name and dates to see at once if rooms are free.'], step1:['নাম ও তারিখ দিন','Your name and dates'], chk:['ঘর খালি আছে কি না দেখুন','Check if rooms are free'], isFree:['{n}টি ঘর খালি আছে','Rooms free: {n}'], notFree:['এই তারিখে কোনো ঘর খালি নেই','No rooms are free on these dates'], other:['অন্য তারিখ দিয়ে দেখুন, অথবা আমাদের জানান।','Try other dates, or contact us.'], nBook:['বুকিং','Booking'], nPay:['পেমেন্ট','Payment'],
+ payH:['পেমেন্ট','Payment'], payP:['পেমেন্টের জন্য যোগাযোগ করুন','For payment, please contact'], payC:['ফোন করুন','Call now'], payN:['ফোন করার সময় আপনার বুকিং নম্বরটি বলুন।','Have your booking number ready when you call.'],
+ find1:['নাম, ফোন, বুকিং নম্বর, ঘর বা তারিখ খুঁজুন','Search name, phone, booking number, room or date'], foundN:['{n}টি পাওয়া গেছে','{n} found'], noFind:['কিছু পাওয়া যায়নি। নামের একটা অংশ, ফোনের শেষ কয়েকটা সংখ্যা, বা তারিখ যেমন 26/12 দিয়ে দেখুন।','Nothing found. Try part of the name, the last digits of the phone, or a date such as 26/12.'], fresh:['নতুন অনলাইন বুকিং','New online booking'],
+ shareH:['অতিথিদের জন্য বুকিং লিংক','Booking link for guests'], shareP:['Facebook আর WhatsApp-এ শুধু এই লিংকটি দিন।','Share only this link on Facebook and WhatsApp.'], shareW:['WhatsApp-এ পাঠান','Send on WhatsApp'], copy:['লিংক কপি করুন','Copy link'], copied:['কপি হয়েছে','Copied'],
+ in:['আসার দিন','Check-in'], out:['ফেরার দিন','Check-out'], adults:['বড়','Adults'], kids:['বাচ্চা (১২-র কম)','Kids (under 12)'],
  dates:['তারিখ ও লোকসংখ্যা','Dates and guests'], pick:['ঘর বেছে নিন','Choose rooms'], cap:['{n} জন বড়','{n} adults'], avail:['খালি আছে','Available'], booked:['বুকড','Booked'],
  yours:['আপনার তথ্য','Your details'], name:['নাম','Name'], phone:['ফোন নম্বর','Phone number'], addr:['ঠিকানা','Address'], ref:['কার মাধ্যমে জানলেন','Who referred you'], opt:[' (ঐচ্ছিক)',' (optional)'], notes:['বিশেষ অনুরোধ','Special request'], note2:['নোট','Notes'],
  nights:['{n} রাত','{n} nights'], rent:['ভাড়া','Rent'], perhead:['জনপ্রতি প্রতি রাত','per person per night'], disc:['ছাড়','Discount'], total:['মোট','Total'], paid:['জমা','Paid'], bal:['বাকি','Balance'],
@@ -205,8 +207,10 @@ async function api(action, data = {}) {
 const errText = e => { if (!e || !e.code) console.error(e); const x = (E[e && e.code] || E.server)[L()]; return e && (e.code === 'taken' || e.code === 'net') && e.info ? x + ' ' + e.info.join(', ') : x; };
 const linked = () => window.KH_DEMO || inScript() || /^https:/.test(API_URL);
 
-let view = 'home', info = null, S = null, tab = 'today', token = store.get('kh_token'), done = null, seen = null;
+const LINK = window.KH_LINK || ''; // 'book' = guests only, 'staff' = staff login
+let view = 'home', G = null, fresh = [], openId = '', info = null, S = null, tab = 'today', token = store.get('kh_token'), done = null, seen = null;
 const blank = () => ({ in:'', out:'', adults:2, kids:0, rooms:[], guest:'', phone:'', address:'', ref:'', notes:'', rate:'', discount:'', advance:'', mode:'Cash', id:'', reqId:uid() });
+const staffMode = () => LINK !== 'book' && (LINK === 'staff' || !!window.KH_DEMO || !!token || location.hash.startsWith('#staff'));
 let f = blank(), sf = blank(), calAt = null, q = '', qs = '', mon = '';
 
 /* ---------- shared pieces ---------- */
@@ -242,38 +246,50 @@ const err = (id = 'err') => `<div id="${id}" role="alert"></div>`;
 const say = (m, ok, id = 'err') => { const e = document.getElementById(id); if (e) { e.innerHTML = m ? `<p class="msg ${ok ? 'ok' : ''}">${esc(m)}</p>` : ''; if (m) e.scrollIntoView({ block:'nearest' }); } };
 
 /* ---------- guest pages ---------- */
-const REVIEWS = 'https://www.google.com/travel/hotels/s/tV6TxaZPdfpU2QhD8', MAP = 'https://www.google.com/maps/search/?api=1&query=Kunsang%20Homestay%20Ramdhura%20Kalimpong&query_place_id=ChIJHSMY0c0d5DkRZkjAVBmYXow';
+const REVIEWS = 'https://www.google.com/travel/hotels/s/tV6TxaZPdfpU2QhD8', FACEBOOK = 'https://www.facebook.com/profile.php?id=61597671099391', BOOK_LINK = 'https://biswajitmallicksp-commits.github.io/kunsang-booking/book/', MAP = 'https://www.google.com/maps/search/?api=1&query=Kunsang%20Homestay%20Ramdhura%20Kalimpong&query_place_id=ChIJHSMY0c0d5DkRZkjAVBmYXow';
 const mapBtn = () => `<a class="btn alt" target="_blank" rel="noopener" href="${MAP}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.400a2.600 2.600 0 0 1 0 5.200z"/></svg>${t('loc')}</a>`;
 const placeHtml = () => `<div class="place"><span>${t('place')}</span><a class="btn alt" target="_blank" rel="noopener" href="${REVIEWS}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.600 7.200.800-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg>${t('rev')}</a>${mapBtn()}</div>`;
 const offerRate = I => Math.max(I.minRate || 0, Math.round(I.rate * (100 - I.offer.percent) / 100));
 const offerHtml = I => I.offer.percent && offerRate(I) < I.rate ? `<div class="offer num"><b>${t('offT')}</b><span><s>${rs(I.rate)}</s> <strong>${rs(offerRate(I))}</strong> ${t('offP', { n:I.offer.left })}</span></div>` : '';
-function rope(I) {
-  let last = '';
-  return `<div class="rope" id="rope" tabindex="0" aria-label="${t('in')}"><ol>${Array.from({ length:90 }, (_, i) => {
-    const d = add(I.today, i), n = I.rooms.filter(r => !I.busy[r.name].includes(d)).length, m = d.slice(0, 7), sel = f.in && (d === f.in || (d > f.in && d <= f.out));
-    const head = m !== last ? `<span class="mon">${fmt(d, { month:'long' })}</span>` : ''; last = m;
-    return `<li class="${sel ? 'sel' : ''}">${head}<button class="flag ${n ? '' : 'full'} ${sel ? 'sel' : ''}" data-day="${d}" aria-label="${full(d)}, ${n ? num(n) + ' ' + t('free') : t('full')}"><span>${fmt(d, { weekday:'short' })}</span><b>${num(D(d).getUTCDate())}</b><span>${n ? num(n) + ' ' + t('free') : t('full')}</span></button></li>`;
-  }).join('')}</ol></div>`;
-}
+const rope = `<div class="rope" aria-hidden="true">${'<i></i>'.repeat(26)}</div>`;
 const hills = `<svg class="hills" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 120 130 60l70 30L340 8l90 62 60-26 130 78 120-70 80 40L970 20l110 74 120-30v116H0z"/><path fill="#7FA9A6" d="M0 140l160-46 130 40 180-60 170 62 190-48 160 42 210-52v102H0z"/><path fill="#E9F1F0" d="M0 165q300-40 600-10t600-12v37H0z"/></svg>`;
 function home() {
   if (!linked()) return app.innerHTML = `<div class="hero"><div class="wrap"><h1>${t('h1')}</h1><p>${t('notLinked')}</p><p style="padding:14px 0 50px"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(WA(), 'Kunsang Homestay')}">${t('waAsk')}</a></p></div>${hills}</div>`;
   if (done) return doneView();
-  app.innerHTML = `<div class="hero"><div class="wrap"><h1>${t('h1')}</h1>${placeHtml()}${info ? offerHtml(info) : ''}<p>${t(info ? 'sub' : 'loading')}</p></div>${info ? rope(info) : err()}${hills}</div>
-  ${info ? `<form class="wrap book" id="gForm" novalidate><div class="stack"><section class="panel stack"><h2>${t('dates')}</h2>${datesHtml(f, info.today)}${info.kidPercent ? '' : `<p class="hint">${t('kidFree')}</p>`}</section><section class="panel stack"><h2>${t('pick')}</h2><div id="rooms"></div></section></div>
-  <section class="panel stack"><h2>${t('yours')}</h2>${field('guest', t('name'), 'autocomplete="name" maxlength="80"', f.guest)}${field('phone', t('phone'), 'type="tel" inputmode="tel" autocomplete="tel" maxlength="18"', f.phone)}${field('address', t('addr') + t('opt'), 'maxlength="150"', f.address)}${field('ref', t('ref') + t('opt'), 'maxlength="80"', f.ref)}
+  app.innerHTML = `<div class="hero"><div class="wrap"><h1>${t('h1')}</h1>${placeHtml()}${info ? offerHtml(info) : ''}<p>${t(info ? 'sub' : 'loading')}</p></div>${info ? '' : err()}${rope}${hills}</div>
+  ${info ? `<form class="one stack" id="gForm" novalidate><section class="panel stack"><h2>${t('step1')}</h2>${field('guest', t('name'), 'autocomplete="name" maxlength="80"', f.guest)}${datesHtml(f, info.today)}${info.kidPercent ? '' : `<p class="hint">${t('kidFree')}</p>`}${err()}<button type="button" class="btn wide" data-act="check">${t('chk')}</button></section><div id="step2" class="stack"></div></form>` : ''}`;
+  if (info) step2();
+}
+/* The server answers only for the dates asked, so a guest never receives the booking calendar. */
+async function check() {
+  G = null; step2();
+  if (f.guest.trim().length < 2) throw { code:'name' }; if (nightsOf(f.in, f.out) < 1) throw { code:'dates' };
+  const { free } = await api('check', { guest:f.guest, in:f.in, out:f.out }), nights = Array.from({ length:nightsOf(f.in, f.out) }, (_, i) => add(f.in, i));
+  G = { in:f.in, out:f.out, free, I:{ ...info, busy:Object.fromEntries(info.rooms.map(r => [r.name, free.includes(r.name) ? [] : nights])) } };
+  step2();
+}
+function step2() {
+  const box = $('#step2'); if (!box) return;
+  if (!G) return box.innerHTML = '';
+  const ask = `<div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(WA(), `Kunsang Homestay\n${f.guest}\n${f.in} to ${f.out}`)}">${t('waAsk')}</a></div>`;
+  if (!G.free.length) return box.innerHTML = `<section class="panel stack"><p class="free">${t('notFree')}</p><p>${fmt(G.in)} – ${fmt(G.out)}। ${t('other')}</p>${ask}</section>`;
+  box.innerHTML = `<section class="panel stack"><p class="free">${t('isFree', { n:G.free.length })}, ${fmt(G.in)} – ${fmt(G.out)}</p><h2>${t('pick')}</h2><div id="rooms"></div></section>
+  <section class="panel stack"><h2>${t('yours')}</h2>${field('phone', t('phone'), 'type="tel" inputmode="tel" autocomplete="tel" maxlength="18"', f.phone)}${field('address', t('addr') + t('opt'), 'maxlength="150"', f.address)}${field('ref', t('ref') + t('opt'), 'maxlength="80"', f.ref)}
   <label class="f"><span>${t('notes') + t('opt')}</span><textarea data-k="notes" maxlength="400">${esc(f.notes)}</textarea></label><input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <div id="sum"></div><p class="msg note">${t('norefund')}</p>${err()}<button class="btn wide">${t('book')}</button><p class="hint">${t('hold', { n:info.holdHours })}</p><a class="btn alt" target="_blank" rel="noopener" href="${waLink(WA(), 'Kunsang Homestay')}">${t('waAsk')}</a></section></form>` : ''}`;
-  if (info) guestLive();
+  <div id="sum"></div><p class="msg note">${t('norefund')}</p>${err('berr')}<button class="btn wide">${t('book')}</button><p class="hint">${t('hold', { n:info.holdHours })}</p>${ask}</section>`;
+  guestLive();
 }
 function guestLive() {
-  $('#rooms').innerHTML = roomsHtml(info, f);
+  if (!G || !$('#rooms')) return;
+  $('#rooms').innerHTML = roomsHtml(G.I, f);
   const c = capOf(info, f);
   $('#sum').innerHTML = sumHtml(info, f, true) + (f.rooms.length && f.adults > c ? `<p class="msg note">${t('needCap', { c })}</p>` : '');
 }
+const payHtml = () => { const n = info && info.payPhone || '9830707995', who = info && info.payName || 'Mr. Soubhik Indu'; return `<section class="panel stack"><p>${t('payP')}</p><h2>${esc(who)}</h2><a class="phone num" href="tel:+91${n}">${n.slice(0, 5)} ${n.slice(5)}</a><a class="btn wide" href="tel:+91${n}">${t('payC')}</a><p class="hint">${t('payN')}</p></section>`; };
+function pay() { app.innerHTML = `<div class="wrap done stack"><h1>${t('payH')}</h1>${payHtml()}<p class="msg note">${t('norefund')}</p></div>`; }
 function doneView() {
   const b = done, m = `Kunsang Homestay booking ${b.id}\n${b.guest}, ${b.phone}\n${b.rooms.join(', ')}\n${b.in} to ${b.out}\nAdults ${b.adults}, Kids ${b.kids}\nTotal Rs ${b.total}`;
-  app.innerHTML = `<div class="wrap done stack"><h1>${t('doneH')}</h1><p>${t('doneP')}</p><p class="code num">${b.id}</p><div class="panel">${card(b)}</div><p class="msg note">${t('norefund')}</p><a class="btn wa" target="_blank" rel="noopener" href="${waLink(WA(), m)}">${t('waSend')}</a>${mapBtn()}<button class="btn alt" data-act="again">${t('another')}</button></div>`;
+  app.innerHTML = `<div class="wrap done stack"><h1>${t('doneH')}</h1><p>${t('doneP')}</p><p class="code num">${b.id}</p><div class="panel">${card(b)}</div><p class="msg note">${t('norefund')}</p><a class="btn wa" target="_blank" rel="noopener" href="${waLink(WA(), m)}">${t('waSend')}</a>${payHtml()}${mapBtn()}<button class="btn alt" data-act="again">${t('another')}</button></div>`;
 }
 const card = b => `<div class="sum num"><div><span>${t('guest')}</span><span>${esc(b.guest)}</span></div><div><span>${t('rooms')}</span><span>${esc(b.rooms.join(', '))}</span></div><div><span>${t('in')}</span><span>${full(b.in)}</span></div><div><span>${t('out')}</span><span>${full(b.out)}</span></div><div><span>${t('adults')} + ${t('kids')}</span><span>${num(b.adults)} + ${num(b.kids)}</span></div><div class="tot"><span>${t('total')}</span><span>${rs(b.total)}</span></div><div><span>${t('paid')}</span><span>${rs(b.paid || 0)}</span></div><div><b>${t('bal')}</b><b>${rs(b.balance ?? b.total)}</b></div></div>`;
 function mine() {
@@ -305,15 +321,23 @@ function staff() {
   if (!token) return app.innerHTML = `<div class="wrap done stack"><h1>${t('login')}</h1><form class="panel stack" id="inForm" novalidate>${field('u', t('user'), 'autocomplete="username" autocapitalize="none" spellcheck="false"')}${field('p', t('pw'), 'type="password" autocomplete="current-password"')}${err()}<button class="btn">${t('login')}</button></form></div>`;
   if (!S) { app.innerHTML = `<div class="wrap done stack"><p>${t('wait')}</p>${err()}</div>`; return load(); }
   const adm = S.role === 'admin', tabs = ['today', 'reg', 'cal', 'bks', 'neu', ...(adm ? ['money'] : []), 'me'];
-  app.innerHTML = `<nav class="tabs"><div class="wrap">${tabs.map(k => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${t(k)}</button>`).join('')}</div></nav><div class="wrap staff">${{ today:todayV, reg:regV, cal:calV, bks:bksV, neu:neuV, money:moneyV, me:meV }[tab]()}</div>`;
+  app.innerHTML = `<nav class="tabs"><div class="wrap">${tabs.map(k => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${t(k)}</button>`).join('')}</div></nav><div class="wrap staff">${fresh.length ? `<section class="stack" style="gap:8px"><h2>${t('fresh')}</h2><div class="list">${S.bookings.filter(b => fresh.includes(b.id)).map(bk).join('')}</div></section>` : ''}${FIND.includes(tab) ? `<label class="f find"><span>${t('find1')}</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" value="${esc(q)}"></label>` : ''}<div id="sv" style="display:contents">${{ today:todayV, reg:regV, cal:calV, bks:bksV, neu:neuV, money:moneyV, me:meV }[tab]()}</div></div>`;
   if (tab === 'neu') staffLive();
   if (tab === 'bks') filterB();
+  if (q && FIND.includes(tab)) search();
 }
 async function load(quiet) {
-  try { S = await api('list', { token }); info = S.info; if (!quiet) staff(); return true; }
+  try {
+    const old = S && new Set(S.bookings.map(b => b.id)); S = await api('list', { token }); info = S.info;
+    if (window.KunsangApp && KunsangApp.setSession) KunsangApp.setSession(token, API_URL);
+    if (old) { const n = S.bookings.filter(b => b.source === 'Online' && !old.has(b.id)).map(b => b.id); if (n.length) { fresh = [...n, ...fresh]; if (window.KunsangApp && KunsangApp.checkNow) KunsangApp.checkNow(); } }
+    if (!quiet) staff();
+    if (openId && S.bookings.some(b => b.id === openId)) { const id = openId; openId = ''; if (quiet) staff(); openB(id); }
+    return true;
+  }
   catch (e) { if (e.code === 'session') { logout(); say(errText(e)); } else if (!quiet) { say(errText(e)); const x = $('#err'); if (x && !S) x.insertAdjacentHTML('beforeend', `<p style="padding-top:12px"><button class="btn" data-go="staff">${t('retry')}</button></p>`); } return false; }
 }
-function logout() { token = null; S = null; store.set('kh_token', null); if (dlg.open) dlg.close(); view = 'staff'; render(); }
+function logout() { if (window.KunsangApp && KunsangApp.clearSession) KunsangApp.clearSession(); fresh = []; q = ''; token = null; S = null; store.set('kh_token', null); if (dlg.open) dlg.close(); view = 'staff'; render(); }
 const live = b => !['Cancelled', 'Expired'].includes(b.status);
 const bk = b => `<button class="bk num" data-b="${b.id}"><span><b>${esc(gname(b))}</b><br><small>${fmt(b.in)} – ${fmt(b.out)}, ${esc(b.rooms.join(', '))}</small></span><span class="r"><span class="st ${b.status}">${ST[b.status][L()]}</span><br><small>${!b.total ? t('noRate') : b.balance > 0 ? t('bal') + ' ' + rs(b.balance) : t('paid') + ' ' + rs(b.paid)}</small></span></button>`;
 const sect = (h, a, e = 'none') => `<section class="stack" style="gap:8px"><h2>${h}</h2><div class="list">${a.length ? a.map(bk).join('') : `<p class="empty">${t(e)}</p>`}</div></section>`;
@@ -330,9 +354,34 @@ function calV() {
     if (b) return `<td><button class="on ${b.status}" data-b="${b.id}" title="${esc(gname(b))}">${esc(unnamed(b) ? '?' : b.guest.split(' ')[0])}</button></td>`;
     return `<td>${I.busy[r.name].includes(d) ? '•' : `<button data-new="${esc(r.name)}|${d}" aria-label="${esc(r.name)} ${full(d)} ${t('neu')}">+</button>`}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
-const bksV = () => `<div class="row">${`<label class="f"><span>${t('search')}</span><input id="q" type="search" value="${esc(q)}"></label>`}<label class="f"><span>${t('bks')}</span><select id="qs"><option value="">${t('all')}</option>${Object.keys(ST).map(s => `<option value="${s}" ${qs === s ? 'selected' : ''}>${ST[s][L()]}</option>`).join('')}</select></label></div><div class="list" id="bl"></div>`;
+/* ---------- search ---------- */
+const FIND = ['today', 'reg', 'cal', 'bks'];
+const ascii = s => String(s ?? '').replace(/[০-৯]/g, c => c.charCodeAt(0) - 2534).toLowerCase();
+const MON = Array.from({ length:12 }, (_, i) => ['en-IN', 'bn-IN'].flatMap(l => ['short', 'long'].map(m => new Date(Date.UTC(2026, i, 1)).toLocaleDateString(l, { month:m, timeZone:'UTC' }).toLowerCase())));
+function asDate(k) { // 26/12, 26-12-2026, 26 dec, ২৬ ডিসেম্বর
+  let m = k.match(/^(\d{4})-(\d\d)-(\d\d)$/); if (m) return k;
+  m = k.match(/^(\d{1,2})[\s/.-]+(\d{1,2}|[^\d\s/.-]{3,})(?:[\s/.,-]+(\d{2,4}))?$/); if (!m) return '';
+  const mo = /^\d/.test(m[2]) ? +m[2] : MON.findIndex(a => a.some(x => x.startsWith(m[2]) || m[2].startsWith(x))) + 1; if (mo < 1 || mo > 12 || +m[1] < 1 || +m[1] > 31) return '';
+  const T = S.info.today, mk = y => `${y}-${String(mo).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  if (m[3]) return mk(m[3].length === 2 ? '20' + m[3] : m[3]);
+  const y = +T.slice(0, 4); return [mk(y - 1), mk(y), mk(y + 1)].sort((a, b) => Math.abs(D(a) - D(T)) - Math.abs(D(b) - D(T)))[0];
+}
+function matches(k0) {
+  const k = ascii(k0).trim(), d = asDate(k), digits = k.replace(/[\s+-]/g, ''), words = k.split(/\s+/);
+  return S.bookings.filter(b => {
+    if (d) return b.in <= d && d < b.out;
+    if (/^\d{4,}$/.test(digits) && b.phone.includes(digits.replace(/^91(?=\d{10}$)/, ''))) return true;
+    const hay = ascii([b.guest, gname(b), b.phone, b.id, b.ref, b.address, b.notes, ...b.rooms, ...b.rooms.map(r => rno(S.info, r)), ...ST[b.status], b.by].join(' '));
+    return words.every(w => hay.includes(w));
+  }).sort((a, b) => a.in < b.in ? 1 : -1);
+}
+function search() {
+  const a = matches(q);
+  $('#sv').innerHTML = `<section class="stack" style="gap:8px" aria-live="polite"><h2>${t('foundN', { n:a.length })}</h2><div class="list">${a.length ? a.map(bk).join('') : `<p class="empty">${t('noFind')}</p>`}</div></section>`;
+}
+const bksV = () => `<label class="f" style="max-width:260px"><span>${t('bks')}</span><select id="qs"><option value="">${t('all')}</option>${Object.keys(ST).map(s => `<option value="${s}" ${qs === s ? 'selected' : ''}>${ST[s][L()]}</option>`).join('')}</select></label><div class="list" id="bl"></div>`;
 function filterB() {
-  const k = q.trim().toLowerCase(), a = S.bookings.filter(b => (!qs || b.status === qs) && (!k || [b.guest, b.phone, b.id, b.ref].join(' ').toLowerCase().includes(k))).sort((a, b) => a.in < b.in ? 1 : -1);
+  const a = S.bookings.filter(b => !qs || b.status === qs).sort((a, b) => a.in < b.in ? 1 : -1);
   $('#bl').innerHTML = a.length ? a.map(bk).join('') : `<p class="empty">${t('noneB')}</p>`;
 }
 function neuV() {
@@ -361,12 +410,14 @@ function moneyV() {
 const payT = (P, g) => `<table class="num"><thead><tr><th>${t('date')}</th>${g ? `<th>${t('guest')}</th>` : ''}<th class="n">${t('amt')}</th><th>${t('mode')}</th><th>${t('by')}</th></tr></thead><tbody>${P.map(p => `<tr><td>${fmt(p.date)}</td>${g ? `<td>${esc(p.guest)}</td>` : ''}<td class="n">${rs(p.amount)}</td><td>${esc(p.mode)}</td><td>${esc(p.by)}</td></tr>`).join('')}</tbody></table>`;
 function meV() {
   const adm = S.role === 'admin';
-  return `${adm ? `<section class="panel stack"><h2>${t('dl')}</h2><div class="btns"><button class="btn" data-csv="b">${t('bks')}</button><button class="btn" data-csv="p">${t('dlP')}</button><a class="btn alt" target="_blank" rel="noopener" href="${S.sheet}">${t('sheet')}</a></div></section>` : ''}
+  return `<section class="panel stack"><h2>${t('shareH')}</h2><p>${t('shareP')}</p><p class="share">${BOOK_LINK}</p><div class="btns"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Kunsang Homestay, Ramdhura, Kalimpong\n' + t('sub') + '\n' + BOOK_LINK)}">${t('shareW')}</a><button class="btn alt" data-act="copy">${t('copy')}</button></div></section>
+  ${adm ? `<section class="panel stack"><h2>${t('dl')}</h2><div class="btns"><button class="btn" data-csv="b">${t('bks')}</button><button class="btn" data-csv="p">${t('dlP')}</button><a class="btn alt" target="_blank" rel="noopener" href="${S.sheet}">${t('sheet')}</a></div></section>` : ''}
   <form class="panel stack" id="pForm" novalidate><h2>${t('cpw')}</h2>${adm ? `<label class="f"><span>${t('whose')}</span><select data-k="w"><option>${S.user}</option><option>didi</option></select></label>` : ''}${field('c', t('cur'), 'type="password" autocomplete="current-password"')}${field('n', t('npw'), 'type="password" autocomplete="new-password"')}${err()}<button class="btn">${t('save')}</button></form>
   <button class="btn bad" data-act="logout">${t('logout')} (${S.user})</button>`;
 }
 function openB(id, ok) {
   const b = S.bookings.find(x => x.id === id); if (!b) return dlg.close();
+  fresh = fresh.filter(x => x !== id);
   const adm = S.role === 'admin', P = S.payments.filter(p => p.booking === id), acts = [];
   const paid = `Kunsang Homestay\n${b.guest}\nBooking ${b.id}, ${b.status}\n${b.rooms.join(', ')}\n${b.in} to ${b.out}\nTotal Rs ${b.total}, Paid Rs ${b.paid}, Balance Rs ${b.balance}\n${W.norefund[L()]}`;
   if (adm && ['Pending', 'Expired', 'Cancelled'].includes(b.status)) acts.push(['Confirmed', 'cf', '']);
@@ -394,8 +445,11 @@ function csv(kind) {
 /* ---------- events ---------- */
 function render() {
   document.documentElement.lang = lang;
-  $('#tMine').textContent = t('mine'); $('#tStaff').textContent = t('staff'); $('#tLang').textContent = lang === 'bn' ? 'English' : 'বাংলা';
-  ({ home, mine, staff })[view]();
+  if (view === 'staff' && !staffMode()) view = 'home';
+  $('#tStaff').textContent = t('staff'); $('#tStaff').hidden = !staffMode(); $('#tLang').textContent = lang === 'bn' ? 'English' : 'বাংলা';
+  $('#gnav').hidden = view === 'staff';
+  $('#gnav').innerHTML = `<div class="wrap">${[['home', 'nBook'], ['pay', 'nPay'], ['mine', 'mine']].map(([k, w]) => `<button data-go="${k}" ${view === k ? 'aria-current="page"' : ''}>${t(w)}</button>`).join('')}<a target="_blank" rel="noopener" href="${REVIEWS}">Google</a><a target="_blank" rel="noopener" href="${FACEBOOK}">Facebook</a></div>`;
+  ({ home, pay, mine, staff })[view]();
 }
 async function loadInfo() {
   if (!linked()) return;
@@ -408,23 +462,18 @@ async function busy(btn, fn, box = 'err') {
   finally { if (btn.isConnected) { btn.disabled = false; btn.textContent = x; } }
 }
 const cur = () => view === 'staff' ? sf : f, liveNow = () => view === 'staff' ? staffLive() : guestLive();
-function redrawRope() { const r = $('#rope'); if (!r) return; const x = r.scrollLeft; r.outerHTML = rope(info); $('#rope').scrollLeft = x; }
 
 document.addEventListener('click', async ev => {
   const e = ev.target.closest('button'); if (!e) return; const d = e.dataset;
-  if (d.go) { view = d.go; if (d.go === 'home') done = null; render(); scrollTo(0, 0); if (view === 'home') loadInfo(); }
+  if (d.go) { view = d.go; if (d.go === 'home') { done = null; G = null; } render(); scrollTo(0, 0); if (view === 'home') loadInfo(); }
   else if (d.act === 'lang') { lang = lang === 'bn' ? 'en' : 'bn'; store.set('kh_lang', lang); render(); }
-  else if (d.act === 'again') { done = null; f = blank(); render(); scrollTo(0, 0); loadInfo(); }
+  else if (d.act === 'again') { done = null; G = null; f = blank(); render(); scrollTo(0, 0); loadInfo(); }
   else if (d.act === 'reload') loadInfo();
   else if (d.act === 'close') dlg.close();
   else if (d.act === 'logout') logout();
   else if (d.act === 'refresh') busy(e, () => load());
-  else if (d.day) {
-    if (!f.in || f.out || d.day <= f.in) { f.in = d.day; f.out = ''; } else f.out = d.day;
-    $('[data-k=in]').value = f.in; const o = $('[data-k=out]'); o.min = add(f.in, 1); o.value = f.out; redrawRope(); guestLive();
-    $(`[data-day="${d.day}"]`).focus({ preventScroll:true });
-    if (f.out) $('#gForm').scrollIntoView({ behavior:'smooth' });
-  }
+  else if (d.act === 'check') busy(e, async () => { await check(); $('#step2').scrollIntoView({ behavior:'smooth' }); });
+  else if (d.act === 'copy') { try { await navigator.clipboard.writeText(BOOK_LINK); e.textContent = t('copied'); } catch {} }
   else if (d.step) { const [k, n] = d.step.split(','), F = cur(); F[k] = Math.min(40, Math.max(k === 'adults' ? 1 : 0, F[k] + +n)); e.parentNode.querySelector('output').textContent = num(F[k]); liveNow(); }
   else if (d.room) { const F = cur(), n = d.room; F.rooms = F.rooms.includes(n) ? F.rooms.filter(x => x !== n) : [...F.rooms, n]; liveNow(); [...document.querySelectorAll('.room')].find(x => x.dataset.room === n)?.focus({ preventScroll:true }); }
   else if (d.tab) { if (d.tab === 'neu') sf = blank(); tab = d.tab; staff(); scrollTo(0, 0); if (tab === 'reg') $('.reg .now')?.scrollIntoView({ block:'center' }); }
@@ -441,22 +490,23 @@ document.addEventListener('click', async ev => {
 });
 document.addEventListener('input', ev => {
   const e = ev.target, k = e.dataset.k;
-  if (e.id === 'q') { q = e.value; return filterB(); }
+  if (e.id === 'q') { const was = q; q = e.value; if (q.trim()) search(); else if (was) { q = ''; staff(); $('#q').focus(); } return; }
   if (e.closest('#gForm') || e.closest('#sForm')) {
     if (!k) return; const F = cur(); F[k] = e.value;
     if (k === 'in' && F.in) { const o = $('[data-k=out]'); o.min = add(F.in, 1); if (!F.out || F.out <= F.in) o.value = F.out = add(F.in, 1); }
-    if (['in', 'out'].includes(k)) redrawRope();
+    if (view !== 'staff' && G && (f.in !== G.in || f.out !== G.out)) { G = null; f.rooms = []; step2(); }
     if (['in', 'out', 'rate', 'discount', 'advance'].includes(k)) liveNow();
   }
 });
 document.addEventListener('change', ev => { const e = ev.target; if (e.id === 'qs') { qs = e.value; filterB(); } if (e.id === 'mon') { mon = e.value; staff(); } });
 document.addEventListener('submit', ev => {
   ev.preventDefault(); const F = ev.target, b = F.querySelector('button.btn:not([type])'), v = k => F.querySelector(`[data-k=${k}]`)?.value.trim() ?? '';
-  if (F.id === 'gForm') busy(b, async () => {
-    if (nightsOf(f.in, f.out) < 1) throw { code:'dates' }; if (!f.rooms.length) throw { code:'rooms' }; if (f.adults > capOf(info, f)) throw { code:'capacity' };
-    try { const r = await api('book', { ...f, website:$('#website').value }); done = { ...f, ...r }; f = blank(); render(); scrollTo(0, 0); }
-    catch (e) { if (e.code === 'taken') { info = await api('info'); redrawRope(); guestLive(); } throw e; }
-  });
+  if (F.id === 'gForm' && !G) busy($('[data-act=check]'), check);
+  else if (F.id === 'gForm') busy(b, async () => {
+    if (f.guest.trim().length < 2) throw { code:'name' }; if (!f.rooms.length) throw { code:'rooms' }; if (f.adults > capOf(info, f)) throw { code:'capacity' };
+    try { const r = await api('book', { ...f, website:$('#website').value }); done = { ...f, ...r }; f = blank(); G = null; render(); scrollTo(0, 0); }
+    catch (e) { if (e.code === 'taken') { await check(); say(errText(e), 0, 'berr'); say(errText(e)); return; } throw e; }
+  }, 'berr');
   if (F.id === 'lForm') busy(b, async () => { seen = null; $('#found').innerHTML = ''; seen = await api('lookup', { id:v('bid'), phone:v('ph') }); render(); });
   if (F.id === 'inForm') busy(b, async () => { const r = await api('login', { user:v('u'), password:v('p') }); token = r.token; store.set('kh_token', token); S = null; tab = 'today'; staff(); });
   if (F.id === 'sForm') busy(b, async () => {
@@ -469,7 +519,10 @@ document.addEventListener('submit', ev => {
 });
 /* Fresh data every minute, but never while someone is typing or reading a booking. */
 setInterval(async () => { if (document.hidden || view !== 'staff' || !S || dlg.open || ['neu', 'me'].includes(tab) || document.activeElement?.id === 'q') return; if (await load(true) && !dlg.open && view === 'staff' && !['neu', 'me'].includes(tab)) { const y = scrollY; staff(); scrollTo(0, y); } }, 60000);
-if (location.hash === '#staff') view = 'staff';
+/* A phone notification opens .../staff/#staff/KH-XXXXXX */
+const readHash = () => { const m = location.hash.match(/^#staff\/(KH-[A-Z0-9]+)/); if (m) openId = m[1]; };
+readHash(); addEventListener('hashchange', () => { readHash(); if (!staffMode()) return; if (view !== 'staff') { view = 'staff'; render(); } if (S && openId) { if (dlg.open) dlg.close(); load(true); } });
+if (LINK === 'staff' || location.hash.startsWith('#staff')) view = 'staff';
 render(); loadInfo();
 if ('serviceWorker' in navigator && !window.KH_DEMO && location.hostname.endsWith('github.io')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>

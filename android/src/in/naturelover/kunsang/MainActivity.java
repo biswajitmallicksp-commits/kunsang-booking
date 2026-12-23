@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.webkit.*;
 import android.widget.Toast;
@@ -13,9 +14,10 @@ import java.nio.charset.StandardCharsets;
 /** Shows the live booking page. Web changes appear here without a new APK. */
 public class MainActivity extends Activity {
     static final String HOST = "biswajitmallicksp-commits.github.io";
-    static final String HOME = "https://" + HOST + "/kunsang-booking/#staff";
+    static final String HOME = "https://" + HOST + "/kunsang-booking/staff/";
     static final String BACK = "(function(){try{var d=document.querySelector('dialog[open]');if(d){d.close();return 1}"
-            + "if(view!=='home'){document.querySelector('.brand').click();return 1}}catch(e){}return 0})()";
+            + "if(view==='staff'){if(token&&S&&tab!=='today'){document.querySelector('[data-tab=today]').click();return 1}return 0}"
+            + "document.querySelector('#tStaff').click();return 1}catch(e){}return 0})()";
     WebView web;
     String pending;
 
@@ -46,8 +48,35 @@ public class MainActivity extends Activity {
                     "text/html", "utf-8", null);
             }
         });
-        if (state == null || web.restoreState(state) == null) web.loadUrl(HOME);
+        if (state == null || web.restoreState(state) == null) web.loadUrl(target(getIntent()));
+        News.schedule(this);
     }
+
+    /** A tapped notification carries the booking number. */
+    static String target(Intent i) {
+        String id = i == null ? null : i.getStringExtra("booking");
+        return id == null || !id.matches("KH-[A-Z0-9]{4,10}") ? HOME : HOME + "#staff/" + id + "/" + System.currentTimeMillis();
+    }
+
+    @Override protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        if (i.hasExtra("booking")) web.loadUrl(target(i));
+    }
+
+    /** Asks for notifications, then asks Android not to put the checks to sleep. Each is asked once. */
+    void askPermissions() {
+        android.content.SharedPreferences p = News.prefs(this);
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            if (!p.getBoolean("askedN", false)) { p.edit().putBoolean("askedN", true).apply(); requestPermissions(new String[] {"android.permission.POST_NOTIFICATIONS"}, 2); return; }
+        }
+        android.os.PowerManager pm = getSystemService(android.os.PowerManager.class);
+        if (!p.getBoolean("askedB", false) && !pm.isIgnoringBatteryOptimizations(getPackageName())) {
+            p.edit().putBoolean("askedB", true).apply();
+            try { startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName()))); }
+            catch (ActivityNotFoundException e) { /* this phone has no such screen */ }
+        }
+    }
+    @Override public void onRequestPermissionsResult(int code, String[] n, int[] r) { if (code == 2) askPermissions(); }
 
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); web.saveState(b); }
 
@@ -56,6 +85,18 @@ public class MainActivity extends Activity {
     }
 
     class Bridge {
+        /** Called by the page after a staff login, so the phone can look for new bookings by itself. */
+        @JavascriptInterface public void setSession(String token, String api) {
+            if (token == null || token.length() > 300 || api == null || !api.startsWith("https://script.google.com/macros/s/")) return;
+            android.content.SharedPreferences p = News.prefs(MainActivity.this);
+            boolean fresh = !token.equals(p.getString("token", ""));
+            if (fresh) { p.edit().putString("token", token).putString("api", api).putLong("since", 0).apply(); News.checkSoon(MainActivity.this); }
+            News.schedule(MainActivity.this);
+            runOnUiThread(() -> askPermissions());
+        }
+        @JavascriptInterface public void clearSession() { News.prefs(MainActivity.this).edit().remove("token").remove("since").apply(); }
+        @JavascriptInterface public void checkNow() { News.checkSoon(MainActivity.this); }
+
         /** The page hands over its Excel (CSV) file; the person picks where to save it. */
         @JavascriptInterface public void saveCsv(String name, String text) {
             runOnUiThread(() -> {

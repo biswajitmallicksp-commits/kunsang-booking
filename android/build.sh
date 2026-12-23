@@ -4,10 +4,10 @@ set -euo pipefail
 cd "$(dirname "$0")"
 BT=$(ls -d "$ANDROID_HOME"/build-tools/3[45]* | sort -V | tail -1); PF=$ANDROID_HOME/platforms/android-34/android.jar
 [ -f "$PF" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" >/dev/null
-rm -rf out; mkdir -p out/classes
+rm -rf out; mkdir -p out/classes out/gen
 "$BT/aapt2" compile --dir res -o out/res.zip
-"$BT/aapt2" link -o out/base.apk -I "$PF" --manifest AndroidManifest.xml --min-sdk-version 24 --target-sdk-version 34 --version-code 1 --version-name 1.0 out/res.zip
-javac -source 11 -target 11 -encoding UTF-8 -classpath "$PF" -d out/classes $(find src -name '*.java')
+"$BT/aapt2" link --java out/gen -o out/base.apk -I "$PF" --manifest AndroidManifest.xml --min-sdk-version 24 --target-sdk-version 34 --version-code 2 --version-name 2.0 out/res.zip
+javac -source 11 -target 11 -encoding UTF-8 -classpath "$PF" -d out/classes $(find src out/gen -name '*.java')
 "$BT/d8" --release --min-api 24 --lib "$PF" --output out $(find out/classes -name '*.class')
 (cd out && zip -q base.apk classes.dex)
 "$BT/zipalign" -f -p 4 out/base.apk out/unsigned.apk
