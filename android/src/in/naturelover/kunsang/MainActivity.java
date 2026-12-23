@@ -90,11 +90,18 @@ public class MainActivity extends Activity {
             if (token == null || token.length() > 300 || api == null || !api.startsWith("https://script.google.com/macros/s/")) return;
             android.content.SharedPreferences p = News.prefs(MainActivity.this);
             boolean fresh = !token.equals(p.getString("token", ""));
-            if (fresh) { p.edit().putString("token", token).putString("api", api).putLong("since", 0).apply(); News.checkSoon(MainActivity.this); }
+            if (fresh) { p.edit().putString("token", token).putString("api", api).putLong("since", 0).remove("snap").remove("own").apply(); News.checkSoon(MainActivity.this); }
             News.schedule(MainActivity.this);
             runOnUiThread(() -> askPermissions());
         }
-        @JavascriptInterface public void clearSession() { News.prefs(MainActivity.this).edit().remove("token").remove("since").apply(); }
+        @JavascriptInterface public void clearSession() { News.prefs(MainActivity.this).edit().remove("token").remove("since").remove("snap").remove("own").remove("watch").apply(); }
+        /** On for the kitchen and operations login: news of every booking change, and a count each morning. */
+        @JavascriptInterface public void setWatch(boolean on) {
+            android.content.SharedPreferences p = News.prefs(MainActivity.this);
+            if (p.getBoolean("watch", false) == on) return;
+            p.edit().putBoolean("watch", on).remove("snap").apply(); News.checkSoon(MainActivity.this);
+        }
+        @JavascriptInterface public void own(String id) { if (id != null && id.matches("KH-[A-Z0-9]{4,12}")) News.own(MainActivity.this, id); }
         @JavascriptInterface public void checkNow() { News.checkSoon(MainActivity.this); }
 
         /** The page hands over its Excel (CSV) file; the person picks where to save it. */
