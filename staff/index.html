@@ -52,6 +52,8 @@ button{cursor:pointer}
 .rope{position:relative;height:74px;margin-top:16px;display:flex;justify-content:center;gap:6px;border-top:3px solid var(--pine2);overflow:hidden;z-index:1}
 .rope i{flex:none;width:46px;height:62px;clip-path:polygon(0 0,100% 0,100% 88%,83% 100%,67% 88%,50% 100%,33% 88%,17% 100%,0 88%)}
 .rope i:nth-child(5n+1){background:var(--blue)}.rope i:nth-child(5n+2){background:#fff}.rope i:nth-child(5n+3){background:var(--red)}.rope i:nth-child(5n+4){background:var(--green)}.rope i:nth-child(5n){background:var(--yellow)}
+#news{background:#FBE4E1;color:#7D1F18}#news.ok{background:#CFEBD9;color:#144D2E}#news .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}#news .btn{flex:none;min-height:44px}
+.req{border-bottom:1px solid var(--line)}.req .bk{border:0}.req .btns{padding:0 14px 14px}.req .btn{min-height:46px}
 .gnav{background:var(--pine2)}.gnav .wrap{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 10px;min-height:0;gap:0}
 .gnav a,.gnav button{background:none;border:0;border-bottom:4px solid transparent;color:#CFE1DD;padding:11px 10px 7px;white-space:nowrap;min-height:48px;text-decoration:none}
 .gnav [aria-current=page]{border-color:var(--yellow);color:#fff;font-weight:600}
@@ -129,6 +131,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;font-weight:50
  <button class="t" data-go="staff" id="tStaff"></button>
  <button class="t" data-act="lang" id="tLang"></button>
 </div><nav class="gnav" id="gnav"></nav></header>
+<div id="news" role="status" hidden></div>
 <main id="app"></main>
 <dialog id="dlg"></dialog>
 <script>window.KH_LINK = 'staff';</script>
@@ -147,16 +150,19 @@ const W = {
  dates:['তারিখ ও লোকসংখ্যা','Dates and guests'], pick:['ঘর বেছে নিন','Choose rooms'], cap:['{n} জন বড়','{n} adults'], avail:['খালি আছে','Available'], booked:['বুকড','Booked'],
  yours:['আপনার তথ্য','Your details'], name:['নাম','Name'], phone:['ফোন নম্বর','Phone number'], addr:['ঠিকানা','Address'], ref:['কার মাধ্যমে জানলেন','Who referred you'], opt:[' (ঐচ্ছিক)',' (optional)'], notes:['বিশেষ অনুরোধ','Special request'], note2:['নোট','Notes'],
  nights:['{n} রাত','{n} nights'], rent:['ভাড়া','Rent'], perhead:['জনপ্রতি প্রতি রাত','per person per night'], disc:['ছাড়','Discount'], total:['মোট','Total'], paid:['জমা','Paid'], bal:['বাকি','Balance'],
- book:['বুকিং করুন','Book now'], wait:['অপেক্ষা করুন…','Please wait…'], hold:['এখন কোনো টাকা দিতে হবে না। বুকিংয়ের পর আমরা ফোন করব। অগ্রিম না এলে {n} ঘণ্টা পরে ঘর ছেড়ে দেওয়া হয়।','Nothing to pay now. We will call you after you book. Without an advance, the room is released after {n} hours.'],
+ book:['বুকিংয়ের অনুরোধ পাঠান','Send booking request'], wait:['অপেক্ষা করুন…','Please wait…'], hold:['এখন কোনো টাকা দিতে হবে না। বুকিংয়ের পর আমরা ফোন করব। অগ্রিম না এলে {n} ঘণ্টা পরে ঘর ছেড়ে দেওয়া হয়।','Nothing to pay now. We will call you after you book. Without an advance, the room is released after {n} hours.'],
  needCap:['বেছে নেওয়া ঘরে {c} জন বড় থাকতে পারেন। আরও একটি ঘর বাছুন।','The chosen rooms fit {c} adults. Choose one more room.'], pickDates:['আগে আসার ও ফেরার দিন বাছুন, তারপর কোন ঘর খালি দেখা যাবে।','Choose your dates first to see which rooms are free.'],
- doneH:['বুকিং নেওয়া হয়েছে','Booking received'], doneP:['ঘর আপনার জন্য ধরে রাখা হয়েছে। অগ্রিম জমা হলে বুকিং পাকা হবে। এই নম্বরটি রেখে দিন:','Your room is on hold. It is confirmed once the advance is paid. Keep this number:'],
+ doneH:['বুকিংয়ের অনুরোধ পেয়েছি','Booking request received'], doneP:['ঘর আপনার জন্য ধরে রাখা হয়েছে। আমাদের কর্মী দেখে বুকিং পাকা করবেন। এই নম্বরটি রেখে দিন:','Your room is on hold. Our staff will check and confirm the booking. Keep this number:'],
  waSend:['WhatsApp-এ আমাদের জানান','Tell us on WhatsApp'], another:['আরেকটি বুকিং','Book again'], waAsk:['WhatsApp-এ জিজ্ঞাসা করুন','Ask on WhatsApp'],
  place:['রামধুরা, কালিম্পং','Ramdhura, Kalimpong'], rev:['Google রিভিউ','Google reviews'], loc:['ম্যাপে লোকেশন','See on map'],
  reg:['খাতা','Register'], regD:['তারিখ','Date'], regP:['লোক','Pax'], regHint:['সংখ্যা মানে কতজন। সংখ্যায় ছুঁলে বিবরণ, + ছুঁলে নতুন বুকিং। হলুদ মানে নাম লেখা বাকি, ? মানে ঘর ঠিক হয়নি।','The number is how many people. Tap a number for details, + to book. Yellow means the name is missing, ? means the room is not decided.'],
  noName:['নাম বাকি','Name pending'], addName:['নাম লিখুন','Add name'], needName:['নাম লেখা বাকি','Names to add'], noRate:['ভাড়া বসানো হয়নি','Rent not set'], noRateP:['ভাড়া বসালে টাকা জমা নেওয়া যাবে। অ্যাডমিন “বদলান” থেকে ভাড়া বসাবেন।','Payments can be taken once the rent is set. An admin sets it from Edit.'], noRoom:['ঘর ঠিক হয়নি, তাই চারটি ঘরই ধরে রাখা আছে। “বদলান” থেকে শুধু দরকারি ঘরগুলি রাখুন।','Rooms are not decided, so all four are held. Use Edit to keep only the rooms needed.'],
  offT:['অফার','Offer'], offP:['জনপ্রতি প্রতি রাত। প্রথম দিকের অনলাইন বুকিংয়ে, আর {n}টি বাকি।','per person per night. For early online bookings, {n} left.'], offD:['অফারে ছাড়','Offer discount'],
  norefund:['বুকিং করে না এলে অগ্রিম ফেরত দেওয়া হয় না।','The advance is not refunded if you do not come.'], kidFree:['১২ বছরের কম বাচ্চাদের ভাড়া লাগে না।','Children under 12 stay free.'], minR:['জনপ্রতি সর্বনিম্ন {n} টাকা পর্যন্ত নামানো যাবে।','The lowest allowed rate is Rs {n} per person.'],
- find:['বুকিং দেখুন','Find booking'], bid:['বুকিং নম্বর','Booking number'], findP:['বুকিং নম্বর আর ফোন নম্বর দিলে কত জমা, কত বাকি দেখা যাবে।','Enter your booking number and phone to see what is paid and what is due.'],
+ find:['বুকিং দেখুন','Find booking'], bid:['বুকিং নম্বর','Booking number'], findP:['বুকিং নম্বর আর ফোন নম্বর দিলে বুকিং পাকা হয়েছে কি না, কত জমা, কত বাকি দেখা যাবে।','Enter your booking number and phone to see if it is confirmed, what is paid and what is due.'], findH:['অন্য বুকিং দেখুন','Find another booking'],
+ gWait:['অনুরোধ পেয়েছি, পাকা হওয়ার অপেক্ষায়','Request received, waiting to be confirmed'], gWaitP:['আমাদের কর্মী দেখে বুকিং পাকা করবেন। পাকা হলে এই পাতাতেই খবর পাবেন।','Our staff will check and confirm it. The news will appear on this page.'], gOk:['আপনার বুকিং পাকা হয়েছে','Your booking is confirmed'], gOkP:['আপনাকে স্বাগত জানানোর অপেক্ষায় রইলাম।','We look forward to welcoming you.'], gNo:['এই বুকিং নেওয়া যায়নি বা বাতিল হয়েছে','This booking was declined or cancelled'], gNoP:['অন্য তারিখের জন্য আমাদের ফোন করুন বা আবার বুকিং করুন।','Call us or book again for other dates.'], gIn:['আপনি এখন আমাদের অতিথি','You are staying with us'], gOut:['থাকার জন্য ধন্যবাদ','Thank you for staying with us'],
+ tellMe:['পাকা হলে ফোনে জানান','Notify me when confirmed'], tellOn:['পাতাটি খোলা রাখলে পাকা হওয়ার খবর ফোনে আসবে।','Keep this page open and your phone will notify you.'], see:['বুকিং দেখুন','See booking'],
+ req:['বুকিংয়ের অনুরোধ, পাকা করুন','Booking requests to confirm'], cfB:['পাকা করুন','Confirm'], no:['ফিরিয়ে দিন','Decline'], noSure:['ফিরিয়ে দেবেন? আবার ছুঁন','Decline? Tap again'], told:['বুকিং পাকা হয়েছে। অতিথি তাঁর পাতায় খবর পাবেন। WhatsApp-এও জানিয়ে দিন।','Booking confirmed. The guest will see it on their page. Tell them on WhatsApp too.'], toldNo:['বুকিং ফিরিয়ে দেওয়া হয়েছে। অতিথিকে জানিয়ে দিন।','Request declined. Let the guest know.'], tellG:['অতিথিকে WhatsApp-এ জানান','Tell the guest on WhatsApp'],
  login:['লগইন','Log in'], user:['ব্যবহারকারী','User'], pw:['পাসওয়ার্ড','Password'],
  today:['আজ','Today'], cal:['ক্যালেন্ডার','Calendar'], bks:['বুকিং','Bookings'], neu:['নতুন বুকিং','New booking'], money:['টাকা','Money'], me:['সেটিংস','Settings'],
  arr:['আজ আসছেন','Arriving today'], dep:['আজ ফিরছেন','Leaving today'], stay:['এখন আছেন','Staying now'], web:['অনলাইন বুকিং, পাকা হয়নি','Online bookings to confirm'], next:['পরের ৭ দিনে আসছেন','Arriving in the next 7 days'], none:['কেউ নেই','Nobody'], noneB:['কোনো বুকিং নেই','No bookings'],
@@ -175,6 +181,7 @@ const E = {
  people:['লোকসংখ্যা ঠিক করুন।','Check the number of guests.'], rooms:['অন্তত একটি ঘর বাছুন।','Choose at least one room.'], capacity:['এই ঘরে এত জন থাকা যাবে না। আরও ঘর বাছুন।','Too many adults for these rooms. Add a room.'], taken:['এই তারিখে ঘরটি আগেই বুক হয়ে গেছে: ','Already booked for these dates: '],
  too_many:['এই নম্বরে আগেই দুটি বুকিং অপেক্ষায় আছে। WhatsApp-এ যোগাযোগ করুন।','This number already has two bookings waiting. Contact us on WhatsApp.'], amount:['টাকার অঙ্ক ঠিক করুন।','Check the amount.'], overpaid:['মোট বা বাকির চেয়ে জমা বেশি হয়ে যাচ্ছে।','That is more than the amount due.'], mode:['কীভাবে টাকা দিলেন বাছুন।','Choose how it was paid.'],
  floor:['ভাড়া বা ছাড় ঠিক করুন, জনপ্রতি সর্বনিম্ন ভাড়ার নিচে নেমে যাচ্ছে।','That goes below the lowest allowed rate per person.'],
+ changed:['অন্য কেউ আগেই এই বুকিংয়ে ব্যবস্থা নিয়েছেন। নতুন অবস্থা দেখানো হচ্ছে।','Someone else has already handled this booking. Showing the latest.'],
  cancelled:['বাতিল বুকিংয়ে টাকা জমা নেওয়া যায় না।','A cancelled booking cannot take a payment.'], not_found:['এই নম্বর ও ফোনে কোনো বুকিং পাওয়া যায়নি।','No booking matches this number and phone.'], login:['নাম বা পাসওয়ার্ড ভুল।','Wrong user or password.'], locked:['অনেকবার ভুল হয়েছে। ১৫ মিনিট পরে চেষ্টা করুন।','Too many tries. Wait 15 minutes.'],
  session:['আবার লগইন করুন।','Log in again.'], forbidden:['এই কাজের অনুমতি আপনার নেই।','You do not have permission for this.'], short_password:['পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হবে।','Use at least 6 characters.'], not_setup:['Apps Script-এ setup এখনও চালানো হয়নি।','Run setup in Apps Script first.'], bad_request:['কাজটি করা গেল না।','That cannot be done.']
 };
@@ -211,7 +218,7 @@ const errText = e => { if (!e || !e.code) console.error(e); const x = (E[e && e.
 const linked = () => window.KH_DEMO || inScript() || /^https:/.test(API_URL);
 
 const LINK = window.KH_LINK || ''; // 'book' = guests only, 'staff' = staff login
-let view = 'home', G = null, fresh = [], openId = '', info = null, S = null, tab = 'today', token = store.get('kh_token'), done = null, seen = null;
+let view = 'home', G = null, fresh = [], openId = '', info = null, S = null, tab = 'today', token = store.get('kh_token'), done = null;
 const blank = () => ({ in:'', out:'', adults:2, kids:0, rooms:[], guest:'', phone:'', address:'', ref:'', notes:'', rate:'', discount:'', advance:'', mode:'Cash', id:'', reqId:uid() });
 const staffMode = () => LINK !== 'book' && (LINK === 'staff' || !!window.KH_DEMO || !!token || location.hash.startsWith('#staff'));
 let f = blank(), sf = blank(), calAt = null, q = '', qs = '', mon = '';
@@ -292,11 +299,35 @@ const payHtml = () => { const n = info && info.payPhone || '9830707995', who = i
 function pay() { app.innerHTML = `<div class="wrap done stack"><h1>${t('payH')}</h1>${payHtml()}<p class="msg note">${t('norefund')}</p></div>`; }
 function doneView() {
   const b = done, m = `Kunsang Homestay booking ${b.id}\n${b.guest}, ${b.phone}\n${b.rooms.join(', ')}\n${b.in} to ${b.out}\nAdults ${b.adults}, Kids ${b.kids}\nTotal Rs ${b.total}`;
-  app.innerHTML = `<div class="wrap done stack"><h1>${t('doneH')}</h1><p>${t('doneP')}</p><p class="code num">${b.id}</p><div class="panel">${card(b)}</div><p class="msg note">${t('norefund')}</p><a class="btn wa" target="_blank" rel="noopener" href="${waLink(WA(), m)}">${t('waSend')}</a>${payHtml()}${mapBtn()}<button class="btn alt" data-act="again">${t('another')}</button></div>`;
+  app.innerHTML = `<div class="wrap done stack"><h1>${t('doneH')}</h1><p>${t('doneP')}</p><p class="code num">${b.id}</p><div class="panel">${card(b)}</div><p class="msg note">${t('norefund')}</p><a class="btn wa" target="_blank" rel="noopener" href="${waLink(WA(), m)}">${t('waSend')}</a>${askBtn()}<button class="btn alt" data-go="mine">${t('mine')}</button>${payHtml()}${mapBtn()}<button class="btn alt" data-act="again">${t('another')}</button></div>`;
 }
 const card = b => `<div class="sum num"><div><span>${t('guest')}</span><span>${esc(b.guest)}</span></div><div><span>${t('rooms')}</span><span>${esc(b.rooms.join(', '))}</span></div><div><span>${t('in')}</span><span>${full(b.in)}</span></div><div><span>${t('out')}</span><span>${full(b.out)}</span></div><div><span>${t('adults')} + ${t('kids')}</span><span>${num(b.adults)} + ${num(b.kids)}</span></div><div class="tot"><span>${t('total')}</span><span>${rs(b.total)}</span></div><div><span>${t('paid')}</span><span>${rs(b.paid || 0)}</span></div><div><b>${t('bal')}</b><b>${rs(b.balance ?? b.total)}</b></div></div>`;
+/* The guest's own panel: bookings made on this phone, or opened from the link staff send. */
+let my = (() => { try { return JSON.parse(store.get('kh_mine')) || []; } catch { return []; } })(), myB = [], news = null;
+const keep = b => { if (!b.key) return; const o = my.find(x => x.id === b.id); if (o) o.st = b.status; else my = [{ id:b.id, key:b.key, st:b.status }, ...my].slice(0, 10); store.set('kh_mine', JSON.stringify(my)); };
+const G_ST = { Pending:['gWait', 'gWaitP', 'note'], Expired:['gNo', 'gNoP', ''], Cancelled:['gNo', 'gNoP', ''], Confirmed:['gOk', 'gOkP', 'ok'], 'Checked-in':['gIn', '', 'ok'], 'Checked-out':['gOut', '', 'ok'] };
+const gCard = b => { const [h, p, c] = G_ST[b.status]; return `<section class="panel stack"><div class="msg ${c}"><b>${t(h)}</b>${p ? `<br>${t(p)}` : ''}</div><h2>${b.id}</h2>${['Cancelled', 'Expired'].includes(b.status) ? `<p>${esc(b.guest)}<br>${esc(b.rooms.join(', '))}<br>${full(b.in)} – ${full(b.out)}</p>` : card(b)}</section>`; };
+const canAsk = () => 'Notification' in window && Notification.permission === 'default' && 'serviceWorker' in navigator;
+const askBtn = () => canAsk() ? `<button class="btn alt" data-act="tell">${t('tellMe')}</button>` : 'Notification' in window && Notification.permission === 'granted' ? `<p class="hint">${t('tellOn')}</p>` : '';
+async function loadMine() {
+  if (!my.length || !linked()) return;
+  let L; try { L = await api('mine', { items:my }); } catch { return; }
+  const turned = L.find(b => { const o = my.find(x => x.id === b.id); return o && o.st && o.st !== b.status && ['Confirmed', 'Cancelled'].includes(b.status); });
+  const changed = JSON.stringify(L) !== JSON.stringify(myB); L.forEach(keep); myB = L;
+  if (turned) {
+    news = turned;
+    if ('Notification' in window && Notification.permission === 'granted') try { (await navigator.serviceWorker.ready).showNotification(t(G_ST[turned.status][0]), { body:`${turned.id}, ${fmt(turned.in)} – ${fmt(turned.out)}`, icon:new URL('icon-192.png', document.baseURI).href, tag:turned.id }); } catch {}
+  }
+  if (view === 'mine' && changed && !document.activeElement?.closest?.('#lForm')) mine();
+  newsBar();
+}
+function newsBar() {
+  const n = $('#news'); n.hidden = !news || view === 'staff' || view === 'mine'; if (n.hidden) { if (view === 'mine') news = null; return; }
+  n.className = news.status === 'Confirmed' ? 'ok' : ''; n.innerHTML = `<div class="wrap"><span><b>${t(G_ST[news.status][0])}</b> ${news.id}</span><button class="btn" data-go="mine">${t('see')}</button></div>`;
+}
 function mine() {
-  app.innerHTML = `<div class="wrap done stack"><h1>${t('mine')}</h1><p>${t('findP')}</p><form class="panel stack" id="lForm" novalidate>${field('bid', t('bid'), 'placeholder="KH-" autocapitalize="characters" maxlength="12"')}${field('ph', t('phone'), 'type="tel" inputmode="tel" maxlength="18"')}${err()}<button class="btn">${t('find')}</button></form><div id="found">${seen ? `<div class="panel stack"><h2>${seen.id}, <span class="st ${seen.status}" style="font-size:inherit">${ST[seen.status][L()]}</span></h2>${card(seen)}</div>` : ''}</div></div>`;
+  const waiting = myB.some(b => b.status === 'Pending');
+  app.innerHTML = `<div class="wrap done stack"><h1>${t('mine')}</h1>${my.length && !myB.length ? `<p>${t('wait')}</p>` : ''}${myB.map(gCard).join('')}${waiting ? askBtn() : ''}${myB.some(b => ['Pending', 'Confirmed'].includes(b.status) && b.balance > 0) ? payHtml() : ''}${my.length ? `<h2>${t('findH')}</h2>` : ''}<p>${t('findP')}</p><form class="panel stack" id="lForm" novalidate>${field('bid', t('bid'), 'placeholder="KH-" autocapitalize="characters" maxlength="12"')}${field('ph', t('phone'), 'type="tel" inputmode="tel" maxlength="18"')}${err()}<button class="btn">${t('find')}</button></form></div>`;
 }
 
 /* ---------- staff ---------- */
@@ -324,7 +355,7 @@ function staff() {
   if (!token) return app.innerHTML = `<div class="wrap done stack"><h1>${t('login')}</h1><form class="panel stack" id="inForm" novalidate>${field('u', t('user'), 'autocomplete="username" autocapitalize="none" spellcheck="false"')}${field('p', t('pw'), 'type="password" autocomplete="current-password"')}${err()}<button class="btn">${t('login')}</button></form></div>`;
   if (!S) { app.innerHTML = `<div class="wrap done stack"><p>${t('wait')}</p>${err()}</div>`; return load(); }
   const adm = S.role === 'admin', tabs = ['today', 'reg', 'cal', 'bks', 'neu', ...(adm ? ['money'] : []), 'me'];
-  app.innerHTML = `<nav class="tabs"><div class="wrap">${tabs.map(k => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${t(k)}</button>`).join('')}</div></nav><div class="wrap staff">${fresh.length ? `<section class="stack" style="gap:8px"><h2>${t('fresh')}</h2><div class="list">${S.bookings.filter(b => fresh.includes(b.id)).map(bk).join('')}</div></section>` : ''}${FIND.includes(tab) ? `<label class="f find"><span>${t('find1')}</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" value="${esc(q)}"></label>` : ''}<div id="sv" style="display:contents">${{ today:todayV, reg:regV, cal:calV, bks:bksV, neu:neuV, money:moneyV, me:meV }[tab]()}</div></div>`;
+  app.innerHTML = `<nav class="tabs"><div class="wrap">${tabs.map(k => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${t(k)}${k === 'today' && waiting().length ? ` (${num(waiting().length)})` : ''}</button>`).join('')}</div></nav><div class="wrap staff">${fresh.length && tab !== 'today' ? `<section class="stack" style="gap:8px"><h2>${t('fresh')}</h2><div class="list">${S.bookings.filter(b => fresh.includes(b.id)).map(b => b.status === 'Pending' ? reqRow(b) : bk(b)).join('')}</div></section>` : ''}${FIND.includes(tab) ? `<label class="f find"><span>${t('find1')}</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" value="${esc(q)}"></label>` : ''}<div id="sv" style="display:contents">${{ today:todayV, reg:regV, cal:calV, bks:bksV, neu:neuV, money:moneyV, me:meV }[tab]()}</div></div>`;
   if (tab === 'neu') staffLive();
   if (tab === 'bks') filterB();
   if (q && FIND.includes(tab)) search();
@@ -344,11 +375,18 @@ function logout() { if (window.KunsangApp && KunsangApp.clearSession) KunsangApp
 const live = b => !['Cancelled', 'Expired'].includes(b.status);
 const bk = b => `<button class="bk num" data-b="${b.id}"><span><b>${esc(gname(b))}</b><br><small>${fmt(b.in)} – ${fmt(b.out)}, ${esc(b.rooms.join(', '))}</small></span><span class="r"><span class="st ${b.status}">${ST[b.status][L()]}</span><br><small>${!b.total ? t('noRate') : b.balance > 0 ? t('bal') + ' ' + rs(b.balance) : t('paid') + ' ' + rs(b.paid)}</small></span></button>`;
 const sect = (h, a, e = 'none') => `<section class="stack" style="gap:8px"><h2>${h}</h2><div class="list">${a.length ? a.map(bk).join('') : `<p class="empty">${t(e)}</p>`}</div></section>`;
+const reqRow = b => `<div class="req">${bk(b)}<div class="btns"><button class="btn" data-st="Confirmed" data-from="Pending" data-id="${b.id}">${t('cfB')}</button><button class="btn bad" data-st="Cancelled" data-from="Pending" data-id="${b.id}">${t('no')}</button></div></div>`;
+const waiting = () => S.bookings.filter(b => b.status === 'Pending').sort((a, b) => a.in < b.in ? -1 : 1);
+const panelLink = b => `${BOOK_LINK}#my/${b.id}/${b.key}`;
+function guestMsg(b) {
+  const head = { Confirmed:'আপনার বুকিং পাকা হয়েছে। Your booking is confirmed.', Cancelled:'দুঃখিত, এই বুকিংটি নেওয়া গেল না। Sorry, we could not accept this booking.', Pending:'আপনার বুকিংয়ের অনুরোধ পেয়েছি। We have received your booking request.' }[b.status] || '';
+  return `Kunsang Homestay\n${b.guest}\n${head ? head + '\n' : ''}Booking ${b.id}\n${b.rooms.join(', ')}\n${b.in} to ${b.out}` + (b.status === 'Cancelled' ? '' : `\nTotal Rs ${b.total}, Paid Rs ${b.paid}, Balance Rs ${b.balance}\n${W.norefund[0]}`) + (b.key ? `\n${panelLink(b)}` : '');
+}
 function todayV() {
   const d = S.info.today, B = S.bookings.filter(live), up = (a, b) => a.in < b.in ? -1 : 1, sum = a => a.reduce((x, p) => x + p.amount, 0);
-  const free = S.info.rooms.filter(r => !S.info.busy[r.name].includes(d)).length, web = B.filter(b => b.status === 'Pending').sort(up);
+  const free = S.info.rooms.filter(r => !S.info.busy[r.name].includes(d)).length, web = waiting();
   return `<div class="money num"><div>${t('mFree')}<b>${num(free)} ${t('rooms')}</b></div>${S.role === 'admin' ? `<div>${t('tGot')}<b>${rs(sum(S.payments.filter(p => p.date === d)))}</b></div><div>${t('mGot')}<b>${rs(sum(S.payments.filter(p => p.date.slice(0, 7) === d.slice(0, 7))))}</b></div><div class="due">${t('mDue')}<b>${rs(B.reduce((a, b) => a + Math.max(0, b.balance), 0))}</b></div>` : ''}</div>
-  ${web.length ? sect(t('web'), web) : ''}${B.some(b => unnamed(b) && b.out > d) ? sect(t('needName'), B.filter(b => unnamed(b) && b.out > d).sort(up)) : ''}${sect(t('arr'), B.filter(b => b.in === d && b.status !== 'Checked-out'))}${sect(t('dep'), B.filter(b => b.out === d))}${sect(t('stay'), B.filter(b => b.status === 'Checked-in' && b.out !== d))}${sect(t('next'), B.filter(b => b.in > d && b.in <= add(d, 7)).sort(up))}<button class="btn alt" data-act="refresh">${t('refresh')}</button>`;
+  ${web.length ? `<section class="stack" style="gap:8px"><h2>${t('req')}</h2><div class="list">${web.map(reqRow).join('')}</div></section>` : ''}${B.some(b => unnamed(b) && b.out > d) ? sect(t('needName'), B.filter(b => unnamed(b) && b.out > d).sort(up)) : ''}${sect(t('arr'), B.filter(b => b.in === d && b.status !== 'Checked-out'))}${sect(t('dep'), B.filter(b => b.out === d))}${sect(t('stay'), B.filter(b => b.status === 'Checked-in' && b.out !== d))}${sect(t('next'), B.filter(b => b.in > d && b.in <= add(d, 7)).sort(up))}<button class="btn alt" data-act="refresh">${t('refresh')}</button>`;
 }
 function calV() {
   const I = S.info, a = calAt || I.today, ds = Array.from({ length:14 }, (_, i) => add(a, i)), B = S.bookings.filter(b => live(b) && !(b.status === 'Checked-out' && b.out > I.today));
@@ -418,20 +456,20 @@ function meV() {
   <form class="panel stack" id="pForm" novalidate><h2>${t('cpw')}</h2>${adm ? `<label class="f"><span>${t('whose')}</span><select data-k="w"><option>${S.user}</option><option>didi</option></select></label>` : ''}${field('c', t('cur'), 'type="password" autocomplete="current-password"')}${field('n', t('npw'), 'type="password" autocomplete="new-password"')}${err()}<button class="btn">${t('save')}</button></form>
   <button class="btn bad" data-act="logout">${t('logout')} (${S.user})</button>`;
 }
-function openB(id, ok) {
+function openB(id, ok) { // ok: true = saved, or a longer message
   const b = S.bookings.find(x => x.id === id); if (!b) return dlg.close();
   fresh = fresh.filter(x => x !== id);
   const adm = S.role === 'admin', P = S.payments.filter(p => p.booking === id), acts = [];
-  const paid = `Kunsang Homestay\n${b.guest}\nBooking ${b.id}, ${b.status}\n${b.rooms.join(', ')}\n${b.in} to ${b.out}\nTotal Rs ${b.total}, Paid Rs ${b.paid}, Balance Rs ${b.balance}\n${W.norefund[L()]}`;
-  if (adm && ['Pending', 'Expired', 'Cancelled'].includes(b.status)) acts.push(['Confirmed', 'cf', '']);
+  const paid = guestMsg(b);
+  if (adm && ['Expired', 'Cancelled'].includes(b.status)) acts.push(['Confirmed', 'cf', '']);
   if (b.status === 'Confirmed') acts.push(['Checked-in', 'ci', '']);
   if (b.status === 'Checked-in') acts.push(['Checked-out', 'co', '']);
-  if (adm && ['Pending', 'Confirmed'].includes(b.status)) acts.push(['Cancelled', 'cx', 'bad']);
-  dlg.innerHTML = `<div class="dlg"><div class="dh"><div><h2>${esc(gname(b))}</h2><p class="num">${b.id}, <span class="st ${b.status}">${ST[b.status][L()]}</span></p></div><button class="x" data-act="close" aria-label="${t('close')}">✕</button></div>${unnamed(b) ? `<form id="nameForm" class="stack" data-id="${id}" novalidate>${field('g', t('name'), 'maxlength="80"')}${field('ph', t('phone') + t('opt'), 'type="tel" inputmode="tel" maxlength="18"', b.phone)}<button class="btn">${t('addName')}</button></form>` : ''}${noRooms(b) ? `<p class="msg note">${t('noRoom')}</p>` : ''}${b.total ? '' : `<p class="msg note">${t('noRateP')}</p>`}${card({ ...b, guest:gname(b) })}
+  if (adm && b.status === 'Confirmed') acts.push(['Cancelled', 'cx', 'bad']);
+  dlg.innerHTML = `<div class="dlg"><div class="dh"><div><h2>${esc(gname(b))}</h2><p class="num">${b.id}, <span class="st ${b.status}">${ST[b.status][L()]}</span></p></div><button class="x" data-act="close" aria-label="${t('close')}">✕</button></div>${typeof ok === 'string' ? `<div class="msg ok">${ok}</div>${b.phone ? `<a class="btn wa" target="_blank" rel="noopener" href="${waLink(waNum(b.phone), paid)}">${t('tellG')}</a>` : ''}` : ''}${b.status === 'Pending' ? `<div class="btns"><button class="btn" data-st="Confirmed" data-from="Pending" data-id="${id}">${t('cfB')}</button><button class="btn bad" data-st="Cancelled" data-from="Pending" data-id="${id}">${t('no')}</button></div><div id="serr" role="alert"></div>` : ''}${unnamed(b) ? `<form id="nameForm" class="stack" data-id="${id}" novalidate>${field('g', t('name'), 'maxlength="80"')}${field('ph', t('phone') + t('opt'), 'type="tel" inputmode="tel" maxlength="18"', b.phone)}<button class="btn">${t('addName')}</button></form>` : ''}${noRooms(b) ? `<p class="msg note">${t('noRoom')}</p>` : ''}${b.total ? '' : `<p class="msg note">${t('noRateP')}</p>`}${card({ ...b, guest:gname(b) })}
   <p class="hint">${[b.phone, b.address, b.ref && t('ref') + ': ' + b.ref, b.notes, t('created') + ': ' + b.by + ', ' + b.on].filter(Boolean).map(esc).join('<br>')}</p>
   <div class="btns">${b.phone ? `<a class="btn alt" href="tel:${esc(b.phone)}">${t('call')}</a><a class="btn wa" target="_blank" rel="noopener" href="${waLink(waNum(b.phone), paid)}">${t('waGuest')}</a>` : ''}${adm ? `<button class="btn alt" data-edit="${id}">${t('edit')}</button>` : ''}</div>
   ${b.status !== 'Cancelled' && b.balance > 0 || adm && b.paid > 0 ? `<form id="payForm" class="stack" data-id="${id}" data-req="${uid()}" novalidate><h3>${t('pay')}</h3><div class="row">${field('a', t('amt') + ' ₹', adm ? 'type="text" inputmode="text"' : 'type="number" inputmode="numeric" min="1"', b.balance > 0 ? b.balance : '')}${modeSel('m', 'Cash')}</div>${field('nt', t('note2') + t('opt'), 'maxlength="150"')}${adm ? `<p class="hint">${t('minus')}</p>` : ''}<button class="btn">${t('pay')}</button></form>` : ''}
-  <div id="derr" role="alert">${ok ? `<p class="msg ok">${t('saved')}</p>` : ''}</div>${P.length ? `<h3>${t('hist')}</h3><div class="scroll">${payT(P)}</div>` : ''}
+  <div id="derr" role="alert">${ok === true ? `<p class="msg ok">${t('saved')}</p>` : ''}</div>${P.length ? `<h3>${t('hist')}</h3><div class="scroll">${payT(P)}</div>` : ''}
   <div class="btns">${acts.map(([s, k, c]) => `<button class="btn ${c}" data-st="${s}" data-id="${id}">${t(k)}</button>`).join('')}</div></div>`;
   if (!dlg.open) dlg.showModal();
 }
@@ -452,7 +490,7 @@ function render() {
   $('#tStaff').textContent = t('staff'); $('#tStaff').hidden = !staffMode(); $('#tLang').textContent = lang === 'bn' ? 'English' : 'বাংলা';
   $('#gnav').hidden = view === 'staff';
   $('#gnav').innerHTML = `<div class="wrap">${[['home', 'nBook'], ['pay', 'nPay'], ['mine', 'mine']].map(([k, w]) => `<button data-go="${k}" ${view === k ? 'aria-current="page"' : ''}>${t(w)}</button>`).join('')}<a target="_blank" rel="noopener" href="${REVIEWS}">Google</a><a target="_blank" rel="noopener" href="${FACEBOOK}">Facebook</a></div>`;
-  ({ home, pay, mine, staff })[view]();
+  ({ home, pay, mine, staff })[view](); newsBar(); if (view === 'mine') loadMine();
 }
 async function loadInfo() {
   if (!linked()) return;
@@ -476,6 +514,7 @@ document.addEventListener('click', async ev => {
   else if (d.act === 'logout') logout();
   else if (d.act === 'refresh') busy(e, () => load());
   else if (d.act === 'check') busy(e, async () => { await check(); $('#step2').scrollIntoView({ behavior:'smooth' }); });
+  else if (d.act === 'tell') { try { await Notification.requestPermission(); } catch {} if (view === 'mine') mine(); else e.outerHTML = askBtn(); }
   else if (d.act === 'copy') { try { await navigator.clipboard.writeText(BOOK_LINK); e.textContent = t('copied'); } catch {} }
   else if (d.step) { const [k, n] = d.step.split(','), F = cur(); F[k] = Math.min(40, Math.max(k === 'adults' ? 1 : 0, F[k] + +n)); e.parentNode.querySelector('output').textContent = num(F[k]); liveNow(); }
   else if (d.room) { const F = cur(), n = d.room; F.rooms = F.rooms.includes(n) ? F.rooms.filter(x => x !== n) : [...F.rooms, n]; liveNow(); [...document.querySelectorAll('.room')].find(x => x.dataset.room === n)?.focus({ preventScroll:true }); }
@@ -486,8 +525,15 @@ document.addEventListener('click', async ev => {
   else if (d.b) openB(d.b);
   else if (d.edit) { const o = S.bookings.find(b => b.id === d.edit); sf = { ...blank(), ...Object.fromEntries(['id', 'in', 'out', 'adults', 'kids', 'guest', 'phone', 'address', 'ref', 'notes', 'rate'].map(k => [k, o[k]])), rooms:[...o.rooms], discount:o.discount || '', o }; dlg.close(); tab = 'neu'; staff(); scrollTo(0, 0); }
   else if (d.st) {
-    if (d.st === 'Cancelled' && !d.sure) { d.sure = 1; e.textContent = t('cxSure'); return; }
-    busy(e, async () => { await api('status', { token, id:d.id, status:d.st }); await load(true); staff(); openB(d.id, true); }, 'derr');
+    if (d.st === 'Cancelled' && !d.sure) { d.sure = 1; e.textContent = t(d.from === 'Pending' ? 'noSure' : 'cxSure'); return; }
+    if (e.disabled) return; e.disabled = true; const was = e.textContent; e.textContent = t('wait');
+    const copy = S.bookings.find(b => b.id === d.id);
+    try { await api('status', { token, id:d.id, status:d.st, from:d.from }); await load(true); if (!S.bookings.some(b => b.id === d.id)) S.bookings.push({ ...copy, status:d.st }); staff(); openB(d.id, d.from === 'Pending' ? t(d.st === 'Confirmed' ? 'told' : 'toldNo') : true); }
+    catch (x) {
+      if (x.code === 'session') { logout(); return say(errText(x)); }
+      if (['changed', 'taken'].includes(x.code)) { await load(true); staff(); }
+      openB(d.id); say(errText(x), 0, 'derr'); if (e.isConnected) { e.disabled = false; e.textContent = was; }
+    }
   }
   else if (d.csv) csv(d.csv);
 });
@@ -507,10 +553,10 @@ document.addEventListener('submit', ev => {
   if (F.id === 'gForm' && !G) busy($('[data-act=check]'), check);
   else if (F.id === 'gForm') busy(b, async () => {
     if (f.guest.trim().length < 2) throw { code:'name' }; if (!f.rooms.length) throw { code:'rooms' }; if (f.adults > capOf(info, f)) throw { code:'capacity' };
-    try { const r = await api('book', { ...f, website:$('#website').value }); done = { ...f, ...r }; f = blank(); G = null; render(); scrollTo(0, 0); }
+    try { const r = await api('book', { ...f, website:$('#website').value }); done = { ...f, ...r }; keep(r); loadMine(); f = blank(); G = null; render(); scrollTo(0, 0); }
     catch (e) { if (e.code === 'taken') { await check(); say(errText(e), 0, 'berr'); say(errText(e)); return; } throw e; }
   }, 'berr');
-  if (F.id === 'lForm') busy(b, async () => { seen = null; $('#found').innerHTML = ''; seen = await api('lookup', { id:v('bid'), phone:v('ph') }); render(); });
+  if (F.id === 'lForm') busy(b, async () => { const x = await api('lookup', { id:v('bid'), phone:v('ph') }); keep(x); myB = [x, ...myB.filter(b => b.id !== x.id)]; render(); scrollTo(0, 0); });
   if (F.id === 'inForm') busy(b, async () => { const r = await api('login', { user:v('u'), password:v('p') }); token = r.token; store.set('kh_token', token); S = null; tab = 'today'; staff(); });
   if (F.id === 'sForm') busy(b, async () => {
     if (nightsOf(sf.in, sf.out) < 1) throw { code:'dates' }; if (!sf.rooms.length) throw { code:'rooms' };
@@ -524,9 +570,14 @@ document.addEventListener('submit', ev => {
 setInterval(async () => { if (document.hidden || view !== 'staff' || !S || dlg.open || ['neu', 'me'].includes(tab) || document.activeElement?.id === 'q') return; if (await load(true) && !dlg.open && view === 'staff' && !['neu', 'me'].includes(tab)) { const y = scrollY; staff(); scrollTo(0, y); } }, 60000);
 /* A phone notification opens .../staff/#staff/KH-XXXXXX */
 const readHash = () => { const m = location.hash.match(/^#staff\/(KH-[A-Z0-9]+)/); if (m) openId = m[1]; };
-readHash(); addEventListener('hashchange', () => { readHash(); if (!staffMode()) return; if (view !== 'staff') { view = 'staff'; render(); } if (S && openId) { if (dlg.open) dlg.close(); load(true); } });
+const readMy = () => { const m = location.hash.match(/^#my\/(KH-[A-Z0-9]+)\/([0-9a-f]{24})$/); if (!m) return false; if (!my.some(x => x.id === m[1])) keep({ id:m[1], key:m[2], status:'' }); history.replaceState(null, '', location.pathname + location.search); view = 'mine'; return true; };
+readMy(); addEventListener('hashchange', () => { if (readMy()) { myB = []; render(); } });
+/* While a request is waiting, look for the answer every 45 seconds. */
+setInterval(() => { if (my.some(x => ['', 'Pending'].includes(x.st)) && (!document.hidden || ('Notification' in window && Notification.permission === 'granted'))) loadMine(); }, 45000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && my.some(x => ['', 'Pending'].includes(x.st))) loadMine(); });
+readHash(); addEventListener('hashchange', () => { readHash(); if (!location.hash.startsWith('#staff') || !staffMode()) return; if (view !== 'staff') { view = 'staff'; render(); } if (S && openId) { if (dlg.open) dlg.close(); load(true); } });
 if (LINK === 'staff' || location.hash.startsWith('#staff')) view = 'staff';
-render(); loadInfo();
+render(); loadInfo(); if (view !== 'mine') loadMine();
 if ('serviceWorker' in navigator && !window.KH_DEMO && location.hostname.endsWith('github.io')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
