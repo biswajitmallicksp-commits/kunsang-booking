@@ -14,6 +14,8 @@ import java.nio.charset.StandardCharsets;
 /** Shows the live booking page. Web changes appear here without a new APK. */
 public class MainActivity extends Activity {
     static final String HOST = "biswajitmallicksp-commits.github.io";
+    /** The homestay's own address. GitHub forwards the first one here once it is connected. */
+    static final String HOST2 = "kunsang.biswajitmallick.in";
     static final String HOME = "https://" + HOST + "/kunsang-booking/staff/";
     static final String BACK = "(function(){try{var d=document.querySelector('dialog[open]');if(d){d.close();return 1}"
             + "if(view==='staff'){if(token&&S&&tab!=='today'){document.querySelector('[data-tab=today]').click();return 1}return 0}"
@@ -48,7 +50,7 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
-                if ("https".equals(u.getScheme()) && HOST.equals(u.getHost())) return false;
+                if ("https".equals(u.getScheme()) && (HOST.equals(u.getHost()) || HOST2.equals(u.getHost()))) return false;
                 try { startActivity(new Intent(Intent.ACTION_VIEW, u)); }
                 catch (ActivityNotFoundException e) { toast("এটা খোলার অ্যাপ ফোনে নেই"); }
                 return true;
