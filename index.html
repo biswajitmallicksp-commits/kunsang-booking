@@ -85,6 +85,7 @@ button{cursor:pointer}
 .msg{padding:11px 13px;background:#FBE4E1;color:#7D1F18;border-radius:6px}.msg.ok{background:#DDEFE3;color:#144D2E}.msg.note{background:#FFF1CC;color:#5A4100}
 .hint{color:var(--soft);font-size:.95rem}
 .hp{position:absolute;left:-9999px}
+.vw figure{margin:0;background:#fff;border:1px solid var(--line)}.vw img,.vw video{display:block;width:100%;height:auto;background:var(--pine2)}.vw figcaption{padding:9px 12px;font-weight:600;line-height:1.35}.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:start}.vw{max-width:640px}
 .done{max-width:596px;margin:0 auto;padding:30px 18px 70px}
 .code{font:700 2rem 'Baloo Da 2',sans-serif}
 /* staff */
@@ -156,6 +157,8 @@ const W = {
  doneH:['বুকিংয়ের অনুরোধ পেয়েছি','Booking request received'], doneP:['ঘর আপনার জন্য ধরে রাখা হয়েছে। আমাদের কর্মী দেখে বুকিং পাকা করবেন। এই নম্বরটি রেখে দিন:','Your room is on hold. Our staff will check and confirm the booking. Keep this number:'],
  waSend:['WhatsApp-এ আমাদের জানান','Tell us on WhatsApp'], another:['আরেকটি বুকিং','Book again'], waAsk:['WhatsApp-এ জিজ্ঞাসা করুন','Ask on WhatsApp'],
  place:['রামধুরা, কালিম্পং','Ramdhura, Kalimpong'], rev:['Google রিভিউ','Google reviews'], loc:['ম্যাপে লোকেশন','See on map'],
+ views:['Views','Views'], vH:['কুনসাং থেকে যা দেখবেন','What you will see at Kunsang'], vSub:['ছবি ও ভিডিও সবই আমাদের হোমস্টের। ভিডিও চালাতে ছুঁয়ে দিন।','All pictures and videos are from our homestay. Tap a video to play it.'], vA:['পাহাড়ের দৃশ্য','Mountain views'], vB:['ঘর','Rooms'], vC:['হোমস্টে','The homestay'], vBook:['ঘর খালি আছে কি না দেখুন','Check room availability'],
+ v_snow:['মেঘের উপরে বরফের চূড়া','Snow peaks above the clouds'], v_hills:['মেঘ আর পাহাড়','Clouds over the hills'], v_balcony:['বারান্দা ও সামনের পাহাড়','The balcony and the hills in front'], v_room2:['ঘর ০২ ও বারান্দার দৃশ্য','Room 02 and its balcony view'], v_room2b:['ঘর ০২, আরও একটু ঘুরে দেখুন','Room 02, a longer look'], v_room3:['ঘর ০৩, বাথরুম ও বারান্দা','Room 03 with bathroom and balcony'], v_room3b:['ঘর ০৩, বিছানা ও বারান্দার দৃশ্য','Room 03, beds and balcony view'], v_house:['আমাদের বাড়ি ও ঠিকানা','Our house and address'],
  mis:['MIS','MIS'], misT:['মোট লোক','Total people'], misHint:['সবুজ মানে বুক হয়েছে, সংখ্যা মানে সেই রাতে কতজন। হলুদ মানে অনুরোধ এসেছে, এখনও পাকা হয়নি, তাই মোটে ধরা নেই। ? মানে ঘর ঠিক হয়নি।','Green is booked, and the number is how many people that night. Yellow is a request not yet confirmed, so it is left out of the total. ? means the room is not decided.'], misSplit:['একই বুকিংয়ে একাধিক ঘর থাকলে ঘর অনুযায়ী ভাগটা আনুমানিক, দিনের মোট ঠিক থাকে।','When one booking has several rooms, the split between rooms is an estimate. The daily total is exact.'],
  tdy:['আজ','Today'], tmr:['আগামীকাল','Tomorrow'], ppl:['{n} জন','{n} people'], stayN:['থাকবেন','staying'], arrN:['আসছেন','arriving'], depN:['ফিরছেন','leaving'], waitN:['পাকা হয়নি','not confirmed'], mSum:['মাসের মোট','Month total'], stayTon:['আজ রাতে থাকবেন','Staying tonight'],
  reg:['খাতা','Register'], regD:['তারিখ','Date'], regP:['লোক','Pax'], regHint:['সংখ্যা মানে কতজন। সংখ্যায় ছুঁলে বিবরণ, + ছুঁলে নতুন বুকিং। হলুদ মানে নাম লেখা বাকি, ? মানে ঘর ঠিক হয়নি।','The number is how many people. Tap a number for details, + to book. Yellow means the name is missing, ? means the room is not decided.'],
@@ -299,6 +302,12 @@ function guestLive() {
   $('#sum').innerHTML = sumHtml(info, f, true) + (f.rooms.length && f.adults > c ? `<p class="msg note">${t('needCap', { c })}</p>` : '');
 }
 const payHtml = () => { const n = info && info.payPhone || '9830707995', who = info && info.payName || 'Mr. Soubhik Indu'; return `<section class="panel stack"><p>${t('payP')}</p><h2>${esc(who)}</h2><a class="phone num" href="tel:+91${n}">${n.slice(0, 5)} ${n.slice(5)}</a><a class="btn wide" href="tel:+91${n}">${t('payC')}</a><p class="hint">${t('payN')}</p></section>`; };
+/* Pictures and videos in the views/ folder. A video is downloaded only when it is tapped. */
+const pic = (k, w, h) => `<figure><img src="views/${k}.jpg" width="${w}" height="${h}" loading="lazy" alt="${t('v_' + k)}"><figcaption>${t('v_' + k)}</figcaption></figure>`;
+const vid = k => `<figure><video src="views/${k}.mp4" poster="views/${k}.jpg" width="480" height="864" controls playsinline muted preload="none" aria-label="${t('v_' + k)}"></video><figcaption>${t('v_' + k)}</figcaption></figure>`;
+const viewsV = () => `<div class="stack vw"><h1>${t('vH')}</h1><p>${t('vSub')}</p><h2>${t('vA')}</h2>${pic('snow', 1600, 720)}<div class="vgrid">${vid('hills')}${vid('balcony')}</div><h2>${t('vB')}</h2><div class="vgrid">${['room2', 'room3', 'room2b', 'room3b'].map(vid).join('')}</div><h2>${t('vC')}</h2>${pic('house', 782, 1600)}</div>`;
+function views() { app.innerHTML = `<div class="wrap done">${viewsV()}<p style="padding-top:20px"><button class="btn wide" data-go="home">${t('vBook')}</button></p></div>`; }
+document.addEventListener('play', e => document.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); }), true);
 function pay() { app.innerHTML = `<div class="wrap done stack"><h1>${t('payH')}</h1>${payHtml()}<p class="msg note">${t('norefund')}</p></div>`; }
 function doneView() {
   const b = done, m = `Kunsang Homestay booking ${b.id}\n${b.guest}, ${b.phone}\n${b.rooms.join(', ')}\n${b.in} to ${b.out}\nAdults ${b.adults}, Kids ${b.kids}\nTotal Rs ${b.total}`;
@@ -380,8 +389,8 @@ function staff() {
   if (!linked()) return home();
   if (!token) return app.innerHTML = `<div class="wrap done stack"><h1>${t('login')}</h1><form class="panel stack" id="inForm" novalidate>${field('u', t('user'), 'autocomplete="username" autocapitalize="none" spellcheck="false"')}${field('p', t('pw'), 'type="password" autocomplete="current-password"')}${err()}<button class="btn">${t('login')}</button></form></div>`;
   if (!S) { app.innerHTML = `<div class="wrap done stack"><p>${t('wait')}</p>${err()}</div>`; return load(); }
-  const adm = S.role === 'admin', tabs = ['today', 'mis', 'reg', 'cal', 'bks', 'neu', ...(adm ? ['money'] : []), 'me'];
-  app.innerHTML = `<nav class="tabs"><div class="wrap">${tabs.map(k => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${t(k)}${k === 'today' && waiting().length ? ` (${num(waiting().length)})` : ''}</button>`).join('')}</div></nav><div class="wrap staff">${fresh.length && tab !== 'today' ? `<section class="stack" style="gap:8px"><h2>${t('fresh')}</h2><div class="list">${S.bookings.filter(b => fresh.includes(b.id)).map(b => b.status === 'Pending' ? reqRow(b) : bk(b)).join('')}</div></section>` : ''}${FIND.includes(tab) ? `<label class="f find"><span>${t('find1')}</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" value="${esc(q)}"></label>` : ''}<div id="sv" style="display:contents">${{ today:todayV, mis:misV, reg:regV, cal:calV, bks:bksV, neu:neuV, money:moneyV, me:meV }[tab]()}</div></div>`;
+  const adm = S.role === 'admin', tabs = ['today', 'mis', 'reg', 'cal', 'bks', 'neu', ...(adm ? ['money'] : []), 'views', 'me'];
+  app.innerHTML = `<nav class="tabs"><div class="wrap">${tabs.map(k => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${t(k)}${k === 'today' && waiting().length ? ` (${num(waiting().length)})` : ''}</button>`).join('')}</div></nav><div class="wrap staff">${fresh.length && tab !== 'today' ? `<section class="stack" style="gap:8px"><h2>${t('fresh')}</h2><div class="list">${S.bookings.filter(b => fresh.includes(b.id)).map(b => b.status === 'Pending' ? reqRow(b) : bk(b)).join('')}</div></section>` : ''}${FIND.includes(tab) ? `<label class="f find"><span>${t('find1')}</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" value="${esc(q)}"></label>` : ''}<div id="sv" style="display:contents">${{ today:todayV, views:viewsV, mis:misV, reg:regV, cal:calV, bks:bksV, neu:neuV, money:moneyV, me:meV }[tab]()}</div></div>`;
   if (tab === 'neu') staffLive();
   if (tab === 'bks') filterB();
   if (q && FIND.includes(tab)) search();
@@ -519,8 +528,8 @@ function render() {
   if (view === 'staff' && !staffMode()) view = 'home';
   $('#tStaff').textContent = t('staff'); $('#tStaff').hidden = !staffMode(); $('#tLang').textContent = lang === 'bn' ? 'English' : 'বাংলা';
   $('#gnav').hidden = view === 'staff';
-  $('#gnav').innerHTML = `<div class="wrap">${[['home', 'nBook'], ['pay', 'nPay'], ['mine', 'mine']].map(([k, w]) => `<button data-go="${k}" ${view === k ? 'aria-current="page"' : ''}>${t(w)}</button>`).join('')}<a target="_blank" rel="noopener" href="${REVIEWS}">Google</a><a target="_blank" rel="noopener" href="${FACEBOOK}">Facebook</a></div>`;
-  ({ home, pay, mine, staff })[view](); newsBar(); if (view === 'mine') loadMine();
+  $('#gnav').innerHTML = `<div class="wrap">${[['home', 'nBook'], ['views', 'views'], ['pay', 'nPay'], ['mine', 'mine']].map(([k, w]) => `<button data-go="${k}" ${view === k ? 'aria-current="page"' : ''}>${t(w)}</button>`).join('')}<a target="_blank" rel="noopener" href="${REVIEWS}">Google</a><a target="_blank" rel="noopener" href="${FACEBOOK}">Facebook</a></div>`;
+  ({ home, views, pay, mine, staff })[view](); newsBar(); if (view === 'mine') loadMine();
 }
 async function loadInfo() {
   if (!linked()) return;
@@ -597,7 +606,7 @@ document.addEventListener('submit', ev => {
   if (F.id === 'pForm') busy(b, async () => { const r = await api('password', { token, user:v('w') || S.user, current:F.querySelector('[data-k=c]').value, password:F.querySelector('[data-k=n]').value }); token = r.token; store.set('kh_token', token); F.reset(); say(t('saved'), 1); });
 });
 /* Fresh data every minute, but never while someone is typing or reading a booking. */
-setInterval(async () => { if (document.hidden || view !== 'staff' || !S || dlg.open || ['neu', 'me'].includes(tab) || document.activeElement?.id === 'q') return; if (await load(true) && !dlg.open && view === 'staff' && !['neu', 'me'].includes(tab)) { const y = scrollY; staff(); scrollTo(0, y); } }, 60000);
+setInterval(async () => { if (document.hidden || view !== 'staff' || !S || dlg.open || ['neu', 'me', 'views'].includes(tab) || document.activeElement?.id === 'q') return; if (await load(true) && !dlg.open && view === 'staff' && !['neu', 'me', 'views'].includes(tab)) { const y = scrollY; staff(); scrollTo(0, y); } }, 60000);
 /* A phone notification opens .../staff/#staff/KH-XXXXXX */
 const readHash = () => { const m = location.hash.match(/^#staff\/(KH-[A-Z0-9]+)/); if (m) openId = m[1]; };
 const readMy = () => { const m = location.hash.match(/^#my\/(KH-[A-Z0-9]+)\/([0-9a-f]{24})$/); if (!m) return false; if (!my.some(x => x.id === m[1])) keep({ id:m[1], key:m[2], status:'' }); history.replaceState(null, '', location.pathname + location.search); view = 'mine'; return true; };
