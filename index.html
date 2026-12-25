@@ -148,7 +148,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;font-weight:50
 'use strict';
 const API_URL = 'https://script.google.com/macros/s/AKfycby4D-WkE_pJJPZ1JltGIfDe_CztSJzEE-vRWEEEfkVYQLwT4F-eiYyososChflw6F0EEg/exec';
 const store = { get(k){ try { return localStorage.getItem(k) } catch { return null } }, set(k,v){ try { v===null?localStorage.removeItem(k):localStorage.setItem(k,v) } catch {} } };
-let lang = store.get('kh_lang') || 'bn';
+const LKEY = window.KH_LANG ? 'kh_lang_' + window.KH_LANG : 'kh_lang'; // the English link remembers its own choice
+let lang = store.get(LKEY) || window.KH_LANG || 'bn';
 const W = {
  mine:['আমার বুকিং','My booking'], staff:['স্টাফ','Staff'], h1:['পাহাড়ে কবে আসছেন?','When are you coming to the hills?'],
  sub:['নাম, নম্বর আর তারিখ দিন, সঙ্গে সঙ্গে জানতে পারবেন ঘর খালি আছে কি না।','Give your name, number and dates to see at once if rooms are free.'], contact:['কন্টাক্ট নম্বর (WhatsApp থাকলে ভালো)','Contact number (WhatsApp if possible)'], phName:['আপনার পুরো নাম','Your full name'], phPhone:['১০ সংখ্যার মোবাইল নম্বর','10 digit mobile number'], step1:['নাম, নম্বর ও তারিখ দিন','Your name, number and dates'], chk:['ঘর খালি আছে কি না দেখুন','Check if rooms are free'], isFree:['{n}টি ঘর খালি আছে','Rooms free: {n}'], notFree:['এই তারিখে কোনো ঘর খালি নেই','No rooms are free on these dates'], other:['অন্য তারিখ দিয়ে দেখুন, অথবা আমাদের জানান।','Try other dates, or contact us.'], nBook:['বুকিং','Booking'], nPay:['পেমেন্ট','Payment'],
@@ -343,7 +344,7 @@ function advBox(b) {
   const u = `upi://pay?pa=${encodeURIComponent(I.upi)}&pn=${encodeURIComponent(I.upiName)}&am=${a}.00&cu=INR&tn=${encodeURIComponent('Kunsang ' + b.id)}`;
   return `<section class="panel stack adv"><h2>${t('advH')}</h2>${b.claim ? `<p class="msg ok">${t('advGot', { r:b.claim })}</p>` : `<p>${t('advUpi', v)}</p><a class="btn wide" href="${esc(u)}">${t('advApp', v)}</a><p class="hint">${t('advId')}</p><p class="upi">${esc(I.upi)}</p><form class="stack" data-claim="${b.id}" novalidate>${field('utr', t('advRef'), 'inputmode="numeric" autocomplete="off" maxlength="16"')}${err('aerr')}<button class="btn">${t('advSend')}</button></form>`}</section>`;
 }
-async function payNow(id) { const o = my.find(x => x.id === id); if (!o) throw { code:'not_found' }; const { url } = await api('paylink', { id, key:o.key }); if (!/^https:\/\/([\w-]+\.)*(rzp\.io|razorpay\.com)\//.test(url)) throw { code:'gateway' }; location.href = url; }
+async function payNow(id) { const o = my.find(x => x.id === id); if (!o) throw { code:'not_found' }; const { url } = await api('paylink', { id, key:o.key }); if (!/^https:\/\/([\w-]+\.)*(rzp\.io|razorpay\.com)\//.test(url)) throw { code:'gateway' }; store.set('kh_back', window.KH_LANG || null); location.href = url; }
 function pay() { app.innerHTML = `<div class="wrap done stack"><h1>${t('payH')}</h1>${payHtml()}<p class="msg note">${t('norefund')}</p></div>`; }
 function doneView() {
   const b = done, m = `Kunsang Homestay booking ${b.id}\n${b.guest}, ${b.phone}\n${b.rooms.join(', ')}\n${b.in} to ${b.out}\nAdults ${b.adults}, Kids ${b.kids}\nTotal Rs ${b.total}`;
@@ -584,7 +585,7 @@ document.addEventListener('click', async ev => {
   if (d.go) { view = d.go; if (d.go === 'home') { done = null; G = null; } render(); scrollTo(0, 0); if (view === 'home') loadInfo(); }
   else if (d.adv) busy(e, () => payNow(d.adv), 'aerr');
   else if (d.unmedia) { if (!d.sure) { d.sure = 1; e.textContent = t('rmSure'); return; } busy(e, async () => { const r = await api('unmedia', { token, id:d.unmedia }); S.info.media = r.media; if (info) info.media = r.media; staff(); }, 'uerr'); }
-  else if (d.act === 'lang') { lang = lang === 'bn' ? 'en' : 'bn'; store.set('kh_lang', lang); render(); }
+  else if (d.act === 'lang') { lang = lang === 'bn' ? 'en' : 'bn'; store.set(LKEY, lang); render(); }
   else if (d.act === 'again') { done = null; G = null; f = blank(); render(); scrollTo(0, 0); loadInfo(); }
   else if (d.act === 'reload') loadInfo();
   else if (d.act === 'close') dlg.close();
@@ -655,7 +656,8 @@ setInterval(async () => { if (document.hidden || view !== 'staff' || !S || dlg.o
 const readHash = () => { const m = location.hash.match(/^#staff\/(KH-[A-Z0-9]+)/); if (m) openId = m[1]; };
 const readMy = () => { const m = location.hash.match(/^#my\/(KH-[A-Z0-9]+)\/([0-9a-f]{24})$/); if (!m) return false; if (!my.some(x => x.id === m[1])) keep({ id:m[1], key:m[2], status:'' }); history.replaceState(null, '', location.pathname + location.search); view = 'mine'; return true; };
 /* Back from the payment page: ask at once, then a few more times. */
-if (/[?&]paid=1/.test(location.search)) { history.replaceState(null, '', location.pathname); view = 'mine'; news = null; [4, 10, 22, 45, 80].forEach(s => setTimeout(loadMine, s * 1000)); setTimeout(() => { if (view === 'mine' && myB.some(b => b.status === 'Pending')) app.querySelector('h1')?.insertAdjacentHTML('afterend', `<p class="msg note">${t('advBack')}</p>`); }, 2500); }
+if (/[?&]paid=1/.test(location.search) && !window.KH_LANG && store.get('kh_back') === 'en') location.replace('en/?paid=1');
+else if (/[?&]paid=1/.test(location.search)) { history.replaceState(null, '', location.pathname); view = 'mine'; news = null; [4, 10, 22, 45, 80].forEach(s => setTimeout(loadMine, s * 1000)); setTimeout(() => { if (view === 'mine' && myB.some(b => b.status === 'Pending')) app.querySelector('h1')?.insertAdjacentHTML('afterend', `<p class="msg note">${t('advBack')}</p>`); }, 2500); }
 readMy(); addEventListener('hashchange', () => { if (readMy()) { myB = []; render(); } });
 /* While a request is waiting, look for the answer every 45 seconds. */
 setInterval(() => { if (my.some(x => ['', 'Pending'].includes(x.st)) && (!document.hidden || ('Notification' in window && Notification.permission === 'granted'))) loadMine(); }, 45000);
