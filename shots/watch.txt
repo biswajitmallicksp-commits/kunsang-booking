@@ -1,0 +1,40 @@
+== first look, expect nothing
+== expect Asha changed, Pia confirmed, Naren new, Chandan cancelled; not My own, not Dead request
+                android.title=String (নতুন বুকিং: Naren)
+                android.text=String (20/01 থেকে 21/01, 2 জন, Room 103)
+                android.bigText=String (20/01 থেকে 21/01, 2 জন, Room 103)
+                android.title=String (বুকিং বাতিল: Chandan)
+                android.text=String (15/01 থেকে 16/01, 3 জন, Room 102)
+                android.bigText=String (15/01 থেকে 16/01, 3 জন, Room 102)
+                android.title=String (বুকিং পাকা হয়েছে: Pia)
+                android.text=String (11/01 থেকে 12/01, 2 জন, Room 101)
+                android.bigText=String (11/01 থেকে 12/01, 2 জন, Room 101)
+                android.title=String (বুকিং বদলেছে: Asha)
+                android.text=String (10/01 থেকে 12/01, 7 জন (বাচ্চা 1), Suite A
+                android.bigText=String (10/01 থেকে 12/01, 7 জন (বাচ্চা 1), Suite A
+== same again
+                android.title=String (বুকিং বাতিল: Chandan)
+                android.text=String (15/01 থেকে 16/01, 3 জন, Room 102)
+                android.bigText=String (15/01 থেকে 16/01, 3 জন, Room 102)
+                android.title=String (নতুন বুকিং: Naren)
+                android.text=String (20/01 থেকে 21/01, 2 জন, Room 103)
+                android.bigText=String (20/01 থেকে 21/01, 2 জন, Room 103)
+                android.title=String (বুকিং পাকা হয়েছে: Pia)
+                android.text=String (11/01 থেকে 12/01, 2 জন, Room 101)
+                android.bigText=String (11/01 থেকে 12/01, 2 জন, Room 101)
+                android.title=String (বুকিং বদলেছে: Asha)
+                android.text=String (10/01 থেকে 12/01, 7 জন (বাচ্চা 1), Suite A
+                android.bigText=String (10/01 থেকে 12/01, 7 জন (বাচ্চা 1), Suite A
+== next day, expect the count
+                android.title=String (বুকিং বাতিল: Chandan)
+                android.text=String (15/01 থেকে 16/01, 3 জন, Room 102)
+                android.bigText=String (15/01 থেকে 16/01, 3 জন, Room 102)
+                android.title=String (নতুন বুকিং: Naren)
+                android.text=String (20/01 থেকে 21/01, 2 জন, Room 103)
+                android.bigText=String (20/01 থেকে 21/01, 2 জন, Room 103)
+                android.title=String (বুকিং পাকা হয়েছে: Pia)
+                android.text=String (11/01 থেকে 12/01, 2 জন, Room 101)
+                android.bigText=String (11/01 থেকে 12/01, 2 জন, Room 101)
+                android.title=String (বুকিং বদলেছে: Asha)
+                android.text=String (10/01 থেকে 12/01, 7 জন (বাচ্চা 1), Suite A
+                android.bigText=String (10/01 থেকে 12/01, 7 জন (বাচ্চা 1), Suite A

@@ -1,0 +1,50 @@
+12-25 19:05:21.864   521   542 V WindowManager:     info={id=10 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{a3ec9be Task{4aed9e5 #9 type=standard A=10192:in.naturelover.kunsang}}} m=CLOSE f=NONE leash=Surface(name=Task=9)/@0xafe3140 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{95bd82a Task{883d74b #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x7da7e96 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{829428e token=android.os.Binder@b1b75d5})/@0x692cfd7 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-25 19:05:22.048   521   546 W WindowManager: Failed to deliver inset control state change to w=Window{98de5ab u0 in.naturelover.kunsang/in.naturelover.kunsang.MainActivity EXITING}
+12-25 19:05:22.143   521  2423 W WindowManager: Exception thrown during dispatchAppVisibility Window{98de5ab u0 in.naturelover.kunsang/in.naturelover.kunsang.MainActivity EXITING}
+12-25 19:05:22.560   521   545 I ActivityTaskManager: Destroy timeout of remove-task, attempt to kill Task{4aed9e5 #9 type=standard A=10192:in.naturelover.kunsang}
+12-25 19:05:22.622  1047  1047 D CarrierSvcBindHelper: onHandleForceStop: [in.naturelover.kunsang]
+12-25 19:05:22.768  5508  5628 I Icing   : doRemovePackageData in.naturelover.kunsang
+12-25 19:05:22.819  1662  2520 D MediaProvider: Deleted 0 Android/media items belonging to in.naturelover.kunsang on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-25 19:05:22.823   521   894 I ActivityManager: Force stopping in.naturelover.kunsang appid=10192 user=0: from pid 6081
+12-25 19:05:22.857  1047  1047 D CarrierSvcBindHelper: onHandleForceStop: [in.naturelover.kunsang]
+12-25 19:05:23.051   841   841 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_DATA_CLEARED for in.naturelover.kunsang for u0
+12-25 19:05:23.081  1662  2520 D MediaGrants: Removed 0 media_grants for 0 user for in.naturelover.kunsang. Reason: Package orphaned
+12-25 19:05:23.415   521  2012 I ActivityManager: Broadcasting: Intent { flg=0x400020 cmp=in.naturelover.kunsang/.News }
+12-25 19:05:23.481   521  2012 I ActivityManager: Enqueued broadcast Intent { flg=0x400020 cmp=in.naturelover.kunsang/.News }: 0
+12-25 19:05:23.532   521   553 I ActivityManager: Start proc 6100:in.naturelover.kunsang/u0a192 for broadcast {in.naturelover.kunsang/in.naturelover.kunsang.News}
+12-25 19:05:23.596  6100  6100 I relover.kunsang: Using CollectorTypeCC GC.
+12-25 19:05:23.600  6100  6100 W relover.kunsang: Unexpected CPU variant for x86: x86_64.
+12-25 19:05:23.600  6100  6100 W relover.kunsang: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 19:05:23.606  6100  6100 E relover.kunsang: Not starting debugger since process cannot load the jdwp agent.
+12-25 19:05:23.657  6100  6100 W ziparchive: Unable to open '/data/app/~~aJzLuqNcNZ5-SExL0RcLYw==/in.naturelover.kunsang-p1Z90b3rb2Suo4Wj7uM1Ug==/base.dm': No such file or directory
+12-25 19:05:23.657  6100  6100 W ziparchive: Unable to open '/data/app/~~aJzLuqNcNZ5-SExL0RcLYw==/in.naturelover.kunsang-p1Z90b3rb2Suo4Wj7uM1Ug==/base.dm': No such file or directory
+12-25 19:05:23.658  6100  6100 D nativeloader: Configuring clns-6 for other apk /data/app/~~aJzLuqNcNZ5-SExL0RcLYw==/in.naturelover.kunsang-p1Z90b3rb2Suo4Wj7uM1Ug==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~aJzLuqNcNZ5-SExL0RcLYw==/in.naturelover.kunsang-p1Z90b3rb2Suo4Wj7uM1Ug==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/in.naturelover.kunsang
+12-25 19:05:23.750  6100  6100 V GraphicsEnvironment: ANGLE GameManagerService for in.naturelover.kunsang: false
+12-25 19:05:23.750  6100  6100 V GraphicsEnvironment: in.naturelover.kunsang is not listed in per-application setting
+12-25 19:05:31.245   521   888 I ActivityManager: Broadcasting: Intent { flg=0x400020 cmp=in.naturelover.kunsang/.News }
+12-25 19:05:31.245   521   888 I ActivityManager: Enqueued broadcast Intent { flg=0x400020 cmp=in.naturelover.kunsang/.News }: 0
+12-25 19:05:32.150   521   521 E NotificationService: Muting recently noisy 0|in.naturelover.kunsang|1|KH-PPPP22|10192
+12-25 19:05:32.152   521   521 E NotificationService: Muting recently noisy 0|in.naturelover.kunsang|1|KH-NNNN22|10192
+12-25 19:05:32.155   521   521 E NotificationService: Muting recently noisy 0|in.naturelover.kunsang|1|KH-CCCC22|10192
+12-25 19:05:39.323   521  2338 I ActivityManager: Broadcasting: Intent { flg=0x400020 cmp=in.naturelover.kunsang/.News }
+12-25 19:05:39.325   521  2338 I ActivityManager: Enqueued broadcast Intent { flg=0x400020 cmp=in.naturelover.kunsang/.News }: 0
+12-25 19:05:46.956   521  2338 I ActivityManager: Broadcasting: Intent { flg=0x400020 cmp=in.naturelover.kunsang/.News }
+12-25 19:05:46.957   521  2338 I ActivityManager: Enqueued broadcast Intent { flg=0x400020 cmp=in.naturelover.kunsang/.News }: 0
+12-25 19:05:57.973   521   609 D ActivityManager: freezing 6100 in.naturelover.kunsang
+12-25 19:05:59.394   521  2370 I ActivityManager: Force stopping in.naturelover.kunsang appid=10192 user=0: from pid 6274
+12-25 19:05:59.395   521  2370 I ActivityManager: Killing 6100:in.naturelover.kunsang/u0a192 (adj 905): stop in.naturelover.kunsang due to from pid 6274
+12-25 19:05:59.466   521  2338 V ActivityManager: Got obituary of 6100:in.naturelover.kunsang
+12-25 19:05:59.496  1047  1047 D CarrierSvcBindHelper: onHandleForceStop: [in.naturelover.kunsang]
+12-25 19:06:00.011   521  1418 I ActivityManager: Broadcasting: Intent { flg=0x400020 cmp=in.naturelover.kunsang/.News }
+12-25 19:06:00.013   521  1418 I ActivityManager: Enqueued broadcast Intent { flg=0x400020 cmp=in.naturelover.kunsang/.News }: 0
+12-25 19:06:00.087   521   553 I ActivityManager: Start proc 6289:in.naturelover.kunsang/u0a192 for broadcast {in.naturelover.kunsang/in.naturelover.kunsang.News}
+12-25 19:06:00.171  6289  6289 I relover.kunsang: Using CollectorTypeCC GC.
+12-25 19:06:00.172  6289  6289 W relover.kunsang: Unexpected CPU variant for x86: x86_64.
+12-25 19:06:00.172  6289  6289 W relover.kunsang: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-25 19:06:00.174  6289  6289 E relover.kunsang: Not starting debugger since process cannot load the jdwp agent.
+12-25 19:06:00.260  6289  6289 W ziparchive: Unable to open '/data/app/~~aJzLuqNcNZ5-SExL0RcLYw==/in.naturelover.kunsang-p1Z90b3rb2Suo4Wj7uM1Ug==/base.dm': No such file or directory
+12-25 19:06:00.260  6289  6289 W ziparchive: Unable to open '/data/app/~~aJzLuqNcNZ5-SExL0RcLYw==/in.naturelover.kunsang-p1Z90b3rb2Suo4Wj7uM1Ug==/base.dm': No such file or directory
+12-25 19:06:00.261  6289  6289 D nativeloader: Configuring clns-6 for other apk /data/app/~~aJzLuqNcNZ5-SExL0RcLYw==/in.naturelover.kunsang-p1Z90b3rb2Suo4Wj7uM1Ug==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~aJzLuqNcNZ5-SExL0RcLYw==/in.naturelover.kunsang-p1Z90b3rb2Suo4Wj7uM1Ug==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/in.naturelover.kunsang
+12-25 19:06:00.375  6289  6289 V GraphicsEnvironment: ANGLE GameManagerService for in.naturelover.kunsang: false
+12-25 19:06:00.375  6289  6289 V GraphicsEnvironment: in.naturelover.kunsang is not listed in per-application setting
+12-25 19:06:11.494   521   609 D ActivityManager: freezing 6289 in.naturelover.kunsang

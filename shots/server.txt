@@ -1,0 +1,24 @@
+ASK 1 {'action': 'news', 'token': 'good', 'since': 0}
+127.0.0.1 - - [25/Dec/2026 19:04:34] "POST /exec HTTP/1.1" 302 -
+127.0.0.1 - - [25/Dec/2026 19:04:35] "GET /answer HTTP/1.1" 200 -
+ASK 2 {'action': 'news', 'token': 'good', 'since': 1798225354730}
+127.0.0.1 - - [25/Dec/2026 19:04:42] "POST /exec HTTP/1.1" 302 -
+127.0.0.1 - - [25/Dec/2026 19:04:42] "GET /answer HTTP/1.1" 200 -
+ASK 3 {'action': 'news', 'token': 'good', 'since': 1798225362530}
+127.0.0.1 - - [25/Dec/2026 19:04:49] "POST /exec HTTP/1.1" 302 -
+127.0.0.1 - - [25/Dec/2026 19:04:50] "GET /answer HTTP/1.1" 200 -
+ASK 4 {'action': 'list', 'token': 'kitchen', 'since': 0}
+127.0.0.1 - - [25/Dec/2026 19:05:23] "POST /exec HTTP/1.1" 302 -
+127.0.0.1 - - [25/Dec/2026 19:05:24] "GET /answer HTTP/1.1" 200 -
+ASK 5 {'action': 'list', 'token': 'kitchen', 'since': 0}
+127.0.0.1 - - [25/Dec/2026 19:05:31] "POST /exec HTTP/1.1" 302 -
+127.0.0.1 - - [25/Dec/2026 19:05:31] "GET /answer HTTP/1.1" 200 -
+ASK 6 {'action': 'list', 'token': 'kitchen', 'since': 0}
+127.0.0.1 - - [25/Dec/2026 19:05:39] "POST /exec HTTP/1.1" 302 -
+127.0.0.1 - - [25/Dec/2026 19:05:40] "GET /answer HTTP/1.1" 200 -
+ASK 7 {'action': 'list', 'token': 'kitchen', 'since': 0}
+127.0.0.1 - - [25/Dec/2026 19:05:47] "POST /exec HTTP/1.1" 302 -
+127.0.0.1 - - [25/Dec/2026 19:05:47] "GET /answer HTTP/1.1" 200 -
+ASK 8 {'action': 'news', 'token': 'dead', 'since': 0}
+127.0.0.1 - - [25/Dec/2026 19:06:00] "POST /exec HTTP/1.1" 302 -
+127.0.0.1 - - [25/Dec/2026 19:06:01] "GET /answer HTTP/1.1" 200 -

@@ -1,0 +1,2 @@
+                android.title=String (নতুন বুকিং: Test Guest)
+                android.text=String (10/01 থেকে 12/01, 5 জন, Room 101, Suite A)

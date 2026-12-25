@@ -1,0 +1,244 @@
+++ dirname android/try.sh
++ cd android
++ mkdir -p /tmp/shots
++ export ANDROID_AVD_HOME=/tmp/avd
++ ANDROID_AVD_HOME=/tmp/avd
++ mkdir -p /tmp/avd
++ sudo chmod 666 /dev/kvm
++ B=/usr/local/lib/android/sdk/cmdline-tools/latest/bin
++ I='system-images;android-34;google_apis;x86_64'
++ A=/usr/local/lib/android/sdk/platform-tools/adb
++ P=in.naturelover.kunsang
++ rm -rf /tmp/t
++ cp -r . /tmp/t
++ sed -i 's/usesCleartextTraffic="false"/usesCleartextTraffic="true"/' /tmp/t/AndroidManifest.xml
++ bash /tmp/t/build.sh
+warning: [options] location of system modules is not set in conjunction with -source 11
+  not setting the location of system modules may lead to class files that cannot run on JDK 11
+    --release 11 is recommended instead of -source 11 -target 11 because it sets the location of system modules automatically
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 warning
++ keytool -genkeypair -keystore /tmp/t.jks -storepass testtest -alias t -keyalg RSA -dname CN=t
+Generating 3072-bit RSA key pair and self-signed certificate (SHA384withRSA) with a validity of 90 days
+	for: CN=t
++ java -jar out/apksigner.jar sign --ks /tmp/t.jks --ks-pass pass:testtest --out /tmp/t.apk /tmp/t/out/unsigned.apk
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/home/runner/work/kunsang-booking/kunsang-booking/android/out/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
++ cat
++ nohup python3 /tmp/srv.py
++ yes
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager emulator platform-tools 'system-images;android-34;google_apis;x86_64'
++ tail -1
+
++ echo no
++ /usr/local/lib/android/sdk/cmdline-tools/latest/bin/avdmanager create avd -n t -k 'system-images;android-34;google_apis;x86_64' -d pixel_6
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
++ nohup /usr/local/lib/android/sdk/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072
+++ seq 1 120
++ for i in $(seq 1 120)
+++ /usr/local/lib/android/sdk/platform-tools/adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
+++ /usr/local/lib/android/sdk/platform-tools/adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
+++ /usr/local/lib/android/sdk/platform-tools/adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
+++ /usr/local/lib/android/sdk/platform-tools/adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
+++ /usr/local/lib/android/sdk/platform-tools/adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
+++ /usr/local/lib/android/sdk/platform-tools/adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
+++ /usr/local/lib/android/sdk/platform-tools/adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
+++ /usr/local/lib/android/sdk/platform-tools/adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
+++ /usr/local/lib/android/sdk/platform-tools/adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
+++ /usr/local/lib/android/sdk/platform-tools/adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
+++ /usr/local/lib/android/sdk/platform-tools/adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
+++ tr -d '\r'
+++ /usr/local/lib/android/sdk/platform-tools/adb shell getprop sys.boot_completed
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
+++ /usr/local/lib/android/sdk/platform-tools/adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' '' = 1 ']'
++ sleep 3
++ for i in $(seq 1 120)
+++ /usr/local/lib/android/sdk/platform-tools/adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ '[' 1 = 1 ']'
++ break
++ sleep 15
++ /usr/local/lib/android/sdk/platform-tools/adb install /tmp/t.apk
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 1066 ms
++ /usr/local/lib/android/sdk/platform-tools/adb root
+restarting adbd as root
++ sleep 4
++ /usr/local/lib/android/sdk/platform-tools/adb wait-for-device
++ /usr/local/lib/android/sdk/platform-tools/adb logcat -c
++ /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n in.naturelover.kunsang/.MainActivity
+Starting: Intent { cmp=in.naturelover.kunsang/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: in.naturelover.kunsang/.MainActivity
+TotalTime: 3443
+WaitTime: 3448
+Complete
++ sleep 25
++ shot 1-start
++ /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
+++ grep -m1 -oE 'userId=[0-9]+'
+++ /usr/local/lib/android/sdk/platform-tools/adb shell dumpsys package in.naturelover.kunsang
+++ cut -d= -f2
++ U=
++ WATCH=
++ session good
++ /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop in.naturelover.kunsang
++ echo '<?xml version='\''1.0'\'' encoding='\''utf-8'\'' standalone='\''yes'\'' ?><map><string name="token">good</string><string name="api">http://10.0.2.2:8099/exec</string><boolean name="askedB" value="true"/></map>'
++ /usr/local/lib/android/sdk/platform-tools/adb shell mkdir -p /data/data/in.naturelover.kunsang/shared_prefs
++ /usr/local/lib/android/sdk/platform-tools/adb push /tmp/news.xml /data/data/in.naturelover.kunsang/shared_prefs/news.xml
+/tmp/news.xml: 1 file pushed, 0 skipped. 2.5 MB/s (192 bytes in 0.000s)
++ /usr/local/lib/android/sdk/platform-tools/adb shell 'chown -R : /data/data/in.naturelover.kunsang/shared_prefs; restorecon -R /data/data/in.naturelover.kunsang/shared_prefs'
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
++ /usr/local/lib/android/sdk/platform-tools/adb shell pm grant in.naturelover.kunsang android.permission.POST_NOTIFICATIONS
++ look
++ /usr/local/lib/android/sdk/platform-tools/adb shell am broadcast --include-stopped-packages -f 32 -n in.naturelover.kunsang/.News
+Broadcasting: Intent { flg=0x400020 cmp=in.naturelover.kunsang/.News }
+Broadcast completed: result=0
++ sleep 7
++ echo 'first look, expect 0:'
+first look, expect 0:
++ /usr/local/lib/android/sdk/platform-tools/adb shell dumpsys notification --noredact
++ grep -c pkg=in.naturelover.kunsang
+0
++ look
++ /usr/local/lib/android/sdk/platform-tools/adb shell am broadcast --include-stopped-packages -f 32 -n in.naturelover.kunsang/.News
+Broadcasting: Intent { flg=0x400020 cmp=in.naturelover.kunsang/.News }
+Broadcast completed: result=0
++ sleep 7
++ look
++ /usr/local/lib/android/sdk/platform-tools/adb shell am broadcast --include-stopped-packages -f 32 -n in.naturelover.kunsang/.News
+Broadcasting: Intent { flg=0x400020 cmp=in.naturelover.kunsang/.News }
+Broadcast completed: result=0
++ sleep 7
++ grep -aE 'Guest|2027|Room|10/01'
++ /usr/local/lib/android/sdk/platform-tools/adb shell dumpsys notification --noredact
++ grep -E 'android.title=|android.text='
++ /usr/local/lib/android/sdk/platform-tools/adb shell dumpsys alarm
++ grep -A3 in.naturelover.kunsang
++ head -12
++ /usr/local/lib/android/sdk/platform-tools/adb shell cmd statusbar expand-notifications
++ sleep 4
++ shot 2-shade
++ /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ /usr/local/lib/android/sdk/platform-tools/adb shell cmd statusbar collapse
++ sleep 1
++ /usr/local/lib/android/sdk/platform-tools/adb shell am start -W -n in.naturelover.kunsang/.MainActivity --es booking KH-TEST22
+Starting: Intent { cmp=in.naturelover.kunsang/.MainActivity (has extras) }
+Status: ok
+LaunchState: WARM
+Activity: in.naturelover.kunsang/.MainActivity
+TotalTime: 2703
+WaitTime: 2722
+Complete
++ sleep 15
++ shot 3-tapped
++ /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ /usr/local/lib/android/sdk/platform-tools/adb shell cmd notification
++ /usr/local/lib/android/sdk/platform-tools/adb shell pm clear in.naturelover.kunsang
+Success
++ /usr/local/lib/android/sdk/platform-tools/adb shell pm grant in.naturelover.kunsang android.permission.POST_NOTIFICATIONS
+++ date +%s
++ WATCH='<boolean name="watch" value="true"/><string name="own">{&quot;KH-MMMM22&quot;:1798225522000}</string>'
++ session kitchen
++ /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop in.naturelover.kunsang
++ echo '<?xml version='\''1.0'\'' encoding='\''utf-8'\'' standalone='\''yes'\'' ?><map><string name="token">kitchen</string><string name="api">http://10.0.2.2:8099/exec</string><boolean name="askedB" value="true"/><boolean name="watch" value="true"/><string name="own">{&quot;KH-MMMM22&quot;:1798225522000}</string></map>'
++ /usr/local/lib/android/sdk/platform-tools/adb shell mkdir -p /data/data/in.naturelover.kunsang/shared_prefs
++ /usr/local/lib/android/sdk/platform-tools/adb push /tmp/news.xml /data/data/in.naturelover.kunsang/shared_prefs/news.xml
+/tmp/news.xml: 1 file pushed, 0 skipped. 3.2 MB/s (296 bytes in 0.000s)
++ /usr/local/lib/android/sdk/platform-tools/adb shell 'chown -R : /data/data/in.naturelover.kunsang/shared_prefs; restorecon -R /data/data/in.naturelover.kunsang/shared_prefs'
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
++ /usr/local/lib/android/sdk/platform-tools/adb shell cmd statusbar expand-notifications
++ sleep 4
++ shot 5-watch
++ /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ /usr/local/lib/android/sdk/platform-tools/adb shell cmd statusbar collapse
++ WATCH=
++ session dead
++ /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop in.naturelover.kunsang
++ echo '<?xml version='\''1.0'\'' encoding='\''utf-8'\'' standalone='\''yes'\'' ?><map><string name="token">dead</string><string name="api">http://10.0.2.2:8099/exec</string><boolean name="askedB" value="true"/></map>'
++ /usr/local/lib/android/sdk/platform-tools/adb shell mkdir -p /data/data/in.naturelover.kunsang/shared_prefs
++ /usr/local/lib/android/sdk/platform-tools/adb push /tmp/news.xml /data/data/in.naturelover.kunsang/shared_prefs/news.xml
+/tmp/news.xml: 1 file pushed, 0 skipped. 2.0 MB/s (192 bytes in 0.000s)
++ /usr/local/lib/android/sdk/platform-tools/adb shell 'chown -R : /data/data/in.naturelover.kunsang/shared_prefs; restorecon -R /data/data/in.naturelover.kunsang/shared_prefs'
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
++ look
++ /usr/local/lib/android/sdk/platform-tools/adb shell am broadcast --include-stopped-packages -f 32 -n in.naturelover.kunsang/.News
+Broadcasting: Intent { flg=0x400020 cmp=in.naturelover.kunsang/.News }
+Broadcast completed: result=0
++ sleep 7
++ /usr/local/lib/android/sdk/platform-tools/adb shell cmd statusbar expand-notifications
++ sleep 4
++ shot 4-relogin
++ /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ /usr/local/lib/android/sdk/platform-tools/adb logcat -d
++ tail -50
++ grep -iE 'Kunsang|FATAL|AndroidRuntime'
++ /usr/local/lib/android/sdk/platform-tools/adb emu kill
+OK: killing emulator, bye bye
+OK
++ exit 0
