@@ -85,6 +85,13 @@ button{cursor:pointer}
 .msg{padding:11px 13px;background:#FBE4E1;color:#7D1F18;border-radius:6px}.msg.ok{background:#DDEFE3;color:#144D2E}.msg.note{background:#FFF1CC;color:#5A4100}
 .hint{color:var(--soft);font-size:.95rem}
 .hp{position:absolute;left:-9999px}
+.look{display:block;position:relative;width:100%;max-width:640px;padding:0;margin:14px 0;border:5px solid #fff;background:var(--pine2);cursor:pointer;overflow:hidden;box-shadow:0 10px 26px #0b2f2a47;text-align:left}
+.look img{display:block;width:100%;height:auto;transition:transform .5s}.look:hover img,.look:focus-visible img{transform:scale(1.04)}
+.look span{position:absolute;inset:auto 0 0;padding:44px 16px 13px 78px;color:#fff;background:linear-gradient(#0b2f2a00,#0b2f2ae6 62%);display:block}.look b{display:block;font:700 1.45rem/1.15 'Baloo Da 2',sans-serif}.look small{display:block;font-size:.98rem}
+.look i{position:absolute;left:14px;bottom:15px;width:52px;height:52px;border-radius:50%;background:var(--yellow)}.look i:after{content:'';position:absolute;left:20px;top:15px;border-left:17px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent}
+@media(prefers-reduced-motion:reduce){.look img{transition:none}}
+.vw a.play{display:block;position:relative}.vw a.play:after{content:'';position:absolute;left:50%;top:50%;margin:-26px;width:52px;height:52px;border-radius:50%;background:var(--yellow)}.vw a.play:before{content:'';position:absolute;z-index:1;left:50%;top:50%;margin:-11px 0 0 -6px;border-left:17px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent}.vw figure .btn{margin:0 12px 12px;min-height:44px}.vw .up img{aspect-ratio:3/4;object-fit:cover}
+.adv{border-top:6px solid var(--yellow)}.adv .upi{font-weight:600;font-size:1.15rem;word-break:break-all}
 .vw figure{margin:0;background:#fff;border:1px solid var(--line)}.vw img,.vw video{display:block;width:100%;height:auto;background:var(--pine2)}.vw figcaption{padding:9px 12px;font-weight:600;line-height:1.35}.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:start}.vw{max-width:640px}
 .done{max-width:596px;margin:0 auto;padding:30px 18px 70px}
 .code{font:700 2rem 'Baloo Da 2',sans-serif}
@@ -157,7 +164,10 @@ const W = {
  doneH:['বুকিংয়ের অনুরোধ পেয়েছি','Booking request received'], doneP:['ঘর আপনার জন্য ধরে রাখা হয়েছে। আমাদের কর্মী দেখে বুকিং পাকা করবেন। এই নম্বরটি রেখে দিন:','Your room is on hold. Our staff will check and confirm the booking. Keep this number:'],
  waSend:['WhatsApp-এ আমাদের জানান','Tell us on WhatsApp'], another:['আরেকটি বুকিং','Book again'], waAsk:['WhatsApp-এ জিজ্ঞাসা করুন','Ask on WhatsApp'],
  place:['রামধুরা, কালিম্পং','Ramdhura, Kalimpong'], rev:['Google রিভিউ','Google reviews'], loc:['ম্যাপে লোকেশন','See on map'],
- views:['Views','Views'], vH:['কুনসাং থেকে যা দেখবেন','What you will see at Kunsang'], vSub:['ছবি ও ভিডিও সবই আমাদের হোমস্টের। ভিডিও চালাতে ছুঁয়ে দিন।','All pictures and videos are from our homestay. Tap a video to play it.'], vA:['পাহাড়ের দৃশ্য','Mountain views'], vB:['ঘর','Rooms'], vC:['হোমস্টে','The homestay'], vBook:['ঘর খালি আছে কি না দেখুন','Check room availability'],
+ views:['Views','Views'], vBtn:['ছবি ও ভিডিও দেখুন','See pictures and videos'], vBtn2:['ঘর, বারান্দা আর পাহাড়ের দৃশ্য','Rooms, balcony and mountain views'], vNew:['নতুন ছবি ও ভিডিও','New pictures and videos'], vOpen:['ভিডিওটি দেখুন','Watch the video'],
+ upH:['ছবি বা ভিডিও যোগ করুন','Add a picture or video'], upP:['যা যোগ করবেন তা অ্যাপে সবাই দেখতে পাবে। অতিথির মুখ বা গাড়ির নম্বর থাকলে দেবেন না। ভিডিও ২৫ MB পর্যন্ত।','Everyone will see what you add here. Leave out guests\' faces and car numbers. Videos up to 25 MB.'], upF:['ছবি বা ভিডিও বাছুন','Choose pictures or videos'], upT:['কীসের ছবি? (না লিখলেও চলবে)','What does it show? (optional)'], upB:['আপলোড করুন','Upload'], upN:['{i} / {n} আপলোড হচ্ছে…','Uploading {i} of {n}…'], upOk:['যোগ হয়েছে। অতিথিরা এখন Views-এ দেখতে পাবেন।','Added. Guests can now see it under Views.'], upNo:['আপলোড চালু করতে সার্ভার আপডেট করা বাকি আছে।','Upload starts working once the server is updated.'], rm:['সরান','Remove'], rmSure:['সত্যিই সরাবেন?','Remove it?'],
+ advH:['অগ্রিম দিলেই বুকিং পাকা','Pay the advance to confirm'], advAuto:['কমপক্ষে {a} (মোটের {p}%) দিন। টাকা পৌঁছলেই বুকিং নিজে থেকে পাকা হবে। UPI, WhatsApp Pay বা কার্ড, সবই চলবে।','Pay at least {a} ({p}% of the total). Your booking confirms by itself once the money arrives. UPI, WhatsApp Pay and cards all work.'], advGo:['{a} অগ্রিম দিন','Pay {a} advance'], advOpen:['পেমেন্টের পাতা খুলছে…','Opening the payment page…'], advTest:['পরীক্ষামূলক মোড: আসল টাকা কাটবে না।','Test mode: no real money is taken.'],
+ advUpi:['{a} (মোটের {p}%) অগ্রিম দিন। WhatsApp Pay, GPay, PhonePe বা যেকোনো UPI অ্যাপ থেকে দেওয়া যাবে।','Pay an advance of {a} ({p}% of the total) from WhatsApp Pay, GPay, PhonePe or any UPI app.'], advApp:['UPI অ্যাপ খুলুন, {a}','Open UPI app, {a}'], advId:['অ্যাপ না খুললে এই UPI ID-তে পাঠান','If no app opens, send it to this UPI ID'], advRef:['টাকা দেওয়ার পরে ১২ সংখ্যার UPI রেফারেন্স (UTR) লিখুন','After paying, enter the 12 digit UPI reference (UTR)'], advSend:['টাকা দিয়েছি, জানান','I have paid'], advGot:['রেফারেন্স {r} পেয়েছি। টাকা মিলিয়ে দেখে আমরা বুকিং পাকা করব।','We have your reference {r}. We will check the payment and confirm your booking.'], advSum:['বুক করতে অগ্রিম ({p}%)','Advance to book ({p}%)'], advBack:['পেমেন্ট মিলিয়ে দেখা হচ্ছে। এক-দুই মিনিট লাগতে পারে।','Checking your payment. This can take a minute or two.'], claimT:['অতিথি বলছেন অগ্রিম দিয়েছেন। UPI রেফারেন্স {r}। ব্যাঙ্কে টাকা এসেছে দেখে তবেই নিচে জমা লিখুন, তাতেই বুকিং পাকা হবে।','The guest says the advance is paid. UPI reference {r}. Check the money in the bank first, then enter the payment below. That confirms the booking.'], vH:['কুনসাং থেকে যা দেখবেন','What you will see at Kunsang'], vSub:['ছবি ও ভিডিও সবই আমাদের হোমস্টের। ভিডিও চালাতে ছুঁয়ে দিন।','All pictures and videos are from our homestay. Tap a video to play it.'], vA:['পাহাড়ের দৃশ্য','Mountain views'], vB:['ঘর','Rooms'], vC:['হোমস্টে','The homestay'], vBook:['ঘর খালি আছে কি না দেখুন','Check room availability'],
  v_snow:['মেঘের উপরে বরফের চূড়া','Snow peaks above the clouds'], v_hills:['মেঘ আর পাহাড়','Clouds over the hills'], v_balcony:['বারান্দা ও সামনের পাহাড়','The balcony and the hills in front'], v_room2:['ঘর ০২ ও বারান্দার দৃশ্য','Room 02 and its balcony view'], v_room2b:['ঘর ০২, আরও একটু ঘুরে দেখুন','Room 02, a longer look'], v_room3:['ঘর ০৩, বাথরুম ও বারান্দা','Room 03 with bathroom and balcony'], v_room3b:['ঘর ০৩, বিছানা ও বারান্দার দৃশ্য','Room 03, beds and balcony view'], v_house:['আমাদের বাড়ি ও ঠিকানা','Our house and address'],
  mis:['MIS','MIS'], misT:['মোট লোক','Total people'], misHint:['সবুজ মানে বুক হয়েছে, সংখ্যা মানে সেই রাতে কতজন। হলুদ মানে অনুরোধ এসেছে, এখনও পাকা হয়নি, তাই মোটে ধরা নেই। ? মানে ঘর ঠিক হয়নি।','Green is booked, and the number is how many people that night. Yellow is a request not yet confirmed, so it is left out of the total. ? means the room is not decided.'], misSplit:['একই বুকিংয়ে একাধিক ঘর থাকলে ঘর অনুযায়ী ভাগটা আনুমানিক, দিনের মোট ঠিক থাকে।','When one booking has several rooms, the split between rooms is an estimate. The daily total is exact.'],
  tdy:['আজ','Today'], tmr:['আগামীকাল','Tomorrow'], ppl:['{n} জন','{n} people'], stayN:['থাকবেন','staying'], arrN:['আসছেন','arriving'], depN:['ফিরছেন','leaving'], waitN:['পাকা হয়নি','not confirmed'], mSum:['মাসের মোট','Month total'], stayTon:['আজ রাতে থাকবেন','Staying tonight'],
@@ -182,6 +192,7 @@ const W = {
  notLinked:['বুকিং এখনও চালু হয়নি। WhatsApp-এ যোগাযোগ করুন।','Booking is not open yet. Please contact us on WhatsApp.'], retry:['আবার চেষ্টা করুন','Try again'], loading:['খালি ঘর দেখা হচ্ছে…','Checking free rooms…']
 };
 const E = {
+ utr:['UPI রেফারেন্স ঠিক ১২ সংখ্যার হবে।','The UPI reference has exactly 12 digits.'], gateway:['পেমেন্টের পাতা খোলা গেল না। একটু পরে চেষ্টা করুন বা ফোন করুন।','The payment page did not open. Try again shortly or call us.'], filetype:['এই ফাইল নেওয়া যায় না। JPG, PNG ছবি বা MP4 ভিডিও দিন।','This file cannot be used. Choose a JPG or PNG picture or an MP4 video.'], filesize:['ভিডিওটি খুব বড়। ২৫ MB-র মধ্যে দিন।','The video is too big. Keep it under 25 MB.'], nofile:['আগে ছবি বা ভিডিও বাছুন।','Choose a picture or video first.'],
  net:['ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।','No connection. Try again.'], server:['সেভ করা গেল না। একটু পরে আবার চেষ্টা করুন।','That did not work. Try again in a little while.'], busy:['এখন অনেক বুকিং আসছে। এক মিনিট পরে চেষ্টা করুন।','Very busy right now. Try again in a minute.'],
  name:['নাম লিখুন।','Enter a name.'], phone:['১০ সংখ্যার সঠিক ফোন নম্বর দিন।','Enter a valid 10 digit phone number.'], dates:['আসার ও ফেরার দিন ঠিক করে দিন।','Check the check-in and check-out dates.'], past:['পুরনো তারিখে বুকিং হয় না।','That date has passed.'],
  people:['লোকসংখ্যা ঠিক করুন।','Check the number of guests.'], rooms:['অন্তত একটি ঘর বাছুন।','Choose at least one room.'], capacity:['এই ঘরে এত জন থাকা যাবে না। আরও ঘর বাছুন।','Too many adults for these rooms. Add a room.'], taken:['এই তারিখে ঘরটি আগেই বুক হয়ে গেছে: ','Already booked for these dates: '],
@@ -194,7 +205,7 @@ const E = {
 const ST = { Pending:['অপেক্ষায়','Pending'], Confirmed:['পাকা','Confirmed'], 'Checked-in':['চেক-ইন','Checked in'], 'Checked-out':['চেক-আউট','Checked out'], Cancelled:['বাতিল','Cancelled'], Expired:['সময় শেষ','Expired'] };
 const MODES = ['Cash','UPI','Card','Bank'];
 const L = () => lang === 'bn' ? 0 : 1;
-const t = (k, v) => W[k][L()].replace(/\{(\w)\}/g, (_, x) => num(v[x]));
+const t = (k, v) => W[k][L()].replace(/\{(\w)\}/g, (_, x) => (typeof v[x] === 'number' ? num(v[x]) : v[x]));
 const num = n => Number(n || 0).toLocaleString(lang === 'bn' ? 'bn-IN' : 'en-IN');
 const rs = n => (n < 0 ? '-' : '') + '₹' + num(Math.abs(n));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -215,7 +226,7 @@ async function api(action, data = {}) {
   else if (inScript()) r = await new Promise((ok, no) => google.script.run.withSuccessHandler(x => { try { ok(JSON.parse(x)); } catch { no({ code:'net' }); } }).withFailureHandler(e => no({ code:'net', info:[String(e && e.message || e)] })).apiCall(body));
   else for (let i = 0; ; i++) { // safe to repeat: the server saves each booking or payment once
     try { r = await (await fetch(API_URL, { method:'POST', body, redirect:'follow' })).json(); break; }
-    catch (e) { if (i === 2 || action === 'password') throw { code:'net', info:['(' + (e && e.message || e) + ')'] }; await new Promise(k => setTimeout(k, 1200 * (i + 1))); }
+    catch (e) { if (i === 2 || action === 'password' || action === 'upload') throw { code:'net', info:['(' + (e && e.message || e) + ')'] }; await new Promise(k => setTimeout(k, 1200 * (i + 1))); }
   }
   if (r.ok) return r.data;
   throw { code:r.error, info:r.info };
@@ -272,7 +283,7 @@ const hills = `<svg class="hills" viewBox="0 0 1200 180" preserveAspectRatio="no
 function home() {
   if (!linked()) return app.innerHTML = `<div class="hero"><div class="wrap"><h1>${t('h1')}</h1><p>${t('notLinked')}</p><p style="padding:14px 0 50px"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(WA(), 'Kunsang Homestay')}">${t('waAsk')}</a></p></div>${hills}</div>`;
   if (done) return doneView();
-  app.innerHTML = `<div class="hero"><div class="wrap"><h1>${t('h1')}</h1>${placeHtml()}${info ? offerHtml(info) : ''}<p>${t(info ? 'sub' : 'loading')}</p></div>${info ? '' : err()}${rope}${hills}</div>
+  app.innerHTML = `<div class="hero"><div class="wrap"><h1>${t('h1')}</h1>${placeHtml()}${info ? offerHtml(info) : ''}<button type="button" class="look" data-go="views"><img src="views/front.jpg" width="782" height="566" alt=""><span><i aria-hidden="true"></i><b>${t('vBtn')}</b><small>${t('vBtn2')}</small></span></button><p>${t(info ? 'sub' : 'loading')}</p></div>${info ? '' : err()}${rope}${hills}</div>
   ${info ? `<form class="one stack" id="gForm" novalidate><section class="panel stack"><h2>${t('step1')}</h2>${field('guest', t('name'), `autocomplete="name" maxlength="80" placeholder="${t('phName')}"`, f.guest)}${field('phone', t('contact'), `type="tel" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="${t('phPhone')}"`, f.phone)}${datesHtml(f, info.today)}${info.kidPercent ? '' : `<p class="hint">${t('kidFree')}</p>`}${err()}<button type="button" class="btn wide" data-act="check">${t('chk')}</button></section><div id="step2" class="stack"></div></form>` : ''}`;
   if (info) step2();
 }
@@ -299,26 +310,51 @@ function guestLive() {
   if (!G || !$('#rooms')) return;
   $('#rooms').innerHTML = roomsHtml(G.I, f);
   const c = capOf(info, f);
-  $('#sum').innerHTML = sumHtml(info, f, true) + (f.rooms.length && f.adults > c ? `<p class="msg note">${t('needCap', { c })}</p>` : '');
+  const tot = price(info, f, true).total;
+  $('#sum').innerHTML = sumHtml(info, f, true) + (info.advance && tot > 0 ? `<p class="num" style="display:flex;justify-content:space-between;padding-top:8px"><b>${t('advSum', { p:info.advance })}</b><b>${rs(Math.ceil(tot * info.advance / 100))}</b></p>` : '') + (f.rooms.length && f.adults > c ? `<p class="msg note">${t('needCap', { c })}</p>` : '');
 }
 const payHtml = () => { const n = info && info.payPhone || '9830707995', who = info && info.payName || 'Mr. Soubhik Indu'; return `<section class="panel stack"><p>${t('payP')}</p><h2>${esc(who)}</h2><a class="phone num" href="tel:+91${n}">${n.slice(0, 5)} ${n.slice(5)}</a><a class="btn wide" href="tel:+91${n}">${t('payC')}</a><p class="hint">${t('payN')}</p></section>`; };
 /* Pictures and videos in the views/ folder. A video is downloaded only when it is tapped. */
 const pic = (k, w, h) => `<figure><img src="views/${k}.jpg" width="${w}" height="${h}" loading="lazy" alt="${t('v_' + k)}"><figcaption>${t('v_' + k)}</figcaption></figure>`;
 const vid = k => `<figure><video src="views/${k}.mp4" poster="views/${k}.jpg" width="480" height="864" controls playsinline muted preload="none" aria-label="${t('v_' + k)}"></video><figcaption>${t('v_' + k)}</figcaption></figure>`;
-const viewsV = () => `<div class="stack vw"><h1>${t('vH')}</h1><p>${t('vSub')}</p><h2>${t('vA')}</h2>${pic('snow', 1600, 720)}<div class="vgrid">${vid('hills')}${vid('balcony')}</div><h2>${t('vB')}</h2><div class="vgrid">${['room2', 'room3', 'room2b', 'room3b'].map(vid).join('')}</div><h2>${t('vC')}</h2>${pic('house', 782, 1600)}</div>`;
+/* Added by staff. The files are in the homestay's Drive folder and open to everyone. */
+const media = () => (view === 'staff' ? S && S.info.media : info && info.media) || [];
+const upl = m => { const x = encodeURIComponent(m.file), cap = esc(m.text), img = `<img src="https://drive.google.com/thumbnail?id=${x}&sz=w1000" loading="lazy" alt="${cap || t(m.video ? 'vOpen' : 'views')}" referrerpolicy="no-referrer">`;
+  return `<figure>${m.video ? `<a class="play" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${x}/view" aria-label="${t('vOpen')}">${img}</a>` : img}${cap ? `<figcaption>${cap}</figcaption>` : ''}${view === 'staff' && (S.role === 'admin' || m.by === S.user) ? `<button class="btn bad" data-unmedia="${esc(m.id)}">${t('rm')}</button>` : ''}</figure>`; };
+const newV = () => media().length ? `<h2>${t('vNew')}</h2><div class="vgrid up">${media().map(upl).join('')}</div>` : '';
+const upForm = () => `<div class="stack vw"><form class="panel stack" id="uForm" novalidate><h2>${t('upH')}</h2>${S.info.media ? `<p>${t('upP')}</p><label class="f"><span>${t('upF')}</span><input type="file" id="files" accept="image/*,video/*" multiple></label>${field('txt', t('upT'), 'maxlength="80"')}${err('uerr')}<button class="btn wide">${t('upB')}</button>` : `<p class="msg note">${t('upNo')}</p>`}</form></div>`;
+const b64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); });
+/* A phone picture is made smaller before it is sent, which also drops the place it was taken. */
+async function ready(file) {
+  if (/^video\//.test(file.type)) { if (file.size > 25e6) throw { code:'filesize' }; return { type:file.type, data:await b64(file) }; }
+  let p; try { p = await createImageBitmap(file); } catch { throw { code:'filetype' }; }
+  const k = Math.min(1, 1600 / Math.max(p.width, p.height)), c = document.createElement('canvas'); c.width = Math.round(p.width * k); c.height = Math.round(p.height * k); c.getContext('2d').drawImage(p, 0, 0, c.width, c.height);
+  return { type:'image/jpeg', data:c.toDataURL('image/jpeg', .84).split(',')[1] };
+}
+const viewsV = () => `${view === 'staff' ? upForm() : ''}<div class="stack vw"><h1>${t('vH')}</h1><p>${t('vSub')}</p>${newV()}<h2>${t('vA')}</h2>${pic('snow', 1600, 720)}<div class="vgrid">${vid('hills')}${vid('balcony')}</div><h2>${t('vB')}</h2><div class="vgrid">${['room2', 'room3', 'room2b', 'room3b'].map(vid).join('')}</div><h2>${t('vC')}</h2>${pic('house', 782, 1600)}</div>`;
 function views() { app.innerHTML = `<div class="wrap done">${viewsV()}<p style="padding-top:20px"><button class="btn wide" data-go="home">${t('vBook')}</button></p></div>`; }
 document.addEventListener('play', e => document.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); }), true);
+/* The advance. With a payment gateway the server confirms the booking itself; with a plain UPI ID staff check the money first. */
+function advBox(b) {
+  const I = info, a = b.advance; if (!I || !b.key || b.status !== 'Pending' || !a) return '';
+  const v = { a:rs(a), p:I.advance };
+  if (I.auto) return `<section class="panel stack adv"><h2>${t('advH')}</h2>${I.test ? `<p class="msg note">${t('advTest')}</p>` : ''}<p>${t('advAuto', v)}</p>${err('aerr')}<button class="btn wide" data-adv="${b.id}">${t('advGo', v)}</button></section>`;
+  if (!I.upi) return '';
+  const u = `upi://pay?pa=${encodeURIComponent(I.upi)}&pn=${encodeURIComponent(I.upiName)}&am=${a}.00&cu=INR&tn=${encodeURIComponent('Kunsang ' + b.id)}`;
+  return `<section class="panel stack adv"><h2>${t('advH')}</h2>${b.claim ? `<p class="msg ok">${t('advGot', { r:b.claim })}</p>` : `<p>${t('advUpi', v)}</p><a class="btn wide" href="${esc(u)}">${t('advApp', v)}</a><p class="hint">${t('advId')}</p><p class="upi">${esc(I.upi)}</p><form class="stack" data-claim="${b.id}" novalidate>${field('utr', t('advRef'), 'inputmode="numeric" autocomplete="off" maxlength="16"')}${err('aerr')}<button class="btn">${t('advSend')}</button></form>`}</section>`;
+}
+async function payNow(id) { const o = my.find(x => x.id === id); if (!o) throw { code:'not_found' }; const { url } = await api('paylink', { id, key:o.key }); if (!/^https:\/\/([\w-]+\.)*(rzp\.io|razorpay\.com)\//.test(url)) throw { code:'gateway' }; location.href = url; }
 function pay() { app.innerHTML = `<div class="wrap done stack"><h1>${t('payH')}</h1>${payHtml()}<p class="msg note">${t('norefund')}</p></div>`; }
 function doneView() {
   const b = done, m = `Kunsang Homestay booking ${b.id}\n${b.guest}, ${b.phone}\n${b.rooms.join(', ')}\n${b.in} to ${b.out}\nAdults ${b.adults}, Kids ${b.kids}\nTotal Rs ${b.total}`;
-  app.innerHTML = `<div class="wrap done stack"><h1>${t('doneH')}</h1><p>${t('doneP')}</p><p class="code num">${b.id}</p><div class="panel">${card(b)}</div><p class="msg note">${t('norefund')}</p><a class="btn wa" target="_blank" rel="noopener" href="${waLink(WA(), m)}">${t('waSend')}</a>${askBtn()}<button class="btn alt" data-go="mine">${t('mine')}</button>${payHtml()}${mapBtn()}<button class="btn alt" data-act="again">${t('another')}</button></div>`;
+  app.innerHTML = `<div class="wrap done stack"><h1>${t('doneH')}</h1><p>${t('doneP')}</p><p class="code num">${b.id}</p>${advBox(b)}<div class="panel">${card(b)}</div><p class="msg note">${t('norefund')}</p><a class="btn wa" target="_blank" rel="noopener" href="${waLink(WA(), m)}">${t('waSend')}</a>${askBtn()}<button class="btn alt" data-go="mine">${t('mine')}</button>${payHtml()}${mapBtn()}<button class="btn alt" data-act="again">${t('another')}</button></div>`;
 }
 const card = b => `<div class="sum num"><div><span>${t('guest')}</span><span>${esc(b.guest)}</span></div><div><span>${t('rooms')}</span><span>${esc(b.rooms.join(', '))}</span></div><div><span>${t('in')}</span><span>${full(b.in)}</span></div><div><span>${t('out')}</span><span>${full(b.out)}</span></div><div><span>${t('adults')} + ${t('kids')}</span><span>${num(b.adults)} + ${num(b.kids)}</span></div><div class="tot"><span>${t('total')}</span><span>${rs(b.total)}</span></div><div><span>${t('paid')}</span><span>${rs(b.paid || 0)}</span></div><div><b>${t('bal')}</b><b>${rs(b.balance ?? b.total)}</b></div></div>`;
 /* The guest's own panel: bookings made on this phone, or opened from the link staff send. */
 let my = (() => { try { return JSON.parse(store.get('kh_mine')) || []; } catch { return []; } })(), myB = [], news = null;
 const keep = b => { if (!b.key) return; const o = my.find(x => x.id === b.id); if (o) o.st = b.status; else my = [{ id:b.id, key:b.key, st:b.status }, ...my].slice(0, 10); store.set('kh_mine', JSON.stringify(my)); };
 const G_ST = { Pending:['gWait', 'gWaitP', 'note'], Expired:['gNo', 'gNoP', ''], Cancelled:['gNo', 'gNoP', ''], Confirmed:['gOk', 'gOkP', 'ok'], 'Checked-in':['gIn', '', 'ok'], 'Checked-out':['gOut', '', 'ok'] };
-const gCard = b => { const [h, p, c] = G_ST[b.status]; return `<section class="panel stack"><div class="msg ${c}"><b>${t(h)}</b>${p ? `<br>${t(p)}` : ''}</div><h2>${b.id}</h2>${['Cancelled', 'Expired'].includes(b.status) ? `<p>${esc(b.guest)}<br>${esc(b.rooms.join(', '))}<br>${full(b.in)} – ${full(b.out)}</p>` : card(b)}</section>`; };
+const gCard = b => { const [h, p, c] = G_ST[b.status]; return `<section class="panel stack"><div class="msg ${c}"><b>${t(h)}</b>${p ? `<br>${t(p)}` : ''}</div><h2>${b.id}</h2>${['Cancelled', 'Expired'].includes(b.status) ? `<p>${esc(b.guest)}<br>${esc(b.rooms.join(', '))}<br>${full(b.in)} – ${full(b.out)}</p>` : card(b)}</section>${advBox(b)}`; };
 const canAsk = () => 'Notification' in window && Notification.permission === 'default' && 'serviceWorker' in navigator;
 const askBtn = () => canAsk() ? `<button class="btn alt" data-act="tell">${t('tellMe')}</button>` : 'Notification' in window && Notification.permission === 'granted' ? `<p class="hint">${t('tellOn')}</p>` : '';
 async function loadMine() {
@@ -504,7 +540,7 @@ function openB(id, ok) { // ok: true = saved, or a longer message
   if (b.status === 'Confirmed') acts.push(['Checked-in', 'ci', '']);
   if (b.status === 'Checked-in') acts.push(['Checked-out', 'co', '']);
   if (adm && b.status === 'Confirmed') acts.push(['Cancelled', 'cx', 'bad']);
-  dlg.innerHTML = `<div class="dlg"><div class="dh"><div><h2>${esc(gname(b))}</h2><p class="num">${b.id}, <span class="st ${b.status}">${ST[b.status][L()]}</span></p></div><button class="x" data-act="close" aria-label="${t('close')}">✕</button></div>${typeof ok === 'string' ? `<div class="msg ok">${ok}</div>${b.phone ? `<a class="btn wa" target="_blank" rel="noopener" href="${waLink(waNum(b.phone), paid)}">${t('tellG')}</a>` : ''}` : ''}${b.status === 'Pending' ? `<div class="btns"><button class="btn" data-st="Confirmed" data-from="Pending" data-id="${id}">${t('cfB')}</button><button class="btn bad" data-st="Cancelled" data-from="Pending" data-id="${id}">${t('no')}</button></div><div id="serr" role="alert"></div>` : ''}${unnamed(b) ? `<form id="nameForm" class="stack" data-id="${id}" novalidate>${field('g', t('name'), 'maxlength="80"')}${field('ph', t('phone') + t('opt'), 'type="tel" inputmode="tel" maxlength="18"', b.phone)}<button class="btn">${t('addName')}</button></form>` : ''}${noRooms(b) ? `<p class="msg note">${t('noRoom')}</p>` : ''}${b.total ? '' : `<p class="msg note">${t('noRateP')}</p>`}${card({ ...b, guest:gname(b) })}
+  dlg.innerHTML = `<div class="dlg"><div class="dh"><div><h2>${esc(gname(b))}</h2><p class="num">${b.id}, <span class="st ${b.status}">${ST[b.status][L()]}</span></p></div><button class="x" data-act="close" aria-label="${t('close')}">✕</button></div>${typeof ok === 'string' ? `<div class="msg ok">${ok}</div>${b.phone ? `<a class="btn wa" target="_blank" rel="noopener" href="${waLink(waNum(b.phone), paid)}">${t('tellG')}</a>` : ''}` : ''}${b.claim && b.status === 'Pending' ? `<p class="msg note">${t('claimT', { r:esc(b.claim) })}</p>` : ''}${b.status === 'Pending' ? `<div class="btns"><button class="btn" data-st="Confirmed" data-from="Pending" data-id="${id}">${t('cfB')}</button><button class="btn bad" data-st="Cancelled" data-from="Pending" data-id="${id}">${t('no')}</button></div><div id="serr" role="alert"></div>` : ''}${unnamed(b) ? `<form id="nameForm" class="stack" data-id="${id}" novalidate>${field('g', t('name'), 'maxlength="80"')}${field('ph', t('phone') + t('opt'), 'type="tel" inputmode="tel" maxlength="18"', b.phone)}<button class="btn">${t('addName')}</button></form>` : ''}${noRooms(b) ? `<p class="msg note">${t('noRoom')}</p>` : ''}${b.total ? '' : `<p class="msg note">${t('noRateP')}</p>`}${card({ ...b, guest:gname(b) })}
   <p class="hint">${[b.phone, b.address, b.ref && t('ref') + ': ' + b.ref, b.notes, t('created') + ': ' + b.by + ', ' + b.on].filter(Boolean).map(esc).join('<br>')}</p>
   <div class="btns">${b.phone ? `<a class="btn alt" href="tel:${esc(b.phone)}">${t('call')}</a><a class="btn wa" target="_blank" rel="noopener" href="${waLink(waNum(b.phone), paid)}">${t('waGuest')}</a>` : ''}${adm ? `<button class="btn alt" data-edit="${id}">${t('edit')}</button>` : ''}</div>
   ${b.status !== 'Cancelled' && b.balance > 0 || adm && b.paid > 0 ? `<form id="payForm" class="stack" data-id="${id}" data-req="${uid()}" novalidate><h3>${t('pay')}</h3><div class="row">${field('a', t('amt') + ' ₹', adm ? 'type="text" inputmode="text"' : 'type="number" inputmode="numeric" min="1"', b.balance > 0 ? b.balance : '')}${modeSel('m', 'Cash')}</div>${field('nt', t('note2') + t('opt'), 'maxlength="150"')}${adm ? `<p class="hint">${t('minus')}</p>` : ''}<button class="btn">${t('pay')}</button></form>` : ''}
@@ -533,7 +569,7 @@ function render() {
 }
 async function loadInfo() {
   if (!linked()) return;
-  try { info = await api('info'); if (view === 'home') render(); }
+  try { info = await api('info'); if (['home', 'views', 'mine'].includes(view)) render(); }
   catch (e) { if (view === 'home' && !info) { say(errText(e)); const x = $('#err'); if (x) { x.className = 'wrap'; x.insertAdjacentHTML('beforeend', `<p style="padding:12px 0 40px"><button class="btn" data-act="reload">${t('retry')}</button></p>`); } } }
 }
 async function busy(btn, fn, box = 'err') {
@@ -546,6 +582,8 @@ const cur = () => view === 'staff' ? sf : f, liveNow = () => view === 'staff' ? 
 document.addEventListener('click', async ev => {
   const e = ev.target.closest('button'); if (!e) return; const d = e.dataset;
   if (d.go) { view = d.go; if (d.go === 'home') { done = null; G = null; } render(); scrollTo(0, 0); if (view === 'home') loadInfo(); }
+  else if (d.adv) busy(e, () => payNow(d.adv), 'aerr');
+  else if (d.unmedia) { if (!d.sure) { d.sure = 1; e.textContent = t('rmSure'); return; } busy(e, async () => { const r = await api('unmedia', { token, id:d.unmedia }); S.info.media = r.media; if (info) info.media = r.media; staff(); }, 'uerr'); }
   else if (d.act === 'lang') { lang = lang === 'bn' ? 'en' : 'bn'; store.set('kh_lang', lang); render(); }
   else if (d.act === 'again') { done = null; G = null; f = blank(); render(); scrollTo(0, 0); loadInfo(); }
   else if (d.act === 'reload') loadInfo();
@@ -592,9 +630,15 @@ document.addEventListener('submit', ev => {
   if (F.id === 'gForm' && !G) busy($('[data-act=check]'), check);
   else if (F.id === 'gForm') busy(b, async () => {
     if (f.guest.trim().length < 2) throw { code:'name' }; if (!f.rooms.length) throw { code:'rooms' }; if (f.adults > capOf(info, f)) throw { code:'capacity' };
-    try { const r = await api('book', { ...f, website:$('#website').value }); done = { ...f, ...r }; keep(r); loadMine(); f = blank(); G = null; render(); scrollTo(0, 0); }
+    try { const r = await api('book', { ...f, website:$('#website').value }); done = { ...f, ...r }; keep(r); loadMine(); f = blank(); G = null; render(); scrollTo(0, 0); if (info.auto && done.advance) { say(t('advOpen'), 1, 'aerr'); payNow(done.id).catch(x => say(errText(x), 0, 'aerr')); } }
     catch (e) { if (e.code === 'taken') { await check(); say(errText(e), 0, 'berr'); say(errText(e)); return; } throw e; }
   }, 'berr');
+  if (F.dataset.claim) busy(b, async () => { const id = F.dataset.claim, o = my.find(x => x.id === id), r = await api('claim', { id, key:o.key, ref:v('utr') }); if (done && done.id === id) done.claim = r.claim; myB.forEach(x => { if (x.id === id) x.claim = r.claim; }); render(); }, 'aerr');
+  if (F.id === 'uForm') busy(b, async () => {
+    const L = [...$('#files').files], text = v('txt'); if (!L.length) throw { code:'nofile' };
+    for (let i = 0; i < L.length; i++) { say(t('upN', { i:i + 1, n:L.length }), 1, 'uerr'); const r = await api('upload', { token, text, ...await ready(L[i]) }); S.info.media = r.media; if (info) info.media = r.media; }
+    if (view === 'staff' && tab === 'views') { staff(); say(t('upOk'), 1, 'uerr'); }
+  }, 'uerr');
   if (F.id === 'lForm') busy(b, async () => { const x = await api('lookup', { id:v('bid'), phone:v('ph') }); keep(x); myB = [x, ...myB.filter(b => b.id !== x.id)]; render(); scrollTo(0, 0); });
   if (F.id === 'inForm') busy(b, async () => { const r = await api('login', { user:v('u'), password:v('p') }); token = r.token; store.set('kh_token', token); S = null; tab = 'today'; staff(); });
   if (F.id === 'sForm') busy(b, async () => {
@@ -610,6 +654,8 @@ setInterval(async () => { if (document.hidden || view !== 'staff' || !S || dlg.o
 /* A phone notification opens .../staff/#staff/KH-XXXXXX */
 const readHash = () => { const m = location.hash.match(/^#staff\/(KH-[A-Z0-9]+)/); if (m) openId = m[1]; };
 const readMy = () => { const m = location.hash.match(/^#my\/(KH-[A-Z0-9]+)\/([0-9a-f]{24})$/); if (!m) return false; if (!my.some(x => x.id === m[1])) keep({ id:m[1], key:m[2], status:'' }); history.replaceState(null, '', location.pathname + location.search); view = 'mine'; return true; };
+/* Back from the payment page: ask at once, then a few more times. */
+if (/[?&]paid=1/.test(location.search)) { history.replaceState(null, '', location.pathname); view = 'mine'; news = null; [4, 10, 22, 45, 80].forEach(s => setTimeout(loadMine, s * 1000)); setTimeout(() => { if (view === 'mine' && myB.some(b => b.status === 'Pending')) app.querySelector('h1')?.insertAdjacentHTML('afterend', `<p class="msg note">${t('advBack')}</p>`); }, 2500); }
 readMy(); addEventListener('hashchange', () => { if (readMy()) { myB = []; render(); } });
 /* While a request is waiting, look for the answer every 45 seconds. */
 setInterval(() => { if (my.some(x => ['', 'Pending'].includes(x.st)) && (!document.hidden || ('Notification' in window && Notification.permission === 'granted'))) loadMine(); }, 45000);

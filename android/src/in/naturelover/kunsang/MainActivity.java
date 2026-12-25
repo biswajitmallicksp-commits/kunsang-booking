@@ -18,6 +18,8 @@ public class MainActivity extends Activity {
     static final String BACK = "(function(){try{var d=document.querySelector('dialog[open]');if(d){d.close();return 1}"
             + "if(view==='staff'){if(token&&S&&tab!=='today'){document.querySelector('[data-tab=today]').click();return 1}return 0}"
             + "document.querySelector('#tStaff').click();return 1}catch(e){}return 0})()";
+    static final int PICK = 41;
+    android.webkit.ValueCallback<Uri[]> files;
     WebView web;
     String pending;
 
@@ -31,7 +33,18 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         web.addJavascriptInterface(new Bridge(), "KunsangApp");
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            /** Lets staff choose pictures and videos for the Views page. */
+            @Override public boolean onShowFileChooser(WebView v, android.webkit.ValueCallback<Uri[]> done, FileChooserParams p) {
+                if (files != null) files.onReceiveValue(null);
+                files = done;
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+                    .putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/*", "video/*"})
+                    .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
+                try { startActivityForResult(i, PICK); return true; }
+                catch (ActivityNotFoundException e) { files = null; toast("ছবি বাছার অ্যাপ ফোনে নেই"); return false; }
+            }
+        });
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
@@ -116,6 +129,17 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
+        if (req == PICK) {
+            if (files == null) return;
+            java.util.List<Uri> u = new java.util.ArrayList<>();
+            if (res == RESULT_OK && data != null) {
+                android.content.ClipData c = data.getClipData();
+                if (c != null) for (int i = 0; i < c.getItemCount(); i++) u.add(c.getItemAt(i).getUri());
+                else if (data.getData() != null) u.add(data.getData());
+            }
+            files.onReceiveValue(u.isEmpty() ? null : u.toArray(new Uri[0])); files = null;
+            return;
+        }
         if (req != 1) return;
         String text = pending; pending = null;
         if (res != RESULT_OK || data == null || data.getData() == null || text == null) return;
