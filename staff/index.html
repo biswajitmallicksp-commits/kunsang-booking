@@ -94,6 +94,7 @@ button{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.look img{transition:none}}
 .vw a.play{display:block;position:relative}.vw a.play:after{content:'';position:absolute;left:50%;top:50%;margin:-26px;width:52px;height:52px;border-radius:50%;background:var(--yellow)}.vw a.play:before{content:'';position:absolute;z-index:1;left:50%;top:50%;margin:-11px 0 0 -6px;border-left:17px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent}.vw figure .btn{margin:0 12px 12px;min-height:44px}.vw .up img{aspect-ratio:3/4;object-fit:cover}
 .adv{border-top:6px solid var(--yellow)}.adv .upi{font-weight:600;font-size:1.15rem;word-break:break-all}
+.wac{display:grid;gap:8px;justify-items:start}.wac h2{margin:0}.wm{max-width:88%;padding:7px 11px;border:1px solid var(--line);background:#fff}.wm p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.wm small{color:var(--soft)}.wm.us{justify-self:end;background:#E4F0E9}
 .vw figure{margin:0;background:#fff;border:1px solid var(--line)}.vw img,.vw video{display:block;width:100%;height:auto;background:var(--pine2)}.vw figcaption{padding:9px 12px;font-weight:600;line-height:1.35}.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:start}.vw{max-width:640px}
 .done{max-width:596px;margin:0 auto;padding:30px 18px 70px}
 .code{font:700 2rem 'Baloo Da 2',sans-serif}
@@ -168,6 +169,7 @@ const W = {
  doneH:['বুকিংয়ের অনুরোধ পেয়েছি','Booking request received'], doneP:['ঘর আপনার জন্য ধরে রাখা হয়েছে। আমাদের কর্মী দেখে বুকিং পাকা করবেন। এই নম্বরটি রেখে দিন:','Your room is on hold. Our staff will check and confirm the booking. Keep this number:'],
  waSend:['WhatsApp-এ আমাদের জানান','Tell us on WhatsApp'], another:['আরেকটি বুকিং','Book again'], waAsk:['WhatsApp-এ জিজ্ঞাসা করুন','Ask on WhatsApp'],
  place:['রামধুরা, কালিম্পং','Ramdhura, Kalimpong'], rev:['Google রিভিউ','Google reviews'], loc:['ম্যাপে লোকেশন','See on map'],
+ loading2:['আনা হচ্ছে…','Loading…'], wa:['WhatsApp','WhatsApp'], waNo:['WhatsApp জোড়া এখনও শেষ হয়নি। শেষ হলে অতিথিদের মেসেজ এখানে আসবে।','WhatsApp is not connected yet. Once it is, guests\' messages will appear here.'], waNone:['এখনও কোনো মেসেজ আসেনি।','No messages yet.'], waHint:['সব মেসেজ Google Sheet-এর App_WhatsApp ট্যাবেও থাকে।','Every message is also in the App_WhatsApp tab of the Google Sheet.'], waOpen:['WhatsApp-এ উত্তর দিন','Reply on WhatsApp'], waAuto:['অটো উত্তর','Auto reply'], waUs:['আমরা','Us'], waBad:['যায়নি','Not sent'], waRe:['নতুন করে দেখুন','Refresh'],
  views:['Views','Views'], vBtn:['ছবি ও ভিডিও দেখুন','See pictures and videos'], vBtn2:['ঘর, বারান্দা আর পাহাড়ের দৃশ্য','Rooms, balcony and mountain views'], vNew:['নতুন ছবি ও ভিডিও','New pictures and videos'], vOpen:['ভিডিওটি দেখুন','Watch the video'],
  upH:['ছবি বা ভিডিও যোগ করুন','Add a picture or video'], upP:['যা যোগ করবেন তা অ্যাপে সবাই দেখতে পাবে। অতিথির মুখ বা গাড়ির নম্বর থাকলে দেবেন না। ভিডিও ২৫ MB পর্যন্ত।','Everyone will see what you add here. Leave out guests\' faces and car numbers. Videos up to 25 MB.'], upF:['ছবি বা ভিডিও বাছুন','Choose pictures or videos'], upT:['কীসের ছবি? (না লিখলেও চলবে)','What does it show? (optional)'], upB:['আপলোড করুন','Upload'], upN:['{i} / {n} আপলোড হচ্ছে…','Uploading {i} of {n}…'], upOk:['যোগ হয়েছে। অতিথিরা এখন Views-এ দেখতে পাবেন।','Added. Guests can now see it under Views.'], upNo:['আপলোড চালু করতে সার্ভার আপডেট করা বাকি আছে।','Upload starts working once the server is updated.'], rm:['সরান','Remove'], rmSure:['সত্যিই সরাবেন?','Remove it?'],
  advH:['অগ্রিম দিলেই বুকিং পাকা','Pay the advance to confirm'], advAuto:['কমপক্ষে {a} (মোটের {p}%) দিন। টাকা পৌঁছলেই বুকিং নিজে থেকে পাকা হবে। UPI, WhatsApp Pay বা কার্ড, সবই চলবে।','Pay at least {a} ({p}% of the total). Your booking confirms by itself once the money arrives. UPI, WhatsApp Pay and cards all work.'], advGo:['{a} অগ্রিম দিন','Pay {a} advance'], advOpen:['পেমেন্টের পাতা খুলছে…','Opening the payment page…'], advTest:['পরীক্ষামূলক মোড: আসল টাকা কাটবে না।','Test mode: no real money is taken.'],
@@ -429,9 +431,10 @@ function staff() {
   if (!linked()) return home();
   if (!token) return app.innerHTML = `<div class="wrap done stack"><h1>${t('login')}</h1><form class="panel stack" id="inForm" novalidate>${field('u', t('user'), 'autocomplete="username" autocapitalize="none" spellcheck="false"')}${field('p', t('pw'), 'type="password" autocomplete="current-password"')}${err()}<button class="btn">${t('login')}</button></form></div>`;
   if (!S) { app.innerHTML = `<div class="wrap done stack"><p>${t('wait')}</p>${err()}</div>`; return load(); }
-  const adm = S.role === 'admin', tabs = ['today', 'mis', 'reg', 'cal', 'bks', 'neu', ...(adm ? ['money'] : []), 'views', 'me'];
-  app.innerHTML = `<nav class="tabs"><div class="wrap">${tabs.map(k => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${t(k)}${k === 'today' && waiting().length ? ` (${num(waiting().length)})` : ''}</button>`).join('')}</div></nav><div class="wrap staff">${fresh.length && tab !== 'today' ? `<section class="stack" style="gap:8px"><h2>${t('fresh')}</h2><div class="list">${S.bookings.filter(b => fresh.includes(b.id)).map(b => b.status === 'Pending' ? reqRow(b) : bk(b)).join('')}</div></section>` : ''}${FIND.includes(tab) ? `<label class="f find"><span>${t('find1')}</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" value="${esc(q)}"></label>` : ''}<div id="sv" style="display:contents">${{ today:todayV, views:viewsV, mis:misV, reg:regV, cal:calV, bks:bksV, neu:neuV, money:moneyV, me:meV }[tab]()}</div></div>`;
+  const adm = S.role === 'admin', tabs = ['today', 'mis', 'reg', 'cal', 'bks', 'neu', ...(adm ? ['money'] : []), 'wa', 'views', 'me'];
+  app.innerHTML = `<nav class="tabs"><div class="wrap">${tabs.map(k => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${t(k)}${k === 'today' && waiting().length ? ` (${num(waiting().length)})` : ''}</button>`).join('')}</div></nav><div class="wrap staff">${fresh.length && tab !== 'today' ? `<section class="stack" style="gap:8px"><h2>${t('fresh')}</h2><div class="list">${S.bookings.filter(b => fresh.includes(b.id)).map(b => b.status === 'Pending' ? reqRow(b) : bk(b)).join('')}</div></section>` : ''}${FIND.includes(tab) ? `<label class="f find"><span>${t('find1')}</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" value="${esc(q)}"></label>` : ''}<div id="sv" style="display:contents">${{ today:todayV, wa:waV, views:viewsV, mis:misV, reg:regV, cal:calV, bks:bksV, neu:neuV, money:moneyV, me:meV }[tab]()}</div></div>`;
   if (tab === 'neu') staffLive();
+  if (tab === 'wa' && !waL) loadWa();
   if (tab === 'bks') filterB();
   if (q && FIND.includes(tab)) search();
 }
@@ -450,7 +453,7 @@ async function load(quiet) {
 }
 /* Tells the phone app that this change was made here, so it does not notify the person who made it. */
 const own = id => { if (window.KunsangApp && KunsangApp.own) KunsangApp.own(id); };
-function logout() { sig0 = ''; if (window.KunsangApp && KunsangApp.clearSession) KunsangApp.clearSession(); fresh = []; q = ''; token = null; S = null; store.set('kh_token', null); if (dlg.open) dlg.close(); view = 'staff'; render(); }
+function logout() { sig0 = ''; waL = null; if (window.KunsangApp && KunsangApp.clearSession) KunsangApp.clearSession(); fresh = []; q = ''; token = null; S = null; store.set('kh_token', null); if (dlg.open) dlg.close(); view = 'staff'; render(); }
 const live = b => !['Cancelled', 'Expired'].includes(b.status);
 const bk = b => `<button class="bk num" data-b="${b.id}"><span><b>${esc(gname(b))}</b><br><small>${fmt(b.in)} – ${fmt(b.out)}, ${esc(b.rooms.join(', '))}</small></span><span class="r"><span class="st ${b.status}">${ST[b.status][L()]}</span><br><small>${!b.total ? t('noRate') : b.balance > 0 ? t('bal') + ' ' + rs(b.balance) : t('paid') + ' ' + rs(b.paid)}</small></span></button>`;
 const sect = (h, a, e = 'none') => `<section class="stack" style="gap:8px"><h2>${h}</h2><div class="list">${a.length ? a.map(bk).join('') : `<p class="empty">${t(e)}</p>`}</div></section>`;
@@ -466,6 +469,18 @@ function todayV() {
   const free = S.info.rooms.filter(r => !S.info.busy[r.name].includes(d)).length, web = waiting();
   return `<div class="money num"><div>${t('stayTon')}<b>${t('ppl', { n:dayCount(d).n })}</b></div><div>${t('mFree')}<b>${num(free)} ${t('rooms')}</b></div>${S.role === 'admin' ? `<div>${t('tGot')}<b>${rs(sum(S.payments.filter(p => p.date === d)))}</b></div><div>${t('mGot')}<b>${rs(sum(S.payments.filter(p => p.date.slice(0, 7) === d.slice(0, 7))))}</b></div><div class="due">${t('mDue')}<b>${rs(B.reduce((a, b) => a + Math.max(0, b.balance), 0))}</b></div>` : ''}</div>
   ${web.length ? `<section class="stack" style="gap:8px"><h2>${t('req')}</h2><div class="list">${web.map(reqRow).join('')}</div></section>` : ''}${B.some(b => unnamed(b) && b.out > d) ? sect(t('needName'), B.filter(b => unnamed(b) && b.out > d).sort(up)) : ''}${sect(t('arr'), B.filter(b => b.in === d && b.status !== 'Checked-out'))}${sect(t('dep'), B.filter(b => b.out === d))}${sect(t('stay'), B.filter(b => b.status === 'Checked-in' && b.out !== d))}${sect(t('next'), B.filter(b => b.in > d && b.in <= add(d, 7)).sort(up))}<button class="btn alt" data-act="refresh">${t('refresh')}</button>`;
+}
+/* WhatsApp enquiries, newest first. */
+let waL = null;
+const waT = ms => new Date(ms).toLocaleString(lang === 'bn' ? 'bn-IN' : 'en-IN', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit', timeZone:'Asia/Kolkata' });
+function waV() {
+  const list = (waL || []).map(c => `<article class="panel wac"><h2>${esc(c.name || '+' + c.phone)}</h2><p class="hint num">+${esc(c.phone)}, ${waT(c.ms)}</p>${c.last.map(m => `<div class="wm ${m.dir === 'Received' ? 'in' : 'us'}">${m.dir === 'Received' ? '' : `<small>${t({ Auto:'waAuto', Staff:'waUs' }[m.dir] || 'waBad')}</small>`}<p>${esc(m.dir === 'Auto' && m.text.length > 90 ? m.text.slice(0, 90) + '…' : m.text)}</p></div>`).join('')}<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${esc(c.phone)}">${t('waOpen')}</a></article>`).join('');
+  return `<div class="stack">${S.info.wa ? '' : `<p class="msg note">${t('waNo')}</p>`}${err('waerr')}${S.info.wa === undefined ? '' : `<div class="btns"><button class="btn alt" data-act="wa">${t('waRe')}</button></div><p class="hint">${t('waHint')}</p>${waL ? list || `<p>${t('waNone')}</p>` : `<p>${t('loading2')}</p>`}`}</div>`;
+}
+async function loadWa() {
+  if (S.info.wa === undefined) return;
+  try { waL = await api('wachats', { token }); if (view === 'staff' && tab === 'wa') $('#sv').innerHTML = waV(); }
+  catch (e) { if (tab === 'wa') say(errText(e), 0, 'waerr'); }
 }
 function calV() {
   const I = S.info, a = calAt || I.today, ds = Array.from({ length:14 }, (_, i) => add(a, i)), B = S.bookings.filter(b => live(b) && !(b.status === 'Checked-out' && b.out > I.today));
@@ -588,6 +603,7 @@ document.addEventListener('click', async ev => {
   if (d.go) { view = d.go; if (d.go === 'home') { done = null; G = null; } render(); scrollTo(0, 0); if (view === 'home') loadInfo(); }
   else if (d.adv) busy(e, () => payNow(d.adv), 'aerr');
   else if (d.unmedia) { if (!d.sure) { d.sure = 1; e.textContent = t('rmSure'); return; } busy(e, async () => { const r = await api('unmedia', { token, id:d.unmedia }); S.info.media = r.media; if (info) info.media = r.media; staff(); }, 'uerr'); }
+  else if (d.act === 'wa') busy(e, async () => { waL = await api('wachats', { token }); $('#sv').innerHTML = waV(); }, 'waerr');
   else if (d.act === 'lang') { lang = lang === 'bn' ? 'en' : 'bn'; store.set(LKEY, lang); render(); }
   else if (d.act === 'again') { done = null; G = null; f = blank(); render(); scrollTo(0, 0); loadInfo(); }
   else if (d.act === 'reload') loadInfo();
@@ -654,7 +670,7 @@ document.addEventListener('submit', ev => {
   if (F.id === 'pForm') busy(b, async () => { const r = await api('password', { token, user:v('w') || S.user, current:F.querySelector('[data-k=c]').value, password:F.querySelector('[data-k=n]').value }); token = r.token; store.set('kh_token', token); F.reset(); say(t('saved'), 1); });
 });
 /* Fresh data every minute, but never while someone is typing or reading a booking. */
-setInterval(async () => { if (document.hidden || view !== 'staff' || !S || dlg.open || ['neu', 'me', 'views'].includes(tab) || document.activeElement?.id === 'q') return; if (await load(true) && !dlg.open && view === 'staff' && !['neu', 'me', 'views'].includes(tab)) { const y = scrollY; staff(); scrollTo(0, y); } }, 60000);
+setInterval(async () => { if (document.hidden || view !== 'staff' || !S || dlg.open || ['neu', 'me', 'views', 'wa'].includes(tab) || document.activeElement?.id === 'q') return; if (await load(true) && !dlg.open && view === 'staff' && !['neu', 'me', 'views', 'wa'].includes(tab)) { const y = scrollY; staff(); scrollTo(0, y); } }, 60000);
 /* A phone notification opens .../staff/#staff/KH-XXXXXX */
 const readHash = () => { const m = location.hash.match(/^#staff\/(KH-[A-Z0-9]+)/); if (m) openId = m[1]; };
 const readMy = () => { const m = location.hash.match(/^#my\/(KH-[A-Z0-9]+)\/([0-9a-f]{24})$/); if (!m) return false; if (!my.some(x => x.id === m[1])) keep({ id:m[1], key:m[2], status:'' }); history.replaceState(null, '', location.pathname + location.search); view = 'mine'; return true; };
