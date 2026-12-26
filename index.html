@@ -469,10 +469,10 @@ function todayV() {
 }
 /* WhatsApp enquiries, newest first. */
 let waL = null;
-const waNum = p => /^\d+$/.test(p) ? '+' + p : lang === 'bn' ? 'নম্বর লুকানো' : 'Number hidden';
+const waWho = p => /^\d+$/.test(p) ? '+' + p : lang === 'bn' ? 'নম্বর লুকানো' : 'Number hidden';
 const waT = ms => new Date(ms).toLocaleString(lang === 'bn' ? 'bn-IN' : 'en-IN', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit', timeZone:'Asia/Kolkata' });
 function waV() {
-  const list = (waL || []).map(c => `<article class="panel wac"><h2>${esc(c.name || waNum(c.phone))}</h2><p class="hint num">${esc(waNum(c.phone))}, ${waT(c.ms)}</p>${c.last.map(m => `<div class="wm ${m.dir === 'Received' ? 'in' : 'us'}">${m.dir === 'Received' ? '' : `<small>${t({ Auto:'waAuto', Staff:'waUs' }[m.dir] || 'waBad')}</small>`}<p>${esc(m.dir === 'Auto' && m.text.length > 90 ? m.text.slice(0, 90) + '…' : m.text)}</p></div>`).join('')}${/^\d+$/.test(c.phone) ? `<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${esc(c.phone)}">${t('waOpen')}</a>` : ''}</article>`).join('');
+  const list = (waL || []).map(c => `<article class="panel wac"><h2>${esc(c.name || waWho(c.phone))}</h2><p class="hint num">${esc(waWho(c.phone))}, ${waT(c.ms)}</p>${c.last.map(m => `<div class="wm ${m.dir === 'Received' ? 'in' : 'us'}">${m.dir === 'Received' ? '' : `<small>${t({ Auto:'waAuto', Staff:'waUs' }[m.dir] || 'waBad')}</small>`}<p>${esc(m.dir === 'Auto' && m.text.length > 90 ? m.text.slice(0, 90) + '…' : m.text)}</p></div>`).join('')}${/^\d+$/.test(c.phone) ? `<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${esc(c.phone)}">${t('waOpen')}</a>` : ''}</article>`).join('');
   return `<div class="stack">${S.info.wa ? '' : `<p class="msg note">${t('waNo')}</p>`}${err('waerr')}${S.info.wa === undefined ? '' : `<div class="btns"><button class="btn alt" data-act="wa">${t('waRe')}</button></div><p class="hint">${t('waHint')}</p>${waL ? list || `<p>${t('waNone')}</p>` : `<p>${t('loading2')}</p>`}`}</div>`;
 }
 async function loadWa() {
