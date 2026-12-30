@@ -94,6 +94,13 @@ button{cursor:pointer}
 .vw a.play{display:block;position:relative}.vw a.play:after{content:'';position:absolute;left:50%;top:50%;margin:-26px;width:52px;height:52px;border-radius:50%;background:var(--yellow)}.vw a.play:before{content:'';position:absolute;z-index:1;left:50%;top:50%;margin:-11px 0 0 -6px;border-left:17px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent}.vw figure .btn{margin:0 12px 12px;min-height:44px}.vw .up img{aspect-ratio:3/4;object-fit:cover}
 .adv{border-top:6px solid var(--yellow)}.adv .upi{font-weight:600;font-size:1.15rem;word-break:break-all}
 .wac{display:grid;gap:8px;justify-items:start}.wac h2{margin:0}.wm{max-width:88%;padding:7px 11px;border:1px solid var(--line);background:#fff}.wm p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.wm small{color:var(--soft)}.wm.us{justify-self:end;background:#E4F0E9}
+#ask{position:fixed;right:14px;bottom:14px;z-index:6;background:var(--yellow);color:var(--ink);border-radius:30px;box-shadow:0 4px 16px #0b2f2a66;padding:10px 20px 10px 16px}#ask:hover{background:#FFC64A}
+#bot{width:min(440px,100%)}#bot[open]{display:flex;flex-direction:column;height:min(680px,92dvh)}
+.bh{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 16px;background:var(--pine);color:#fff}.bh b{margin-right:auto;font:700 1.15rem 'Baloo Da 2',sans-serif}.bh a{color:#fff;font-weight:600;padding:10px}.bh .x{background:#ffffff24;color:#fff}
+.bl{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--mist);overscroll-behavior:contain}
+.bm{max-width:88%;padding:9px 13px;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:3px 14px 14px 14px;align-self:start}.bm.me{align-self:end;background:var(--pine);color:#fff;border-radius:14px 3px 14px 14px}.bm a{color:var(--pine);font-weight:600}
+.bc{display:flex;gap:8px;overflow-x:auto;padding:10px 12px 4px;scrollbar-width:thin;flex:none}.bc button{flex:none;min-height:44px;padding:6px 14px;border:1.5px solid var(--pine);border-radius:22px;background:#fff;color:var(--pine);font-weight:600}
+.bf{display:flex;gap:8px;padding:8px 12px 6px;flex:none}.bf input{flex:1;min-width:0;min-height:48px;padding:9px 12px;border:1.5px solid #8AA39E;border-radius:6px;background:#fff}.bs{padding:0 12px 10px;font-size:.88rem}
 .vw figure{margin:0;background:#fff;border:1px solid var(--line)}.vw img,.vw video{display:block;width:100%;height:auto;background:var(--pine2)}.vw figcaption{padding:9px 12px;font-weight:600;line-height:1.35}.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:start}.vw{max-width:640px}
 .done{max-width:596px;margin:0 auto;padding:30px 18px 70px}
 .code{font:700 2rem 'Baloo Da 2',sans-serif}
@@ -146,6 +153,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;font-weight:50
 <div id="news" role="status" hidden></div>
 <main id="app"></main>
 <dialog id="dlg"></dialog>
+<button class="btn" id="ask" data-act="bot" hidden></button>
+<dialog id="bot" aria-labelledby="botT"></dialog>
 <script>window.KH_LINK = 'book'; window.KH_LANG = 'en';</script>
 <script>
 'use strict';
@@ -168,7 +177,8 @@ const W = {
  doneH:['বুকিংয়ের অনুরোধ পেয়েছি','Booking request received'], doneP:['ঘর আপনার জন্য ধরে রাখা হয়েছে। আমাদের কর্মী দেখে বুকিং পাকা করবেন। এই নম্বরটি রেখে দিন:','Your room is on hold. Our staff will check and confirm the booking. Keep this number:'],
  waSend:['WhatsApp-এ আমাদের জানান','Tell us on WhatsApp'], another:['আরেকটি বুকিং','Book again'], waAsk:['WhatsApp-এ জিজ্ঞাসা করুন','Ask on WhatsApp'],
  place:['রামধুরা, কালিম্পং','Ramdhura, Kalimpong'], rev:['Google রিভিউ','Google reviews'], loc:['ম্যাপে লোকেশন','See on map'],
- loading2:['আনা হচ্ছে…','Loading…'], wa:['WhatsApp','WhatsApp'], waNo:['WhatsApp জোড়া এখনও শেষ হয়নি। শেষ হলে অতিথিদের মেসেজ এখানে আসবে।','WhatsApp is not connected yet. Once it is, guests\' messages will appear here.'], waNone:['এখনও কোনো মেসেজ আসেনি।','No messages yet.'], waHint:['সব মেসেজ Google Sheet-এর App_WhatsApp ট্যাবেও থাকে।','Every message is also in the App_WhatsApp tab of the Google Sheet.'], waOpen:['WhatsApp-এ উত্তর দিন','Reply on WhatsApp'], waAuto:['অটো উত্তর','Auto reply'], waUs:['আমরা','Us'], waBad:['যায়নি','Not sent'], waRe:['নতুন করে দেখুন','Refresh'],
+ loading2:['আনা হচ্ছে…','Loading…'], wa:['মেসেজ','Messages'], waH:['WhatsApp','WhatsApp'], bot:['প্রশ্ন করুন','Ask us'], botH:['কুনসাং হোমস্টে','Kunsang Homestay'], botHi:['নমস্কার! কী জানতে চান? নিচে থেকে বেছে নিন, বা নিজের ভাষায় লিখুন।','Namaste! What would you like to know? Choose below, or type your question.'], botTy:['ধন্যবাদ! আর কিছু জানতে চাইলে লিখুন।','Thank you! Ask us anything else you like.'], botNo:['এটার উত্তর আমাদের কর্মী দেবেন। নাম আর ফোন নম্বর দিন, আমরা ফোন করব।','Our staff will answer this. Leave your name and number and we will call you.'], botMo:['এর সঙ্গে আর যা জানতে চেয়েছেন, তার উত্তর আমাদের কর্মী দেবেন। নাম আর ফোন নম্বর দিন, আমরা ফোন করব।','Our staff will answer the rest of your question. Leave your name and number and we will call you.'], botOk:['ধন্যবাদ! আমরা আপনাকে ফোন করব।','Thank you! We will call you.'], botPh:['আপনার প্রশ্ন লিখুন','Type your question'], send:['পাঠান','Send'], botCall:['ফোন করুন','Call us'], callMe:['আমাকে ফোন করুন','Call me'], botWait:['লিখছে…','Typing…'], botSee:['আপনার প্রশ্ন আমাদের কর্মীরাও দেখতে পান।','Our staff can also see your questions.'], map:['ম্যাপ দেখুন','See the map'],
+ asH:['বুকিং পেজের প্রশ্ন','Questions from the booking page'], asNone:['এখনও কেউ প্রশ্ন করেননি।','No questions yet.'], asCall:['ফোন করতে হবে','Please call'], asOpen:['উত্তর তৈরি নেই','No ready answer'], asHint:['বটের উত্তর Google Sheet-এর App_Answers ট্যাবে বদলান। সব প্রশ্ন App_Questions ট্যাবে থাকে।','Change the bot\'s answers in the App_Answers tab of the Google Sheet. All questions are kept in App_Questions.'], asAnon:['অতিথি (নাম দেননি)','Guest (no name given)'], waNo:['WhatsApp জোড়া এখনও শেষ হয়নি। শেষ হলে অতিথিদের মেসেজ এখানে আসবে।','WhatsApp is not connected yet. Once it is, guests\' messages will appear here.'], waNone:['এখনও কোনো মেসেজ আসেনি।','No messages yet.'], waHint:['সব মেসেজ Google Sheet-এর App_WhatsApp ট্যাবেও থাকে।','Every message is also in the App_WhatsApp tab of the Google Sheet.'], waOpen:['WhatsApp-এ উত্তর দিন','Reply on WhatsApp'], waAuto:['অটো উত্তর','Auto reply'], waUs:['আমরা','Us'], waBad:['যায়নি','Not sent'], waRe:['নতুন করে দেখুন','Refresh'],
  views:['Views','Views'], vBtn:['ছবি ও ভিডিও দেখুন','See pictures and videos'], vBtn2:['ঘর, বারান্দা আর পাহাড়ের দৃশ্য','Rooms, balcony and mountain views'], vNew:['নতুন ছবি ও ভিডিও','New pictures and videos'], vOpen:['ভিডিওটি দেখুন','Watch the video'],
  upH:['ছবি বা ভিডিও যোগ করুন','Add a picture or video'], upP:['যা যোগ করবেন তা অ্যাপে সবাই দেখতে পাবে। অতিথির মুখ বা গাড়ির নম্বর থাকলে দেবেন না। ভিডিও ২৫ MB পর্যন্ত।','Everyone will see what you add here. Leave out guests\' faces and car numbers. Videos up to 25 MB.'], upF:['ছবি বা ভিডিও বাছুন','Choose pictures or videos'], upT:['কীসের ছবি? (না লিখলেও চলবে)','What does it show? (optional)'], upB:['আপলোড করুন','Upload'], upN:['{i} / {n} আপলোড হচ্ছে…','Uploading {i} of {n}…'], upOk:['যোগ হয়েছে। অতিথিরা এখন Views-এ দেখতে পাবেন।','Added. Guests can now see it under Views.'], upNo:['আপলোড চালু করতে সার্ভার আপডেট করা বাকি আছে।','Upload starts working once the server is updated.'], rm:['সরান','Remove'], rmSure:['সত্যিই সরাবেন?','Remove it?'],
  advH:['অগ্রিম দিলেই বুকিং পাকা','Pay the advance to confirm'], advAuto:['কমপক্ষে {a} (মোটের {p}%) দিন। টাকা পৌঁছলেই বুকিং নিজে থেকে পাকা হবে। UPI, WhatsApp Pay বা কার্ড, সবই চলবে।','Pay at least {a} ({p}% of the total). Your booking confirms by itself once the money arrives. UPI, WhatsApp Pay and cards all work.'], advGo:['{a} অগ্রিম দিন','Pay {a} advance'], advOpen:['পেমেন্টের পাতা খুলছে…','Opening the payment page…'], advTest:['পরীক্ষামূলক মোড: আসল টাকা কাটবে না।','Test mode: no real money is taken.'],
@@ -179,7 +189,7 @@ const W = {
  reg:['খাতা','Register'], regD:['তারিখ','Date'], regP:['লোক','Pax'], regHint:['সংখ্যা মানে কতজন। সংখ্যায় ছুঁলে বিবরণ, + ছুঁলে নতুন বুকিং। হলুদ মানে নাম লেখা বাকি, ? মানে ঘর ঠিক হয়নি।','The number is how many people. Tap a number for details, + to book. Yellow means the name is missing, ? means the room is not decided.'],
  noName:['নাম বাকি','Name pending'], addName:['নাম লিখুন','Add name'], needName:['নাম লেখা বাকি','Names to add'], noRate:['ভাড়া বসানো হয়নি','Rent not set'], noRateP:['ভাড়া বসালে টাকা জমা নেওয়া যাবে। অ্যাডমিন “বদলান” থেকে ভাড়া বসাবেন।','Payments can be taken once the rent is set. An admin sets it from Edit.'], noRoom:['ঘর ঠিক হয়নি, তাই চারটি ঘরই ধরে রাখা আছে। “বদলান” থেকে শুধু দরকারি ঘরগুলি রাখুন।','Rooms are not decided, so all four are held. Use Edit to keep only the rooms needed.'],
  offT:['অফার','Offer'], offP:['জনপ্রতি প্রতি রাত। প্রথম দিকের অনলাইন বুকিংয়ে, আর {n}টি বাকি।','per person per night. For early online bookings, {n} left.'], offD:['অফারে ছাড়','Offer discount'],
- norefund:['বুকিং করে না এলে অগ্রিম ফেরত দেওয়া হয় না।','The advance is not refunded if you do not come.'], kidFree:['১২ বছরের কম বাচ্চাদের ভাড়া লাগে না।','Children under 12 stay free.'], minR:['জনপ্রতি সর্বনিম্ন {n} টাকা পর্যন্ত নামানো যাবে।','The lowest allowed rate is Rs {n} per person.'],
+ norefund:['চেক-ইনের ৭ দিন বা তার বেশি আগে বাতিল করলে অগ্রিমের ৭৫% ফেরত পাবেন। তার পরে বাতিল করলে বা না এলে অগ্রিম ফেরত হয় না।','Cancel 7 days or more before check-in and 75% of the advance is refunded. After that, or if you do not come, it is not refunded.'], kidFree:['১২ বছরের কম বাচ্চাদের ভাড়া লাগে না।','Children under 12 stay free.'], minR:['জনপ্রতি সর্বনিম্ন {n} টাকা পর্যন্ত নামানো যাবে।','The lowest allowed rate is Rs {n} per person.'],
  find:['বুকিং দেখুন','Find booking'], bid:['বুকিং নম্বর','Booking number'], findP:['বুকিং নম্বর আর ফোন নম্বর দিলে বুকিং পাকা হয়েছে কি না, কত জমা, কত বাকি দেখা যাবে।','Enter your booking number and phone to see if it is confirmed, what is paid and what is due.'], findH:['অন্য বুকিং দেখুন','Find another booking'],
  gWait:['অনুরোধ পেয়েছি, পাকা হওয়ার অপেক্ষায়','Request received, waiting to be confirmed'], gWaitP:['আমাদের কর্মী দেখে বুকিং পাকা করবেন। পাকা হলে এই পাতাতেই খবর পাবেন।','Our staff will check and confirm it. The news will appear on this page.'], gOk:['আপনার বুকিং পাকা হয়েছে','Your booking is confirmed'], gOkP:['আপনাকে স্বাগত জানানোর অপেক্ষায় রইলাম।','We look forward to welcoming you.'], gNo:['এই বুকিং নেওয়া যায়নি বা বাতিল হয়েছে','This booking was declined or cancelled'], gNoP:['অন্য তারিখের জন্য আমাদের ফোন করুন বা আবার বুকিং করুন।','Call us or book again for other dates.'], gIn:['আপনি এখন আমাদের অতিথি','You are staying with us'], gOut:['থাকার জন্য ধন্যবাদ','Thank you for staying with us'],
  tellMe:['পাকা হলে ফোনে জানান','Notify me when confirmed'], tellOn:['পাতাটি খোলা রাখলে পাকা হওয়ার খবর ফোনে আসবে।','Keep this page open and your phone will notify you.'], see:['বুকিং দেখুন','See booking'],
@@ -469,17 +479,44 @@ function todayV() {
   return `<div class="money num"><div>${t('stayTon')}<b>${t('ppl', { n:dayCount(d).n })}</b></div><div>${t('mFree')}<b>${num(free)} ${t('rooms')}</b></div>${S.role === 'admin' ? `<div>${t('tGot')}<b>${rs(sum(S.payments.filter(p => p.date === d)))}</b></div><div>${t('mGot')}<b>${rs(sum(S.payments.filter(p => p.date.slice(0, 7) === d.slice(0, 7))))}</b></div><div class="due">${t('mDue')}<b>${rs(B.reduce((a, b) => a + Math.max(0, b.balance), 0))}</b></div>` : ''}</div>
   ${web.length ? `<section class="stack" style="gap:8px"><h2>${t('req')}</h2><div class="list">${web.map(reqRow).join('')}</div></section>` : ''}${B.some(b => unnamed(b) && b.out > d) ? sect(t('needName'), B.filter(b => unnamed(b) && b.out > d).sort(up)) : ''}${sect(t('arr'), B.filter(b => b.in === d && b.status !== 'Checked-out'))}${sect(t('dep'), B.filter(b => b.out === d))}${sect(t('stay'), B.filter(b => b.status === 'Checked-in' && b.out !== d))}${sect(t('next'), B.filter(b => b.in > d && b.in <= add(d, 7)).sort(up))}<button class="btn alt" data-act="refresh">${t('refresh')}</button>`;
 }
+/* Chat for guests: the server answers from the App_Answers tab and keeps every question. */
+const botD = $('#bot'), chatId = store.get('kh_chat') || uid(); store.set('kh_chat', chatId);
+let bm = [], bb = null, bWait = false, bAsk = '';
+const link = s => esc(s).replace(/https:\/\/[^\s<]+/g, u => `<a target="_blank" rel="noopener" href="${u}">${t('map')}</a>`);
+const tel = () => String(info && info.payPhone || '9830707995').replace(/\D/g, '');
+function botV() {
+  botD.innerHTML = `<div class="bh"><b id="botT">${t('botH')}</b><a href="tel:+${waNum(tel())}">${t('botCall')}</a><button class="x" type="button" data-act="botx" aria-label="${t('close')}">✕</button></div>
+  <div class="bl" role="log"><div class="bm">${t('botHi')}</div>${bm.map(m => `<div class="bm ${m.me ? 'me' : ''}">${m.k ? t(m.k) : link(m.x)}</div>`).join('')}${bWait ? `<div class="bm">${t('botWait')}</div>` : ''}${bAsk ? `<form class="panel stack" id="cForm" novalidate>${field('n', t('name'), 'autocomplete="name"', f.guest)}${field('ph', t('phone'), 'type="tel" inputmode="tel" autocomplete="tel"', f.phone)}${err('cerr')}<button class="btn">${t('callMe')}</button></form>` : ''}</div>
+  ${bb && bb.length ? `<div class="bc">${bb.map(x => `<button type="button" data-topic="${esc(x.topic)}">${esc(lang === 'bn' ? x.bn : x.en)}</button>`).join('')}</div>` : ''}
+  <form class="bf" id="bForm"><input id="bq" maxlength="300" enterkeyhint="send" autocomplete="off" aria-label="${t('botPh')}" placeholder="${t('botPh')}"><button class="btn">${t('send')}</button></form><p class="hint bs">${t('botSee')}</p>`;
+  const l = botD.querySelector('.bl'); l.scrollTop = l.scrollHeight;
+}
+async function botOpen() {
+  botV(); botD.showModal(); if (matchMedia('(hover:hover)').matches) $('#bq').focus();
+  if (!bb) try { bb = await api('bot'); const v = $('#bq').value; botV(); $('#bq').value = v; } catch {}
+}
+async function botAsk(text, topic) {
+  if (bWait || !text) return; bm.push({ me:1, x:text }); bWait = true; bAsk = ''; botV();
+  try {
+    const r = await api('ask', { chat:chatId, lang, text, topic });
+    if (r.answer) bm.push({ x:r.answer }); if (r.kind) bm.push({ k:r.kind === 'hello' ? 'botHi' : 'botTy' });
+    if (!r.known) { bm.push({ k:r.answer ? 'botMo' : 'botNo' }); bAsk = text; }
+  } catch (e) { bm.push({ x:errText(e) }); }
+  bWait = false; botV(); if (matchMedia('(hover:hover)').matches) $('#bq').focus();
+}
+let asL = null;
+const asV = () => `<section class="stack"><h2>${t('asH')}</h2><p class="hint">${t('asHint')}</p>${asL ? asL.map(c => `<article class="panel wac"><h2>${esc(c.name || t('asAnon'))}</h2><p class="hint num">${c.phone ? '+' + esc(waNum(c.phone)) + ', ' : ''}${waT(c.ms)}</p>${c.last.map(m => `<div class="wm in"><p>${esc(m.q)}</p></div><div class="wm us">${m.open ? `<p><b>${t(m.a === 'PLEASE CALL' ? 'asCall' : 'asOpen')}</b></p>` : `<p>${esc(m.a.length > 90 ? m.a.slice(0, 90) + '…' : m.a || '👋')}</p>`}</div>`).join('')}${c.phone ? `<div class="btns"><a class="btn" href="tel:+${esc(waNum(c.phone))}">${t('call')}</a><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${esc(waNum(c.phone))}">${t('waOpen')}</a></div>` : ''}</article>`).join('') || `<p>${t('asNone')}</p>` : `<p>${t('loading2')}</p>`}</section>`;
+const loadMsg = async () => { [waL, asL] = await Promise.all([S.info.wa === undefined ? null : api('wachats', { token }), api('asks', { token })]); };
 /* WhatsApp enquiries, newest first. */
 let waL = null;
 const waWho = p => /^\d+$/.test(p) ? '+' + p : lang === 'bn' ? 'নম্বর লুকানো' : 'Number hidden';
 const waT = ms => new Date(ms).toLocaleString(lang === 'bn' ? 'bn-IN' : 'en-IN', { day:'numeric', month:'short', hour:'numeric', minute:'2-digit', timeZone:'Asia/Kolkata' });
 function waV() {
   const list = (waL || []).map(c => `<article class="panel wac"><h2>${esc(c.name || waWho(c.phone))}</h2><p class="hint num">${esc(waWho(c.phone))}, ${waT(c.ms)}</p>${c.last.map(m => `<div class="wm ${m.dir === 'Received' ? 'in' : 'us'}">${m.dir === 'Received' ? '' : `<small>${t({ Auto:'waAuto', Staff:'waUs' }[m.dir] || 'waBad')}</small>`}<p>${esc(m.dir === 'Auto' && m.text.length > 90 ? m.text.slice(0, 90) + '…' : m.text)}</p></div>`).join('')}${/^\d+$/.test(c.phone) ? `<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${esc(c.phone)}">${t('waOpen')}</a>` : ''}</article>`).join('');
-  return `<div class="stack">${S.info.wa ? '' : `<p class="msg note">${t('waNo')}</p>`}${err('waerr')}${S.info.wa === undefined ? '' : `<div class="btns"><button class="btn alt" data-act="wa">${t('waRe')}</button></div><p class="hint">${t('waHint')}</p>${waL ? list || `<p>${t('waNone')}</p>` : `<p>${t('loading2')}</p>`}`}</div>`;
+  return `<div class="stack">${err('waerr')}<div class="btns"><button class="btn alt" data-act="wa">${t('waRe')}</button></div>${asV()}<h2>${t('waH')}</h2>${S.info.wa ? '' : `<p class="msg note">${t('waNo')}</p>`}${S.info.wa === undefined ? '' : `<p class="hint">${t('waHint')}</p>${waL ? list || `<p>${t('waNone')}</p>` : `<p>${t('loading2')}</p>`}`}</div>`;
 }
 async function loadWa() {
-  if (S.info.wa === undefined) return;
-  try { waL = await api('wachats', { token }); if (view === 'staff' && tab === 'wa') $('#sv').innerHTML = waV(); }
+  try { await loadMsg(); if (view === 'staff' && tab === 'wa') $('#sv').innerHTML = waV(); }
   catch (e) { if (tab === 'wa') say(errText(e), 0, 'waerr'); }
 }
 function calV() {
@@ -582,7 +619,7 @@ function render() {
   document.documentElement.lang = lang;
   if (view === 'staff' && !staffMode()) view = 'home';
   $('#tStaff').textContent = t('staff'); $('#tStaff').hidden = !staffMode(); $('#tLang').textContent = lang === 'bn' ? 'English' : 'বাংলা';
-  $('#gnav').hidden = view === 'staff';
+  $('#gnav').hidden = $('#ask').hidden = view === 'staff'; $('#ask').textContent = t('bot'); if (botD.open) botV();
   $('#gnav').innerHTML = `<div class="wrap">${[['home', 'nBook'], ['views', 'views'], ['pay', 'nPay'], ['mine', 'mine']].map(([k, w]) => `<button data-go="${k}" ${view === k ? 'aria-current="page"' : ''}>${t(w)}</button>`).join('')}<a target="_blank" rel="noopener" href="${REVIEWS}">Google</a><a target="_blank" rel="noopener" href="${FACEBOOK}">Facebook</a></div>`;
   ({ home, views, pay, mine, staff })[view](); newsBar(); if (view === 'mine') loadMine();
 }
@@ -603,10 +640,13 @@ document.addEventListener('click', async ev => {
   if (d.go) { view = d.go; if (d.go === 'home') { done = null; G = null; } render(); scrollTo(0, 0); if (view === 'home') loadInfo(); }
   else if (d.adv) busy(e, () => payNow(d.adv), 'aerr');
   else if (d.unmedia) { if (!d.sure) { d.sure = 1; e.textContent = t('rmSure'); return; } busy(e, async () => { const r = await api('unmedia', { token, id:d.unmedia }); S.info.media = r.media; if (info) info.media = r.media; staff(); }, 'uerr'); }
-  else if (d.act === 'wa') busy(e, async () => { waL = await api('wachats', { token }); $('#sv').innerHTML = waV(); }, 'waerr');
+  else if (d.act === 'wa') busy(e, async () => { await loadMsg(); $('#sv').innerHTML = waV(); }, 'waerr');
   else if (d.act === 'lang') { lang = lang === 'bn' ? 'en' : 'bn'; store.set(LKEY, lang); render(); }
   else if (d.act === 'again') { done = null; G = null; f = blank(); render(); scrollTo(0, 0); loadInfo(); }
   else if (d.act === 'reload') loadInfo();
+  else if (d.act === 'bot') botOpen();
+  else if (d.act === 'botx') botD.close();
+  else if (d.topic) botAsk(e.textContent, d.topic);
   else if (d.act === 'close') dlg.close();
   else if (d.act === 'logout') logout();
   else if (d.act === 'refresh') busy(e, () => load());
@@ -647,6 +687,8 @@ document.addEventListener('input', ev => {
 document.addEventListener('change', ev => { const e = ev.target; if (e.id === 'qs') { qs = e.value; filterB(); } if (e.id === 'mon') { mon = e.value; staff(); } });
 document.addEventListener('submit', ev => {
   ev.preventDefault(); const F = ev.target, b = F.querySelector('button.btn:not([type])'), v = k => F.querySelector(`[data-k=${k}]`)?.value.trim() ?? '';
+  if (F.id === 'bForm') { const x = $('#bq').value.trim(); return botAsk(x); }
+  if (F.id === 'cForm') return busy(b, async () => { await api('ask', { chat:chatId, lang, text:bAsk, name:v('n'), phone:v('ph') }); bAsk = ''; bm.push({ k:'botOk' }); botV(); }, 'cerr');
   if (F.id === 'gForm' && !G) busy($('[data-act=check]'), check);
   else if (F.id === 'gForm') busy(b, async () => {
     if (f.guest.trim().length < 2) throw { code:'name' }; if (!f.rooms.length) throw { code:'rooms' }; if (f.adults > capOf(info, f)) throw { code:'capacity' };
