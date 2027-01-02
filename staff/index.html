@@ -353,17 +353,17 @@ const viewsV = () => `${view === 'staff' ? upForm() : ''}<div class="stack vw"><
 function views() { app.innerHTML = `<div class="wrap done">${viewsV()}<p style="padding-top:20px"><button class="btn wide" data-go="home">${t('vBook')}</button></p></div>`; }
 document.addEventListener('play', e => document.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); }), true);
 /* The advance. With a payment gateway the server confirms the booking itself; with a plain UPI ID staff check the money first. */
-/* While PhonePe is in test mode only a booking in the name TEST gets the button. */
+/* While a payment company is being tried out only a booking in the name TEST gets the button. */
 const autoPay = b => info && (info.auto || info.tryPay && /^test\b/i.test(b.guest));
 function advBox(b) {
   const I = info, a = b.advance; if (!I || !b.key || b.status !== 'Pending' || !a) return '';
   const v = { a:rs(a), p:I.advance };
-  if (autoPay(b)) return `<section class="panel stack adv"><h2>${t('advH')}</h2>${I.test || I.by !== 'phonepe' && I.tryPay ? `<p class="msg note">${t('advTest')}</p>` : ''}<p>${t(I.by === 'phonepe' || I.tryPay ? 'advPp' : 'advAuto', v)}</p>${err('aerr')}<button class="btn wide" data-adv="${b.id}">${t('advGo', v)}</button></section>`;
+  if (autoPay(b)) return `<section class="panel stack adv"><h2>${t('advH')}</h2>${I.test ? `<p class="msg note">${t('advTest')}</p>` : ''}<p>${t(I.fixed || I.by === 'phonepe' || I.tryPay ? 'advPp' : 'advAuto', v)}</p>${err('aerr')}<button class="btn wide" data-adv="${b.id}">${t('advGo', v)}</button></section>`;
   if (!I.upi) return '';
   const u = `upi://pay?pa=${encodeURIComponent(I.upi)}&pn=${encodeURIComponent(I.upiName)}&am=${a}.00&cu=INR&tn=${encodeURIComponent('Kunsang ' + b.id)}`;
   return `<section class="panel stack adv"><h2>${t('advH')}</h2>${b.claim ? `<p class="msg ok">${t('advGot', { r:b.claim })}</p>` : `<p>${t('advUpi', v)}</p><a class="btn wide" href="${esc(u)}">${t('advApp', v)}</a><p class="hint">${t('advId')}</p><p class="upi">${esc(I.upi)}</p><form class="stack" data-claim="${b.id}" novalidate>${field('utr', t('advRef'), 'inputmode="numeric" autocomplete="off" maxlength="16"')}${err('aerr')}<button class="btn">${t('advSend')}</button></form>`}</section>`;
 }
-async function payNow(id) { const o = my.find(x => x.id === id); if (!o) throw { code:'not_found' }; const { url } = await api('paylink', { id, key:o.key }); if (!/^https:\/\/([\w-]+\.)*(rzp\.io|razorpay\.com|phonepe\.com)\//.test(url)) throw { code:'gateway' }; store.set('kh_back', window.KH_LANG || null); location.href = url; }
+async function payNow(id) { const o = my.find(x => x.id === id); if (!o) throw { code:'not_found' }; const { url } = await api('paylink', { id, key:o.key }); if (!/^https:\/\/([\w-]+\.)*(rzp\.io|razorpay\.com|phonepe\.com|instamojo\.com)\//.test(url)) throw { code:'gateway' }; store.set('kh_back', window.KH_LANG || null); location.href = url; }
 function pay() { app.innerHTML = `<div class="wrap done stack"><h1>${t('payH')}</h1>${payHtml()}<p class="msg note">${t('norefund')}</p></div>`; }
 function doneView() {
   const b = done, m = `Kunsang Homestay booking ${b.id}\n${b.guest}, ${b.phone}\n${b.rooms.join(', ')}\n${b.in} to ${b.out}\nAdults ${b.adults}, Kids ${b.kids}\nTotal Rs ${b.total}`;
